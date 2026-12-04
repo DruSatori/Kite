@@ -348,8 +348,7 @@ private:
 
 
 BrowserWindow::BrowserWindow(BRect frame, SettingsMessage* appSettings, const BString& url,
-	BPrivate::Network::BUrlContext* context, uint32 interfaceElements, BWebView* webView,
-	uint32 workspaces)
+	uint32 interfaceElements, BWebView* webView, uint32 workspaces)
 	:
 	BWebWindow(frame, kApplicationName, B_DOCUMENT_WINDOW_LOOK, B_NORMAL_WINDOW_FEEL,
 		B_AUTO_UPDATE_SIZE_LIMITS | B_ASYNCHRONOUS_CONTROLS, workspaces),
@@ -358,7 +357,6 @@ BrowserWindow::BrowserWindow(BRect frame, SettingsMessage* appSettings, const BS
 	fMenusRunning(false),
 	fPulseRunner(NULL),
 	fVisibleInterfaceElements(interfaceElements),
-	fContext(context),
 	fAppSettings(appSettings),
 	fZoomTextOnly(false),
 	fShowTabsIfSinglePageOpen(true),
@@ -1417,7 +1415,7 @@ BrowserWindow::CreateNewTab(const BString& _url, bool select,
 	bool applyNewPagePolicy = webView == NULL;
 	// Executed in app thread (new BWebPage needs to be created in app thread).
 	if (webView == NULL)
-		webView = new BWebView("web view", fContext);
+		webView = new BWebView("web view");
 
 	bool isNewWindow = fTabManager->CountTabs() == 0;
 
@@ -1510,7 +1508,7 @@ BrowserWindow::NewPageCreated(BWebView* view, BRect windowFrame,
 {
 	if (windowFrame.IsValid()) {
 		BrowserWindow* window = new BrowserWindow(windowFrame, fAppSettings,
-			BString(), fContext, INTERFACE_ELEMENT_STATUS,
+			BString(), INTERFACE_ELEMENT_STATUS,
 			view);
 		window->Show();
 	} else

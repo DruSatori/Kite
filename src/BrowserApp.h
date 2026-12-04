@@ -31,9 +31,7 @@
 
 #include <Application.h>
 #include <Catalog.h>
-#include <NetworkCookieJar.h>
 #include <Rect.h>
-#include <UrlContext.h>
 
 
 class ConsoleWindow;
@@ -82,9 +80,7 @@ private:
 			bool				fInitialized;
 
 			SettingsMessage*	fSettings;
-			SettingsMessage*	fCookies;
 			SettingsMessage*	fSession;
-			BReference<BPrivate::Network::BUrlContext>	fContext;
 
 			DownloadWindow*		fDownloadWindow;
 			SettingsWindow*		fSettingsWindow;

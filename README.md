@@ -50,7 +50,7 @@ Four Tracker headers that WebPositive needs through `IconMenuItem.h` and `NavMen
 objects.*-release/NetNegative
 ```
 
-NetNegative keeps its settings, bookmarks, history, downloads list, credentials and the WebKit2 cookie store (`cookie.jar.db`, through `CURL_COOKIE_JAR_PATH`) in `~/config/settings/NetNegative`. The default bookmarks and the welcome page that WebPositive gets from the Haiku image are in `data/NetNegativeBookmarks.zip` (a zip with BeOS attributes, which hold the bookmark URLs). Until the package installs them, unpack them once on Haiku:
+NetNegative keeps its settings, bookmarks, history, downloads list, credentials and the WebKit2 cookie store (`cookie.jar.db`, the persistent storage path given to `BWebSettings`) in `~/config/settings/NetNegative`. The default bookmarks and the welcome page that WebPositive gets from the Haiku image are in `data/NetNegativeBookmarks.zip` (a zip with BeOS attributes, which hold the bookmark URLs). Until the package installs them, unpack them once on Haiku:
 
 ```
 mkdir -p ~/config/settings/NetNegative

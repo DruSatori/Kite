@@ -38,7 +38,7 @@
 #include <Locale.h>
 #include <Path.h>
 #include <Screen.h>
-#include <UrlContext.h>
+#include <Url.h>
 #include <debugger.h>
 
 #include <stdio.h>
@@ -51,7 +51,6 @@
 #include "SettingsWindow.h"
 #include "ConsoleWindow.h"
 #include "CookieWindow.h"
-#include "NetworkCookieJar.h"
 #include "WebKitInfo.h"
 #include "WebPage.h"
 #include "WebSettings.h"
@@ -75,9 +74,7 @@ BrowserApp::BrowserApp()
 	fLaunchRefsMessage(0),
 	fInitialized(false),
 	fSettings(NULL),
-	fCookies(NULL),
 	fSession(NULL),
-	fContext(NULL),
 	fDownloadWindow(NULL),
 	fSettingsWindow(NULL),
 	fConsoleWindow(NULL),
@@ -99,25 +96,6 @@ BrowserApp::BrowserApp()
 	}
 #endif
 
-	BString cookieStorePath = kApplicationName;
-	cookieStorePath << "/Cookies";
-	fCookies = new SettingsMessage(B_USER_SETTINGS_DIRECTORY,
-		cookieStorePath.String());
-	fContext = new BPrivate::Network::BUrlContext();
-	if (fCookies->InitCheck() == B_OK) {
-		BMessage cookieArchive = fCookies->GetValue("cookies", cookieArchive);
-		fContext->SetCookieJar(
-			BPrivate::Network::BNetworkCookieJar(&cookieArchive));
-	}
-
-	BPath curlCookies;
-	if (find_directory(B_USER_SETTINGS_DIRECTORY, &curlCookies) == B_OK
-		&& curlCookies.Append(kApplicationName) == B_OK
-		&& curlCookies.Append("cookie.jar.db") == B_OK) {
-
-		setenv("CURL_COOKIE_JAR_PATH", curlCookies.Path(), 0);
-	}
-
 	BString sessionStorePath = kApplicationName;
 	sessionStorePath << "/Session";
 	fSession = new SettingsMessage(B_USER_SETTINGS_DIRECTORY,
@@ -129,7 +107,6 @@ BrowserApp::~BrowserApp()
 {
 	delete fLaunchRefsMessage;
 	delete fSettings;
-	delete fCookies;
 	delete fSession;
 }
 
@@ -244,7 +221,7 @@ BrowserApp::ReadyToRun()
 	BWebPage::SetDownloadListener(BMessenger(fDownloadWindow));
 
 	fConsoleWindow = new ConsoleWindow(consoleWindowFrame);
-	fCookieWindow = new CookieWindow(cookieWindowFrame, fContext->GetCookieJar());
+	fCookieWindow = new CookieWindow(cookieWindowFrame);
 
 	fInitialized = true;
 
@@ -274,7 +251,7 @@ BrowserApp::ReadyToRun()
 				BString url;
 				if (archivedWindow.FindString("tab", 0, &url) == B_OK) {
 					BrowserWindow* window = new(std::nothrow) BrowserWindow(frame, fSettings, url,
-						fContext, INTERFACE_ELEMENT_ALL, NULL, workspaces);
+						INTERFACE_ELEMENT_ALL, NULL, workspaces);
 
 					if (window != NULL) {
 						window->Show();
@@ -472,12 +449,6 @@ BrowserApp::QuitRequested()
 		fCookieWindow->Unlock();
 	}
 
-	BMessage cookieArchive;
-	BPrivate::Network::BNetworkCookieJar& cookieJar = fContext->GetCookieJar();
-	cookieJar.PurgeForExit();
-	if (cookieJar.Archive(&cookieArchive) == B_OK)
-		fCookies->SetValue("cookies", cookieArchive);
-
 	return true;
 }
 
@@ -605,7 +576,7 @@ BrowserApp::_CreateNewWindow(const BString& url, bool fullscreen)
 		fLastWindowFrame.OffsetTo(50, 50);
 
 	BrowserWindow* window = new BrowserWindow(fLastWindowFrame, fSettings,
-		url, fContext);
+		url);
 	if (fullscreen)
 		window->ToggleFullscreen();
 	window->Show();

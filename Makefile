@@ -54,7 +54,7 @@ SRCS = \
 
 RDEFS = NetNegative.rdef
 
-LIBS = WebKit bnetapi netservices columnlistview shared localestub \
+LIBS = WebKit bnetapi columnlistview shared localestub \
 	be network tracker translation $(STDCPPLIBS)
 LIBPATHS = $(WEBKIT2_LIBDIR)
 
@@ -65,7 +65,6 @@ SYSTEM_INCLUDE_PATHS = \
 	$(shell findpaths -e B_FIND_PATH_HEADERS_DIRECTORY) \
 	$(shell findpaths -e B_FIND_PATH_HEADERS_DIRECTORY private) \
 	$(shell findpaths -e B_FIND_PATH_HEADERS_DIRECTORY private/interface) \
-	$(shell findpaths -e B_FIND_PATH_HEADERS_DIRECTORY private/netservices) \
 	$(shell findpaths -e B_FIND_PATH_HEADERS_DIRECTORY private/shared) \
 	$(shell findpaths -e B_FIND_PATH_HEADERS_DIRECTORY private/tracker) \
 	src/tracker-compat
