@@ -1,4 +1,4 @@
-1	thai	x-vnd.Haiku-WebPositive	2844438314
+1	thai	x-vnd.RenkuOS-NetNegative	251939524
 Authentication required	Authentication Panel		ต้องการการรับรองความถูกต้อง
 Previous	WebPositive Window		ก่อนหน้า
 (Finish: %date)	Download Window		(สิ้นสุด: %date)
@@ -51,7 +51,6 @@ Clear	WebPositive Window		ลบ
 The download could not be opened.	Download Window		ไม่สามารถเปิดการดาวน์โหลด
 Cookies for %s	Cookie Manager		คุกกี้ %s
 Close	Download Window		ปิด
-WebPositive	System name		Web Positive
 Expiration	Cookie Manager		หมดอายุ
 Reload	WebPositive Window		โหลดใหม่
 Download finished	Download Window		การดาวน์โหลดเสร็จสิ้น

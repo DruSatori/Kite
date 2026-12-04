@@ -1,4 +1,4 @@
-1	slovak	x-vnd.Haiku-WebPositive	3728631550
+1	slovak	x-vnd.RenkuOS-NetNegative	1136132760
 Authentication required	Authentication Panel		Vyžaduje sa overenie totožnosti
 Previous	WebPositive Window		Predošlé
 (Finish: %date)	Download Window		(Dokončenie: %date)
@@ -49,7 +49,6 @@ Clear	WebPositive Window		Vyčistiť
 The download could not be opened.	Download Window		Sťahovanie sa nepodarilo otvoriť.
 Cookies for %s	Cookie Manager		Cookies pre %s
 Close	Download Window		Zatvoriť
-WebPositive	System name		WebPositive
 Expiration	Cookie Manager		Expirácia
 Reload	WebPositive Window		Obnoviť
 Download finished	Download Window		Sťahovanie dokončené

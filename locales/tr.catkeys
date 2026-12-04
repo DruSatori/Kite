@@ -1,4 +1,4 @@
-1	turkish	x-vnd.Haiku-WebPositive	3459776802
+1	turkish	x-vnd.RenkuOS-NetNegative	867278012
 Authentication required	Authentication Panel		Kimlik doğrulaması gerekli
 Previous	WebPositive Window		Önceki
 Copy	Console Window		Kopyala
@@ -58,7 +58,6 @@ Clear	WebPositive Window		Temizle
 The download could not be opened.	Download Window		İndirilen öge açılamadı.
 Cookies for %s	Cookie Manager		%s için çerezler
 Close	Download Window		Kapat
-WebPositive	System name		WebPositive
 %s - Search term	Settings Window		%s — Arama terimi
 Old name: %s	BookmarkBar		Eski adı: %s
 Expiration	Cookie Manager		Son kullanım süresi

@@ -1,4 +1,4 @@
-1	ukrainian	x-vnd.Haiku-WebPositive	3459776802
+1	ukrainian	x-vnd.RenkuOS-NetNegative	867278012
 Authentication required	Authentication Panel		Потрібна автентифікація
 Previous	WebPositive Window		Попереднє
 Copy	Console Window		Копіювати
@@ -58,7 +58,6 @@ Clear	WebPositive Window		Очистити
 The download could not be opened.	Download Window		Неможливо відкрити завантажене.
 Cookies for %s	Cookie Manager		Cookies для %s
 Close	Download Window		Закрити
-WebPositive	System name		WebPositive
 %s - Search term	Settings Window		%s – Параметри пошуку
 Old name: %s	BookmarkBar		Стара назва: %s
 Expiration	Cookie Manager		Термін дії

@@ -1,4 +1,4 @@
-1	czech	x-vnd.Haiku-WebPositive	3459776802
+1	czech	x-vnd.RenkuOS-NetNegative	867278012
 Authentication required	Authentication Panel		Ověření vyžadováno
 Previous	WebPositive Window		Předchozí
 Copy	Console Window		Kopírovat
@@ -58,7 +58,6 @@ Clear	WebPositive Window		Vyčistit
 The download could not be opened.	Download Window		Stahování se nepodařilo otevřít.
 Cookies for %s	Cookie Manager		Sušenky pro %s
 Close	Download Window		Zavřít
-WebPositive	System name		WebPositive
 %s - Search term	Settings Window		%s - Hledat výraz
 Old name: %s	BookmarkBar		Původní název: %s
 Expiration	Cookie Manager		Expirace

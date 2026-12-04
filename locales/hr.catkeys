@@ -1,4 +1,4 @@
-1	croatian	x-vnd.Haiku-WebPositive	3707010395
+1	croatian	x-vnd.RenkuOS-NetNegative	1114511605
 Previous	WebPositive Window		Prethodno
 Download folder:	Settings Window		Mapa preuzimanja:
 Close window	WebPositive Window		Zatvori prozor
@@ -35,7 +35,6 @@ Clear	WebPositive Window		Očisti
 The download could not be opened.	Download Window		Preuzimanje se ne može otvoriti.
 Cookies for %s	Cookie Manager		Kolačići za %s
 Close	Download Window		Zatvori
-WebPositive	System name		WebPositive
 Expiration	Cookie Manager		Istjecanje
 Reload	WebPositive Window		Ponovno učitaj
 Download finished	Download Window		Preuzimanje završeno

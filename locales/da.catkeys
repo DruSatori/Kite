@@ -1,4 +1,4 @@
-1	danish	x-vnd.Haiku-WebPositive	3120171019
+1	danish	x-vnd.RenkuOS-NetNegative	527672229
 Authentication required	Authentication Panel		Godkendelse er påkrævet
 Previous	WebPositive Window		Forrige
 Copy	Console Window		Kopiér
@@ -54,7 +54,6 @@ Clear	WebPositive Window		Ryd
 The download could not be opened.	Download Window		Overførslen kunne ikke åbnes.
 Cookies for %s	Cookie Manager		Cookies til %s
 Close	Download Window		Luk
-WebPositive	System name		WebPositive
 %s - Search term	Settings Window		%s - søgeterm
 Expiration	Cookie Manager		Udløb
 Reload	WebPositive Window		Genindlæs

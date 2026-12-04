@@ -1,4 +1,4 @@
-1	catalan; valencian	x-vnd.Haiku-WebPositive	3459776802
+1	catalan; valencian	x-vnd.RenkuOS-NetNegative	867278012
 Authentication required	Authentication Panel		Cal autenticació
 Previous	WebPositive Window		Anterior
 Copy	Console Window		Copia
@@ -58,7 +58,6 @@ Clear	WebPositive Window		Neteja
 The download could not be opened.	Download Window		La baixada no s'ha pogut obrir.
 Cookies for %s	Cookie Manager		Galetes per a %s
 Close	Download Window		Tanca
-WebPositive	System name		WebPositive
 %s - Search term	Settings Window		%s - terme de cerca
 Old name: %s	BookmarkBar		Nom antic: %s
 Expiration	Cookie Manager		Venciment

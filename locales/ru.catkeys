@@ -1,4 +1,4 @@
-1	russian	x-vnd.Haiku-WebPositive	3459776802
+1	russian	x-vnd.RenkuOS-NetNegative	867278012
 Authentication required	Authentication Panel		Требуется авторизация
 Previous	WebPositive Window		Ранее
 Copy	Console Window		Копировать
@@ -58,7 +58,6 @@ Clear	WebPositive Window		Очистить
 The download could not be opened.	Download Window		Невозможно открыть загруженный файл.
 Cookies for %s	Cookie Manager		Куки для %s
 Close	Download Window		Закрыть
-WebPositive	System name		WebPositive
 %s - Search term	Settings Window		%s – Условия поиска
 Old name: %s	BookmarkBar		Старое название: %s
 Expiration	Cookie Manager		Срок действия

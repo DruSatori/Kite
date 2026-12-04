@@ -1,4 +1,4 @@
-1	finnish	x-vnd.Haiku-WebPositive	2402977561
+1	finnish	x-vnd.RenkuOS-NetNegative	4105446067
 Authentication required	Authentication Panel		Vaaditaan todentamista
 Previous	WebPositive Window		Edellinen
 Copy	Console Window		Kopioi
@@ -58,7 +58,6 @@ Clear	WebPositive Window		Tyhjennä
 The download could not be opened.	Download Window		Latauksen avaaminen epäonnistui.
 Cookies for %s	Cookie Manager		Evästeet kohteelle %s
 Close	Download Window		Sulje
-WebPositive	System name		WebPositive
 %s - Search term	Settings Window		%s - Hakutermi
 Old name: %s	BookmarkBar		Vanha nimi: %s
 Expiration	Cookie Manager		Erääntymisaika

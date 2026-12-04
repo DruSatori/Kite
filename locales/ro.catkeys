@@ -1,4 +1,4 @@
-1	romanian	x-vnd.Haiku-WebPositive	2402977561
+1	romanian	x-vnd.RenkuOS-NetNegative	4105446067
 Authentication required	Authentication Panel		Autentificare necesară
 Previous	WebPositive Window		Anterior
 Copy	Console Window		Copiază
@@ -58,7 +58,6 @@ Clear	WebPositive Window		Eliberează
 The download could not be opened.	Download Window		Descărcarea nu a putut fi deschisă.
 Cookies for %s	Cookie Manager		Cookies pentru %s
 Close	Download Window		Închide
-WebPositive	System name		WebPositive
 %s - Search term	Settings Window		%s - termen de căutare
 Old name: %s	BookmarkBar		Nume vechi: %s
 Expiration	Cookie Manager		Expirare

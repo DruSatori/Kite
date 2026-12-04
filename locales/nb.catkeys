@@ -1,4 +1,4 @@
-1	bokmål, norwegian; norwegian bokmål	x-vnd.Haiku-WebPositive	2402977561
+1	bokmål, norwegian; norwegian bokmål	x-vnd.RenkuOS-NetNegative	4105446067
 Authentication required	Authentication Panel		Autentisering kreves
 Previous	WebPositive Window		Forrige
 Copy	Console Window		Kopier
@@ -58,7 +58,6 @@ Clear	WebPositive Window		Tøm
 The download could not be opened.	Download Window		Nedlastingen kunne ikke åpnes.
 Cookies for %s	Cookie Manager		Informasjonskapsler for %s
 Close	Download Window		Lukk
-WebPositive	System name		WebPositive
 %s - Search term	Settings Window		%s - Søkeord
 Old name: %s	BookmarkBar		Tidligere navn: %s
 Expiration	Cookie Manager		Utløper

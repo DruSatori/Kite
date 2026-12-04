@@ -1,4 +1,4 @@
-1	spanish; castilian	x-vnd.Haiku-WebPositive	812326356
+1	spanish; castilian	x-vnd.RenkuOS-NetNegative	2514794862
 Authentication required	Authentication Panel		Autenticación requerida
 Previous	WebPositive Window		Anterior
 Copy	Console Window		Copiar
@@ -56,7 +56,6 @@ Clear	WebPositive Window		Limpiar
 The download could not be opened.	Download Window		No se pudo abrir la descarga.
 Cookies for %s	Cookie Manager		Cookies para %s
 Close	Download Window		Cerrar
-WebPositive	System name		WebPositive
 %s - Search term	Settings Window		%s - Término de búsqueda
 Expiration	Cookie Manager		Caducidad
 Reload	WebPositive Window		Recargar

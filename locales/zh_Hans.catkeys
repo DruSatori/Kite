@@ -1,4 +1,4 @@
-1	english	x-vnd.Haiku-WebPositive	2402977561
+1	english	x-vnd.RenkuOS-NetNegative	4105446067
 Authentication required	Authentication Panel		需要认证
 Previous	WebPositive Window		上一个
 Copy	Console Window		复制
@@ -58,7 +58,6 @@ Clear	WebPositive Window		清除
 The download could not be opened.	Download Window		不能打开该下载
 Cookies for %s	Cookie Manager		%s 的 Cookie
 Close	Download Window		关闭
-WebPositive	System name		WebPositive
 %s - Search term	Settings Window		%s - 搜索术语
 Old name: %s	BookmarkBar		原名称: %s
 Expiration	Cookie Manager		有效期

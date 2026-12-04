@@ -1,4 +1,4 @@
-1	swedish	x-vnd.Haiku-WebPositive	3459776802
+1	swedish	x-vnd.RenkuOS-NetNegative	867278012
 Authentication required	Authentication Panel		Autentisiering krävs
 Previous	WebPositive Window		Tidigare
 Copy	Console Window		Kopiera
@@ -58,7 +58,6 @@ Clear	WebPositive Window		Rensa
 The download could not be opened.	Download Window		Nedladdningen kunde inte öppnas.
 Cookies for %s	Cookie Manager		Kakor för %s
 Close	Download Window		Stäng
-WebPositive	System name		WebPositive
 %s - Search term	Settings Window		%s - Sökterm
 Old name: %s	BookmarkBar		Gammalt namn: %s
 Expiration	Cookie Manager		Upphör

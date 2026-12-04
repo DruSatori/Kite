@@ -1,4 +1,4 @@
-1	portuguese (brazil)	x-vnd.Haiku-WebPositive	3039931408
+1	portuguese (brazil)	x-vnd.RenkuOS-NetNegative	447432618
 Authentication required	Authentication Panel		Autenticação necessária
 Previous	WebPositive Window		Anterior
 (Finish: %date)	Download Window		(Encerrar: %date)
@@ -51,7 +51,6 @@ Clear	WebPositive Window		Limpar
 The download could not be opened.	Download Window		O download não pôde ser aberto.
 Cookies for %s	Cookie Manager		Cookies para %s
 Close	Download Window		Fechar
-WebPositive	System name		WebPositive
 %s - Search term	Settings Window		%s - Termo de busca
 Expiration	Cookie Manager		Expiração
 Reload	WebPositive Window		Recarregar

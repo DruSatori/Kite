@@ -1,4 +1,4 @@
-1	greek, modern (1453-)	x-vnd.Haiku-WebPositive	3459776802
+1	greek, modern (1453-)	x-vnd.RenkuOS-NetNegative	867278012
 Authentication required	Authentication Panel		Απαιτείται ταυτοποίηση
 Previous	WebPositive Window		Προηγούμενο
 Copy	Console Window		Αντιγραφή
@@ -58,7 +58,6 @@ Clear	WebPositive Window		Εκκαθάριση
 The download could not be opened.	Download Window		Δεν ήταν δυνατό το άνοιγμα της λήψης.
 Cookies for %s	Cookie Manager		Cookies για %s
 Close	Download Window		Κλείσιμο
-WebPositive	System name		Περιηγητής Ιστού
 %s - Search term	Settings Window		%s – όρος αναζήτησης
 Old name: %s	BookmarkBar		Παλιά ονομασία: %s
 Expiration	Cookie Manager		Λήξη

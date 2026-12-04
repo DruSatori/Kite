@@ -1,4 +1,4 @@
-1	french	x-vnd.Haiku-WebPositive	2605903443
+1	french	x-vnd.RenkuOS-NetNegative	13404653
 Authentication required	Authentication Panel		Authentification requise
 Previous	WebPositive Window		Précédent
 Copy	Console Window		Copier
@@ -58,7 +58,6 @@ Clear	WebPositive Window		Vider
 The download could not be opened.	Download Window		Impossible d’ouvrir l’objet téléchargé.
 Cookies for %s	Cookie Manager		Cookies pour %s
 Close	Download Window		Fermer
-WebPositive	System name		WebPositive
 %s - Search term	Settings Window		%s - Terme à rechercher
 Old name: %s	BookmarkBar		Ancien nom : %s
 Expiration	Cookie Manager		Expiration

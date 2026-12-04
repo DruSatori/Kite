@@ -1,4 +1,4 @@
-1	indonesian	x-vnd.Haiku-WebPositive	470843237
+1	indonesian	x-vnd.RenkuOS-NetNegative	2173311743
 Authentication required	Authentication Panel		Otentikasi dibutuhkan
 Previous	WebPositive Window		Sebelumnya
 (Finish: %date)	Download Window		(Selesai: %date)
@@ -51,7 +51,6 @@ Clear	WebPositive Window		Bersihkan
 The download could not be opened.	Download Window		Unduhan tidak bisa dibuka.
 Cookies for %s	Cookie Manager		Kuki untuk %s
 Close	Download Window		Tutup
-WebPositive	System name		WebPositive
 %s - Search term	Settings Window		%s - Istilah pencarian
 Expiration	Cookie Manager		Kedaluwarsa
 Reload	WebPositive Window		Muat ulang

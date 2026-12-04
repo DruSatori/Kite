@@ -1,4 +1,4 @@
-1	italian	x-vnd.Haiku-WebPositive	3459776802
+1	italian	x-vnd.RenkuOS-NetNegative	867278012
 Authentication required	Authentication Panel		Richiesta autenticazione
 Previous	WebPositive Window		Precedente
 Copy	Console Window		Copia
@@ -58,7 +58,6 @@ Clear	WebPositive Window		Cancella
 The download could not be opened.	Download Window		La cartella dei file scaricati non può essere aperta.
 Cookies for %s	Cookie Manager		Cookie per %s
 Close	Download Window		Chiudi
-WebPositive	System name		WebPositive
 %s - Search term	Settings Window		%s - Termine di ricerca
 Old name: %s	BookmarkBar		Vecchio nome: %s
 Expiration	Cookie Manager		Scadenza

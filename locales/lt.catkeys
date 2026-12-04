@@ -1,4 +1,4 @@
-1	lithuanian	x-vnd.Haiku-WebPositive	2410484702
+1	lithuanian	x-vnd.RenkuOS-NetNegative	4112953208
 Authentication required	Authentication Panel		Būtina nustatyti tapatybę
 Previous	WebPositive Window		Ankstesnis
 Open bookmarks confirmation	WebPositive Window		Adresyno įrašų atvėrimo patvirtinimas
@@ -42,7 +42,6 @@ Default fixed font size:	Settings Window		Numatytasis lygiapločio šrifto dydis
 Sans serif font:	Settings Window		Šriftas be užraitų:
 Clear	WebPositive Window		Išvalyti
 The download could not be opened.	Download Window		Parsiųsto failo atverti nepavyko.
-WebPositive	System name		WebPositive
 Reload	WebPositive Window		Atsiųsti iš naujo
 Username:	Authentication Panel		Naudotojo vardas:
 Hide password text	Authentication Panel		Nerodyti slaptažodžio teksto

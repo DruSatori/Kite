@@ -1,4 +1,4 @@
-1	korean	x-vnd.Haiku-WebPositive	3120171019
+1	korean	x-vnd.RenkuOS-NetNegative	527672229
 Authentication required	Authentication Panel		인증이 필요합니다
 Previous	WebPositive Window		이전
 Copy	Console Window		복사
@@ -54,7 +54,6 @@ Clear	WebPositive Window		지우기
 The download could not be opened.	Download Window		다운로드를 열 수 없습니다.
 Cookies for %s	Cookie Manager		%s의 쿠키
 Close	Download Window		닫기
-WebPositive	System name		WebPositive
 %s - Search term	Settings Window		%s - 검색 문자열
 Expiration	Cookie Manager		만료
 Reload	WebPositive Window		새로고침

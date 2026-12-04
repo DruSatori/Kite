@@ -1,4 +1,4 @@
-1	friulian	x-vnd.Haiku-WebPositive	3459776802
+1	friulian	x-vnd.RenkuOS-NetNegative	867278012
 Authentication required	Authentication Panel		Autenticazion necessarie
 Previous	WebPositive Window		Precedent
 Copy	Console Window		Copie
@@ -58,7 +58,6 @@ Clear	WebPositive Window		Nete
 The download could not be opened.	Download Window		Nol è stât pussibil vierzi il file discjariât.
 Cookies for %s	Cookie Manager		Cookie par %s
 Close	Download Window		Siere
-WebPositive	System name		WebPositive
 %s - Search term	Settings Window		%s - Tiermin di cirî
 Old name: %s	BookmarkBar		Non vecjo: %s
 Expiration	Cookie Manager		Scjadince

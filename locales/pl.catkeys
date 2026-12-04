@@ -1,4 +1,4 @@
-1	polish	x-vnd.Haiku-WebPositive	3120171019
+1	polish	x-vnd.RenkuOS-NetNegative	527672229
 Authentication required	Authentication Panel		Wymagane uwierzytelnienie
 Previous	WebPositive Window		Poprzedni
 Copy	Console Window		Kopiuj
@@ -54,7 +54,6 @@ Clear	WebPositive Window		Wyczyść
 The download could not be opened.	Download Window		Pobrania nie można otworzyć.
 Cookies for %s	Cookie Manager		Ciasteczka dla %s
 Close	Download Window		Zamknij
-WebPositive	System name		WebPositive
 %s - Search term	Settings Window		%s – Wyszukiwane hasło
 Expiration	Cookie Manager		Data ważności
 Reload	WebPositive Window		Odśwież

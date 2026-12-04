@@ -1,4 +1,4 @@
-1	belarusian	x-vnd.Haiku-WebPositive	2410484702
+1	belarusian	x-vnd.RenkuOS-NetNegative	4112953208
 Authentication required	Authentication Panel		Патрабуецца аўтарызацыя
 Previous	WebPositive Window		Папярэдні
 Open bookmarks confirmation	WebPositive Window		Падцвержваць пераход па закладкам
@@ -42,7 +42,6 @@ Default fixed font size:	Settings Window		Дапомны памер роўнаш
 Sans serif font:	Settings Window		Шрыфт Sans serif:
 Clear	WebPositive Window		Ачысьціць
 The download could not be opened.	Download Window		Немагчыма адкрыць запампованы файл.
-WebPositive	System name		WebPositive
 Reload	WebPositive Window		Перазагрузіць
 Username:	Authentication Panel		Карыстальнік:
 Hide password text	Authentication Panel		Схаваць тэкст паролю

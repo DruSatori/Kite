@@ -1,4 +1,4 @@
-1	japanese	x-vnd.Haiku-WebPositive	3459776802
+1	japanese	x-vnd.RenkuOS-NetNegative	867278012
 Authentication required	Authentication Panel		認証が必要です
 Previous	WebPositive Window		前へ
 Copy	Console Window		コピー
@@ -58,7 +58,6 @@ Clear	WebPositive Window		クリア
 The download could not be opened.	Download Window		ダウンロードファイルを開けません。
 Cookies for %s	Cookie Manager		%s 用の Cookie
 Close	Download Window		閉じる
-WebPositive	System name		WebPositive
 %s - Search term	Settings Window		%s - 検索語
 Old name: %s	BookmarkBar		以前の名前: %s
 Expiration	Cookie Manager		有効期限
