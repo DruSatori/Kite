@@ -62,8 +62,8 @@
 #undef B_TRANSLATION_CONTEXT
 #define B_TRANSLATION_CONTEXT "WebPositive"
 
-const char* kApplicationSignature = "application/x-vnd.Haiku-WebPositive";
-const char* kApplicationName = B_TRANSLATE_SYSTEM_NAME("WebPositive");
+const char* kApplicationSignature = "application/x-vnd.RenkuOS-NetNegative";
+const char* kApplicationName = B_TRANSLATE_SYSTEM_NAME("NetNegative");
 static const uint32 PRELOAD_BROWSING_HISTORY = 'plbh';
 
 
@@ -92,7 +92,7 @@ BrowserApp::BrowserApp()
 		BString text(B_TRANSLATE("Your CPU is "
 			"too old and does not support the SSE2 extensions, without which "
 			"%appname% cannot run. We recommend installing NetSurf instead."));
-		text.ReplaceFirst("%appname%", B_TRANSLATE_SYSTEM_NAME("WebPositive"));
+		text.ReplaceFirst("%appname%", B_TRANSLATE_SYSTEM_NAME("NetNegative"));
 		BAlert alert(B_TRANSLATE("No SSE2 support"), text, B_TRANSLATE("Darn!"));
 		alert.Go();
 		exit(-1);
@@ -393,7 +393,7 @@ BrowserApp::QuitRequested()
 	if (fDownloadWindow->DownloadsInProgress()) {
 		BString text(B_TRANSLATE("There are still downloads in progress, do you really "
 			"want to quit %appname% now?"));
-		text.ReplaceFirst("%appname%", B_TRANSLATE_SYSTEM_NAME("WebPositive"));
+		text.ReplaceFirst("%appname%", B_TRANSLATE_SYSTEM_NAME("NetNegative"));
 		BAlert* alert = new BAlert(B_TRANSLATE("Downloads in progress"), text,
 			B_TRANSLATE("Quit"), B_TRANSLATE("Continue downloads"));
 		int32 choice = alert->Go();
