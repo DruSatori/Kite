@@ -81,6 +81,5 @@ The WebPositive sources keep their per-file MIT and BSD notices; new NetNegative
 
 ## TODO
 
-- Own icon: `NetNegative.rdef` still carries WebPositive's icon as a placeholder.
 - Install the default bookmarks and welcome page with the package and copy them on first run.
 - The `haikuwebkit2` package should ship its headers in a `haikuwebkit2_devel` package under `develop/headers/WebKit2`.
