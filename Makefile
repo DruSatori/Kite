@@ -52,7 +52,7 @@ SRCS = \
 	src/SettingsWindow.cpp \
 	src/URLInputGroup.cpp
 
-RDEFS = src/WebPositive.rdef
+RDEFS = NetNegative.rdef
 
 LIBS = WebKit bnetapi netservices columnlistview shared localestub \
 	be network tracker translation $(STDCPPLIBS)
