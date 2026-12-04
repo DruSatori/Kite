@@ -206,6 +206,8 @@ private:
 			void				_SetAutoHideInterfaceInFullscreen(bool doIt);
 			void				_CheckAutoHideInterface();
 			void				_ShowInterface(bool show);
+			void				_EnterPageFullscreen(BWebView* view);
+			void				_LeavePageFullscreen();
 			void				_ShowProgressBar(bool);
 			void				_InvokeButtonVisibly(BButton* button);
 
@@ -260,6 +262,12 @@ private:
 
 			bool				fIsFullscreen;
 			bool				fInterfaceVisible;
+			// HTML fullscreen: the view whose page has the screen, and what
+			// entering it changed, to undo when it leaves.
+			BWebView*			fPageFullscreenView = NULL;
+			bool				fPageFullscreenMadeWindowFullscreen = false;
+			bool				fPageFullscreenHidBookmarkBar = false;
+			bool				fPageFullscreenHidFindGroup = false;
 			bool				fMenusRunning;
 			BRect				fNonFullscreenWindowFrame;
 			BMessageRunner*		fPulseRunner;

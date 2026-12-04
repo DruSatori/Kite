@@ -754,6 +754,11 @@ BrowserWindow::DispatchMessage(BMessage* message, BHandler* target)
 				return;
 			}
 		} else if (bytes[0] == B_ESCAPE && !fMenusRunning) {
+			if (fPageFullscreenView != NULL) {
+				fPageFullscreenView->exitFullScreen();
+				_LeavePageFullscreen();
+				return;
+			}
 			if (modifierKeys == B_COMMAND_KEY)
 				_ShowInterface(true);
 			else {
@@ -1027,6 +1032,24 @@ BrowserWindow::MessageReceived(BMessage* message)
 		case TOGGLE_FULLSCREEN:
 			ToggleFullscreen();
 			break;
+
+		case ENTER_FULLSCREEN:
+		{
+			BWebView* view;
+			if (message->FindPointer("view", (void**)&view) == B_OK)
+				_EnterPageFullscreen(view);
+			break;
+		}
+
+		case EXIT_FULLSCREEN:
+		{
+			BWebView* view;
+			if (message->FindPointer("view", (void**)&view) == B_OK
+				&& view == fPageFullscreenView) {
+				_LeavePageFullscreen();
+			}
+			break;
+		}
 
 		case TOGGLE_AUTO_HIDE_INTERFACE_IN_FULLSCREEN:
 			_SetAutoHideInterfaceInFullscreen(
@@ -1327,6 +1350,12 @@ BrowserWindow::SetCurrentWebView(BWebView* webView)
 	if (webView == CurrentWebView())
 		return;
 
+	if (fPageFullscreenView != NULL) {
+		// Switching or closing the tab ends the page's fullscreen.
+		fPageFullscreenView->exitFullScreen();
+		_LeavePageFullscreen();
+	}
+
 	if (CurrentWebView() != NULL) {
 		// Remember the currently focused view before switching tabs,
 		// so that we can revert the focus when switching back to this tab
@@ -1455,6 +1484,14 @@ BrowserWindow::WindowFrame() const
 void
 BrowserWindow::ToggleFullscreen()
 {
+	if (fPageFullscreenView != NULL) {
+		// F11 or the menu while a page is fullscreen: the page leaves it, and
+		// the window returns to how it was before.
+		fPageFullscreenView->exitFullScreen();
+		_LeavePageFullscreen();
+		return;
+	}
+
 	if (fIsFullscreen) {
 		MoveTo(fNonFullscreenWindowFrame.LeftTop());
 		ResizeTo(fNonFullscreenWindowFrame.Width(),
@@ -2467,6 +2504,7 @@ void
 BrowserWindow::_CheckAutoHideInterface()
 {
 	if (!fIsFullscreen || !fAutoHideInterfaceInFullscreenMode
+		|| fPageFullscreenView != NULL
 		|| (CurrentWebView() != NULL && !CurrentWebView()->IsFocus())) {
 		return;
 	}
@@ -2508,6 +2546,50 @@ BrowserWindow::_ShowInterface(bool show)
 	// Fix in Haiku?
 	while (!fLoadingProgressBar->IsHidden())
 		fLoadingProgressBar->Hide();
+}
+
+
+void
+BrowserWindow::_EnterPageFullscreen(BWebView* view)
+{
+	if (view != CurrentWebView() || fPageFullscreenView != NULL) {
+		// Only the page the user is looking at gets the screen.
+		view->exitFullScreen();
+		return;
+	}
+
+	fPageFullscreenMadeWindowFullscreen = !fIsFullscreen;
+	if (!fIsFullscreen)
+		ToggleFullscreen();
+	fPageFullscreenView = view;
+
+	_ShowInterface(false);
+	fPageFullscreenHidBookmarkBar = fBookmarkBar != NULL
+		&& !fBookmarkBar->IsHidden();
+	if (fPageFullscreenHidBookmarkBar)
+		fBookmarkBar->Hide();
+	fPageFullscreenHidFindGroup = fFindGroup->IsVisible();
+	if (fPageFullscreenHidFindGroup)
+		fFindGroup->SetVisible(false);
+	view->MakeFocus(true);
+}
+
+
+void
+BrowserWindow::_LeavePageFullscreen()
+{
+	if (fPageFullscreenView == NULL)
+		return;
+	fPageFullscreenView = NULL;
+
+	if (fPageFullscreenHidBookmarkBar)
+		fBookmarkBar->Show();
+	if (fPageFullscreenHidFindGroup)
+		fFindGroup->SetVisible(true);
+	if (fPageFullscreenMadeWindowFullscreen && fIsFullscreen)
+		ToggleFullscreen();
+	else
+		_ShowInterface(true);
 }
 
 
