@@ -1,0 +1,33 @@
+# makefile-engine output
+objects.*/
+*.o
+*.d
+
+# Generated catalogs and collected keys (locales/en.catkeys is made by
+# `make catkeys` from the sources)
+locales/en.catkeys
+*.catalog
+
+# Release tarballs are built by tools/make-tarball.sh and uploaded, never committed
+*.tar.gz
+*.tar.xz
+
+# Editor and temporary files
+*.swp
+*.bak
+*.tmp
+.DS_Store
+
+# AI agent files — local only, never commit
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+AGENTS.local.md
+GEMINI.md
+.claude/
+.codex/
+.cursor/
+.cursorrules
+.windsurf/
+.aider*
+.mcp.json
