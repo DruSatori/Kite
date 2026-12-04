@@ -9,9 +9,8 @@
 #define COOKIE_WINDOW_H
 
 
+#include <Message.h>
 #include <Window.h>
-
-#include <NetworkCookieJar.h>
 
 
 class BColumnListView;
@@ -23,8 +22,7 @@ class BString;
 
 class CookieWindow : public BWindow {
 public:
-								CookieWindow(BRect frame,
-									BPrivate::Network::BNetworkCookieJar& jar);
+								CookieWindow(BRect frame);
 	virtual	void				MessageReceived(BMessage* message);
 	virtual void				Show();
 	virtual	bool				QuitRequested();
@@ -40,7 +38,8 @@ private:
 	BColumnListView*			fCookies;
 	BStringView*				fHeaderView;
 
-	BPrivate::Network::BNetworkCookieJar&	fCookieJar;
+	// The last BWebCookieStore::GetCookies() reply.
+	BMessage					fCookieList;
 };
 
 

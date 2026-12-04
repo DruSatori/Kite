@@ -14,10 +14,10 @@
 #include <ColumnListView.h>
 #include <ColumnTypes.h>
 #include <GroupLayoutBuilder.h>
-#include <NetworkCookieJar.h>
 #include <OutlineListView.h>
 #include <ScrollView.h>
 #include <StringView.h>
+#include <WebCookieStore.h>
 
 
 #undef B_TRANSLATION_CONTEXT
@@ -28,6 +28,7 @@ enum {
 	COOKIE_EXPORT = 'cexp',
 	COOKIE_DELETE = 'cdel',
 	COOKIE_REFRESH = 'rfsh',
+	COOKIES_RECEIVED = 'crcv',
 
 	DOMAIN_SELECTED = 'dmsl'
 };
@@ -53,39 +54,52 @@ public:
 };
 
 
+// The domain a cookie is listed under: domain cookies are stored with a
+// leading '.', host-only cookies without.
+static BString
+CookieDomain(const BMessage& cookie)
+{
+	BString domain = cookie.GetString("domain", "");
+	if (domain.StartsWith("."))
+		domain.Remove(0, 1);
+	return domain;
+}
+
+
+// Shows one cookie from a BWebCookieStore::GetCookies() reply.
 class CookieRow: public BRow
 {
 public:
-	CookieRow(BColumnListView* list,
-		const BPrivate::Network::BNetworkCookie& cookie)
+	CookieRow(BColumnListView* list, const BMessage& cookie)
 		:
 		BRow(),
 		fCookie(cookie)
 	{
 		list->AddRow(this);
-		SetField(new BStringField(cookie.Name().String()), 0);
-		SetField(new BStringField(cookie.Path().String()), 1);
-		time_t expiration = cookie.ExpirationDate();
+		SetField(new BStringField(cookie.GetString("name", "")), 0);
+		SetField(new BStringField(cookie.GetString("path", "")), 1);
+		time_t expiration = cookie.GetInt64("expires", -1);
 		SetField(new BDateField(&expiration), 2);
-		SetField(new BStringField(cookie.Value().String()), 3);
+		SetField(new BStringField(cookie.GetString("value", "")), 3);
 
 		BString flags;
-		if (cookie.Secure())
-			flags = "https ";
-		if (cookie.HttpOnly())
-			flags = "http ";
+		if (cookie.GetBool("secure", false))
+			flags += "https ";
+		if (cookie.GetBool("http only", false))
+			flags += "http ";
 
-		if (cookie.IsHostOnly())
+		if (!BString(cookie.GetString("domain", "")).StartsWith("."))
 			flags += "hostOnly";
 		SetField(new BStringField(flags.String()), 4);
 	}
 
-	BPrivate::Network::BNetworkCookie& Cookie() {
-		return fCookie;
+	void Delete() {
+		BWebCookieStore::DeleteCookie(fCookie.GetString("domain", ""),
+			fCookie.GetString("path", ""), fCookie.GetString("name", ""));
 	}
 
 private:
-	BPrivate::Network::BNetworkCookie	fCookie;
+	BMessage	fCookie;
 };
 
 
@@ -104,13 +118,11 @@ public:
 };
 
 
-CookieWindow::CookieWindow(BRect frame,
-	BPrivate::Network::BNetworkCookieJar& jar)
+CookieWindow::CookieWindow(BRect frame)
 	:
 	BWindow(frame, B_TRANSLATE("Cookie manager"), B_TITLED_WINDOW,
 		B_NORMAL_WINDOW_FEEL,
-		B_AUTO_UPDATE_SIZE_LIMITS | B_ASYNCHRONOUS_CONTROLS | B_NOT_ZOOMABLE),
-	fCookieJar(jar)
+		B_AUTO_UPDATE_SIZE_LIMITS | B_ASYNCHRONOUS_CONTROLS | B_NOT_ZOOMABLE)
 {
 	BGroupLayout* root = new BGroupLayout(B_HORIZONTAL, 0.0);
 	SetLayout(root);
@@ -176,6 +188,12 @@ CookieWindow::MessageReceived(BMessage* message)
 		}
 
 		case COOKIE_REFRESH:
+			BWebCookieStore::GetCookies(BMessenger(this),
+				BMessage(COOKIES_RECEIVED));
+			return;
+
+		case COOKIES_RECEIVED:
+			fCookieList = *message;
 			_BuildDomainList();
 			return;
 
@@ -210,6 +228,13 @@ CookieWindow::QuitRequested()
 void
 CookieWindow::_BuildDomainList()
 {
+	// Keep the selected domain selected across a refresh.
+	BString selectedDomain;
+	BStringItem* selected = (BStringItem*)fDomains->ItemAt(
+		fDomains->CurrentSelection());
+	if (selected != NULL)
+		selectedDomain = selected->Text();
+
 	// Empty the domain list (TODO should we do this when hiding instead?)
 	for (int i = fDomains->FullListCountItems() - 1; i >= 1; i--) {
 		delete fDomains->FullListItemAt(i);
@@ -222,11 +247,10 @@ CookieWindow::_BuildDomainList()
 	fDomains->AddItem(rootItem);
 
 	// Populate the domain list
-	BPrivate::Network::BNetworkCookieJar::Iterator it = fCookieJar.GetIterator();
-
-	const BPrivate::Network::BNetworkCookie* cookie;
-	while ((cookie = it.NextDomain()) != NULL) {
-		_AddDomain(cookie->Domain(), false);
+	BMessage cookie;
+	for (int32 j = 0; fCookieList.FindMessage("cookie", j, &cookie) == B_OK;
+			j++) {
+		_AddDomain(CookieDomain(cookie), false);
 	}
 
 	int i = 1;
@@ -276,6 +300,19 @@ CookieWindow::_BuildDomainList()
 		i++;
 	}
 
+	for (i = 0; i < fDomains->FullListCountItems(); i++) {
+		DomainItem* item = (DomainItem*)fDomains->FullListItemAt(i);
+		if (!item->fEmpty && selectedDomain == item->Text()) {
+			fDomains->Select(fDomains->IndexOf(item));
+			return;
+		}
+	}
+
+	if (fDomains->FullListCountItems() == 0) {
+		// Nothing to select: clear what the last selection showed.
+		fHeaderView->SetText(B_TRANSLATE("The cookie jar is empty!"));
+		fCookies->Clear();
+	}
 	fDomains->Select(firstNotEmpty);
 }
 
@@ -352,64 +389,32 @@ CookieWindow::_ShowCookiesForDomain(BString domain)
 	// Empty the cookie list
 	fCookies->Clear();
 
-	// Populate the domain list
-	BPrivate::Network::BNetworkCookieJar::Iterator it
-		= fCookieJar.GetIterator();
-
-	const BPrivate::Network::BNetworkCookie* cookie;
-	/* FIXME A direct access to a domain would be needed in BNetworkCookieJar. */
-	while ((cookie = it.Next()) != NULL) {
-		if (cookie->Domain() == domain)
-			break;
+	// Populate the cookie list
+	BMessage cookie;
+	for (int32 i = 0; fCookieList.FindMessage("cookie", i, &cookie) == B_OK;
+			i++) {
+		if (CookieDomain(cookie) == domain)
+			new CookieRow(fCookies, cookie); // Attaches itself to the list
 	}
-
-	if (cookie == NULL)
-		return;
-
-	do {
-		new CookieRow(fCookies, *cookie); // Attaches itself to the list
-		cookie = it.Next();
-	} while (cookie != NULL && cookie->Domain() == domain);
 }
 
 
 void
 CookieWindow::_DeleteCookies()
 {
-	CookieRow* row;
-	CookieRow* prevRow;
-
-	for (prevRow = NULL; ; prevRow = row) {
-		row = (CookieRow*)fCookies->CurrentSelection(prevRow);
-
-		if (prevRow != NULL) {
-			fCookies->RemoveRow(prevRow);
-			delete prevRow;
-		}
-
-		if (row == NULL)
-			break;
-
-		// delete this cookie
-		BPrivate::Network::BNetworkCookie& cookie = row->Cookie();
-		cookie.SetExpirationDate(0);
-		fCookieJar.AddCookie(cookie);
+	CookieRow* row = (CookieRow*)fCookies->CurrentSelection();
+	if (row == NULL) {
+		// No cookie selected: delete every cookie of the selected domain.
+		BStringItem* item = (BStringItem*)fDomains->ItemAt(
+			fDomains->CurrentSelection());
+		if (item == NULL)
+			return;
+		BWebCookieStore::DeleteCookiesForDomain(item->Text());
+	} else {
+		for (; row != NULL; row = (CookieRow*)fCookies->CurrentSelection(row))
+			row->Delete();
 	}
 
-	// A domain was selected in the domain list
-	if (prevRow == NULL) {
-		while (true) {
-			// Clear the first cookie continuously
-			row = (CookieRow*)fCookies->RowAt(0);
-
-			if (row == NULL)
-				break;
-
-			BPrivate::Network::BNetworkCookie& cookie = row->Cookie();
-			cookie.SetExpirationDate(0);
-			fCookieJar.AddCookie(cookie);
-			fCookies->RemoveRow(row);
-			delete row;
-		}
-	}
+	// The store handles calls in order, so the refresh sees the deletion.
+	PostMessage(COOKIE_REFRESH);
 }

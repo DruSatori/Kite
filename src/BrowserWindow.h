@@ -33,7 +33,6 @@
 
 #include <Messenger.h>
 #include <String.h>
-#include <UrlContext.h>
 
 class BButton;
 class BCheckBox;
@@ -98,7 +97,7 @@ enum {
 class BrowserWindow : public BWebWindow {
 public:
 								BrowserWindow(BRect frame, SettingsMessage* appSettings,
-									const BString& url, BPrivate::Network::BUrlContext* context,
+									const BString& url,
 									uint32 interfaceElements = INTERFACE_ELEMENT_ALL,
 									BWebView* webView = NULL,
 									uint32 workspaces = B_CURRENT_WORKSPACE);
@@ -268,7 +267,6 @@ private:
 			bigtime_t			fLastMouseMovedTime;
 			BPoint				fLastMousePos;
 
-			BReference<BPrivate::Network::BUrlContext>	fContext;
 
 			// cached settings
 			SettingsMessage*	fAppSettings;
