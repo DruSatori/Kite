@@ -1118,10 +1118,20 @@ BrowserWindow::MessageReceived(BMessage* message)
 			break;
 
 		case CLOSE_TAB:
+		{
+			int32 index;
+			if (message->FindInt32("tab index", &index) != B_OK)
+				index = fTabManager->SelectedTabIndex();
+			// The page may ask first (beforeunload); it answers with
+			// CloseWindowRequested(), which sends CLOSE_TAB again with
+			// "confirmed".
+			BWebView* webView = dynamic_cast<BWebView*>(
+				fTabManager->ViewForTab(index));
+			if (webView != NULL && !message->GetBool("confirmed", false)) {
+				webView->RequestClose();
+				break;
+			}
 			if (fTabManager->CountTabs() > 1) {
-				int32 index;
-				if (message->FindInt32("tab index", &index) != B_OK)
-					index = fTabManager->SelectedTabIndex();
 				_ShutdownTab(index);
 				_UpdateTabGroupVisibility();
 			} else {
@@ -1129,6 +1139,7 @@ BrowserWindow::MessageReceived(BMessage* message)
 				PostMessage(B_QUIT_REQUESTED);
 			}
 			break;
+		}
 
 		case SELECT_TAB:
 		{
@@ -1526,8 +1537,11 @@ BrowserWindow::CloseWindowRequested(BWebView* view)
 		// Tab is already gone.
 		return;
 	}
+	// The page has already agreed to close (window.close() or
+	// BWebView::RequestClose()).
 	BMessage message(CLOSE_TAB);
 	message.AddInt32("tab index", index);
+	message.AddBool("confirmed", true);
 	PostMessage(&message, this);
 }
 
