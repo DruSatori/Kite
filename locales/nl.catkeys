@@ -1,4 +1,4 @@
-1	dutch; flemish	x-vnd.RenkuOS-NetNegative	2741381875
+1	dutch; flemish	x-vnd.RenkuOS-NetNegative	3986735450
 Authentication required	Authentication Panel		Aanmelding is vereist
 Previous	WebPositive Window		Vorige
 (Finish: %date)	Download Window		(Voltooid: %date)
@@ -6,7 +6,6 @@ Open bookmarks confirmation	WebPositive Window		Bladwijzerbevestiging openen
 Download folder:	Settings Window		Downloadmap:
 Close window	WebPositive Window		Venster sluiten
 Find:	WebPositive Window		Zoeken:
-Script console	WebPositive Window		Scriptconsole
 Fonts	Settings Window		Lettertypen
 Path	Cookie Manager		Pad
 Bookmarks	WebPositive Window		Bladwijzers
@@ -32,7 +31,6 @@ Resume prior session	Settings Window		Vorige sessie hervatten
 Match case	WebPositive Window		Hoofdlettergevoelig
 Proxy password:	Settings Window		Wachtwoord proxyserver:
 Size:	Font Selection view		Grootte:
-Page source	WebPositive Window		Paginabron
 Proxy server port:	Settings Window		Poort proxyserver:
 Error opening downloads folder	Download Window		Fout bij het openen van de downloads-map
 Show bookmark bar	WebPositive Window		Toon bladwijzerbalk
@@ -71,7 +69,6 @@ Download aborted	Download Window		Download afgebroken
 Number of days to keep links in History menu:	Settings Window		Aantal dagen dat links in het geschiedenismenu staan:
 Password:	Authentication Panel		Wachtwoord:
 Forward	WebPositive Window		Volgende
-Clear	Console Window		Legen
 Cut	URL Bar		Knippen
 View	WebPositive Window		Beeld
 Paste	URL Bar		Plakken
@@ -132,7 +129,6 @@ OK	WebPositive Window		Ok
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% van %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		Pagina opslaan als…
 Zoom text only	WebPositive Window		Alleen tekst inzoomen
-Page source error	WebPositive Window		Paginabronfout
 Auto-hide mouse pointer	Settings Window		Muisaanwijzer automatisch verbergen
 Requesting %url	WebPositive Window		Opvragen van %url
 Flags	Cookie Manager		Opties
@@ -153,6 +149,5 @@ Downloads	Download Window		Downloads
 Open blank page	Settings Window		Lege pagina openen
 Clear history	WebPositive Window		Geschiedenis legen
 Cancel	WebPositive Window		Annuleren
-Script console	Console Window		Scriptconsole
 Copy	URL Bar		Kopiëren
 Open start page	Settings Window		Startpagina openen

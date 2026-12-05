@@ -49,7 +49,6 @@
 #include "SettingsKeys.h"
 #include "SettingsMessage.h"
 #include "SettingsWindow.h"
-#include "ConsoleWindow.h"
 #include "CookieWindow.h"
 #include "WebKitInfo.h"
 #include "WebPage.h"
@@ -77,7 +76,6 @@ BrowserApp::BrowserApp()
 	fSession(NULL),
 	fDownloadWindow(NULL),
 	fSettingsWindow(NULL),
-	fConsoleWindow(NULL),
 	fCookieWindow(NULL)
 {
 #ifdef __i386__
@@ -195,8 +193,6 @@ BrowserApp::ReadyToRun()
 		defaultDownloadWindowFrame);
 	BRect settingsWindowFrame = fSettings->GetValue("settings window frame",
 		BRect());
-	BRect consoleWindowFrame = fSettings->GetValue("console window frame",
-		BRect(50, 50, 400, 300));
 	BRect cookieWindowFrame = fSettings->GetValue("cookie window frame",
 		BRect(50, 50, 400, 300));
 	bool showDownloads = fSettings->GetValue("show downloads", false);
@@ -220,7 +216,6 @@ BrowserApp::ReadyToRun()
 
 	BWebPage::SetDownloadListener(BMessenger(fDownloadWindow));
 
-	fConsoleWindow = new ConsoleWindow(consoleWindowFrame);
 	fCookieWindow = new CookieWindow(cookieWindowFrame);
 
 	fInitialized = true;
@@ -334,14 +329,8 @@ BrowserApp::MessageReceived(BMessage* message)
 	case SHOW_SETTINGS_WINDOW:
 		_ShowWindow(message, fSettingsWindow);
 		break;
-	case SHOW_CONSOLE_WINDOW:
-		_ShowWindow(message, fConsoleWindow);
-		break;
 	case SHOW_COOKIE_WINDOW:
 		_ShowWindow(message, fCookieWindow);
-		break;
-	case ADD_CONSOLE_MESSAGE:
-		fConsoleWindow->PostMessage(message);
 		break;
 
 	default:
@@ -439,10 +428,6 @@ BrowserApp::QuitRequested()
 	if (fSettingsWindow->Lock()) {
 		fSettings->SetValue("settings window frame", fSettingsWindow->Frame());
 		fSettingsWindow->Unlock();
-	}
-	if (fConsoleWindow->Lock()) {
-		fSettings->SetValue("console window frame", fConsoleWindow->Frame());
-		fConsoleWindow->Unlock();
 	}
 	if (fCookieWindow->Lock()) {
 		fSettings->SetValue("cookie window frame", fCookieWindow->Frame());

@@ -1,4 +1,4 @@
-1	esperanto	x-vnd.RenkuOS-NetNegative	447432618
+1	esperanto	x-vnd.RenkuOS-NetNegative	1692786193
 Authentication required	Authentication Panel		Aŭtentigo nepra
 Previous	WebPositive Window		Antaŭa
 (Finish: %date)	Download Window		(Fino: %date)
@@ -6,7 +6,6 @@ Open bookmarks confirmation	WebPositive Window		Konfirmo por uzi legosignaron
 Download folder:	Settings Window		Elŝutujo
 Close window	WebPositive Window		Fermi fenestron
 Find:	WebPositive Window		Serĉi:
-Script console	WebPositive Window		Skriptokonzolo
 Fonts	Settings Window		Tiparoj
 Path	Cookie Manager		Itinero
 Bookmarks	WebPositive Window		Legosignaro
@@ -32,7 +31,6 @@ Resume prior session	Settings Window		Daŭrigi antaŭan sesion
 Match case	WebPositive Window		Atenti usklecon
 Proxy password:	Settings Window		Prokurila pasvorto:
 Size:	Font Selection view		Grando:
-Page source	WebPositive Window		Paĝa fontkodo
 Proxy server port:	Settings Window		Prokurila pordnumero:
 Error opening downloads folder	Download Window		Eraro dum uzo de elŝuta dosierujo
 Show bookmark bar	WebPositive Window		Montri breton de legosignoj
@@ -70,7 +68,6 @@ Download aborted	Download Window		Elŝutado estas ĉesigita
 Number of days to keep links in History menu:	Settings Window		Nombro da tagoj por dume gardi ligilojn en historia menuo:
 Password:	Authentication Panel		Pasvorto:
 Forward	WebPositive Window		Antaŭen
-Clear	Console Window		Viŝi
 Cut	URL Bar		Eltondi
 View	WebPositive Window		Vido
 Paste	URL Bar		Alglui
@@ -131,7 +128,6 @@ OK	WebPositive Window		Bone
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% el %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		Konservi paĝon kiel...
 Zoom text only	WebPositive Window		Zomi nur tekston
-Page source error	WebPositive Window		Eraro de paĝa fonto
 Auto-hide mouse pointer	Settings Window		Aŭtomatkaŝi musan montrilon
 Requesting %url	WebPositive Window		Datumpetado de %url
 Flags	Cookie Manager		Flagoj
@@ -151,6 +147,5 @@ Downloads	Download Window		Elŝutoj
 Open blank page	Settings Window		Uzi malplenan paĝon
 Clear history	WebPositive Window		Forigi historion
 Cancel	WebPositive Window		Nuligi
-Script console	Console Window		Skriptokonzolo
 Copy	URL Bar		Kopii
 Open start page	Settings Window		Uzi komencan paĝon

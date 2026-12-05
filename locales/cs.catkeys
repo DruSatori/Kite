@@ -1,7 +1,6 @@
-1	czech	x-vnd.RenkuOS-NetNegative	867278012
+1	czech	x-vnd.RenkuOS-NetNegative	674223737
 Authentication required	Authentication Panel		Ověření vyžadováno
 Previous	WebPositive Window		Předchozí
-Copy	Console Window		Kopírovat
 (Finish: %date)	Download Window		(Dokončeno: %date)
 Open bookmarks confirmation	WebPositive Window		Otevřít potvrzení záložek
 Delete	BookmarkBar		Odstranit
@@ -9,7 +8,6 @@ Download folder:	Settings Window		Složka stahování:
 Close window	WebPositive Window		Zavřít okno
 Rename	BookmarkBar		Přejmenovat
 Find:	WebPositive Window		Najít:
-Script console	WebPositive Window		Skriptovací konzole
 There was an error setting up the bookmark.	WebPositive Window		Chyba při nastavení záložky.
 Fonts	Settings Window		Písma
 Path	Cookie Manager		Cesta
@@ -38,7 +36,6 @@ Match case	WebPositive Window		Rozlišovat velikost písmen
 Proxy password:	Settings Window		Heslo proxy:
 Failed to delete bookmark:\n'%path%'	BookmarkBar		Chyba mazání záložky:\n'%path%'
 Size:	Font Selection view		Velikost:
-Page source	WebPositive Window		Zdroj stránky
 Proxy server port:	Settings Window		Port proxy serveru:
 Error opening downloads folder	Download Window		Chyba při otevření složky pro stahování
 Show bookmark bar	WebPositive Window		Zobrazit panel záložek
@@ -78,7 +75,6 @@ Download aborted	Download Window		Stahování zrušeno
 Number of days to keep links in History menu:	Settings Window		Počet dní pro zachování odkazů v historii:
 Password:	Authentication Panel		Heslo:
 Forward	WebPositive Window		Vpřed
-Clear	Console Window		Vyčistit
 Cut	URL Bar		Vyjmout
 View	WebPositive Window		Zobrazení
 Paste	URL Bar		Vložit
@@ -109,7 +105,6 @@ There was an error trying to show the Bookmarks folder.\n\nError: %error	WebPosi
 Revert	Settings Window		Vrátit zpět
 Copy	WebPositive Window		Kopírovat
 Your CPU is too old and does not support the SSE2 extensions, without which %appname% cannot run. We recommend installing NetSurf instead.	WebPositive		Váš procesor je asi archivní kousek, nepodporuje instrukce SSE2 a bez nich %appname% nepojede. Doporučujeme raději instalaci NetSurfu.
-{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}	Console Window		{0, plural,one{Poslední řádek se opakoval.}other{Poslední řádek se opakoval # krát.}}
 Default standard font size:	Settings Window		Výchozí velikost standardního písma:
 Custom	Settings Window		Vlastní
 Bookmark this page	WebPositive Window		Přidat tuto stránku do záložek
@@ -143,7 +138,6 @@ OK	WebPositive Window		OK
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% z %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		Uložit stránku jako…
 Zoom text only	WebPositive Window		Zvětšovat pouze text
-Page source error	WebPositive Window		Chyba zdroje stránky
 Auto-hide mouse pointer	Settings Window		Automaticky skrývat ukazatel myši
 Requesting %url	WebPositive Window		Požadavek na %url
 Flags	Cookie Manager		Příznaky
@@ -168,7 +162,6 @@ Downloads	Download Window		Stažené
 Open blank page	Settings Window		Otevřít prázdnou stránku
 Clear history	WebPositive Window		Smazat historii
 Cancel	WebPositive Window		Zrušit
-Script console	Console Window		Skriptovací konzole
 Copy	URL Bar		Kopírovat
 Open in new tab	BookmarkBar		Otevřít v nové kartě
 Open start page	Settings Window		Otevřít úvodní stránku

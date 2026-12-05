@@ -1,7 +1,6 @@
-1	greek, modern (1453-)	x-vnd.RenkuOS-NetNegative	867278012
+1	greek, modern (1453-)	x-vnd.RenkuOS-NetNegative	674223737
 Authentication required	Authentication Panel		Απαιτείται ταυτοποίηση
 Previous	WebPositive Window		Προηγούμενο
-Copy	Console Window		Αντιγραφή
 (Finish: %date)	Download Window		(Ολοκλήρωση: %date)
 Open bookmarks confirmation	WebPositive Window		Άνοιγμα επιβεβαίωσης σελιδοδεικτών
 Delete	BookmarkBar		Διαγραφή
@@ -9,7 +8,6 @@ Download folder:	Settings Window		Φάκελος λήψεων:
 Close window	WebPositive Window		Κλείσιμο παραθύρου
 Rename	BookmarkBar		Μετονομασία
 Find:	WebPositive Window		Εύρεση:
-Script console	WebPositive Window		Κονσόλα σεναρίων
 There was an error setting up the bookmark.	WebPositive Window		Υπήρξε ένα πρόβλημα κατά την αποθήκευση του σελιδοδείκτη.
 Fonts	Settings Window		Γραμματοσειρές
 Path	Cookie Manager		Διαδρομή
@@ -38,7 +36,6 @@ Match case	WebPositive Window		Ταίριασμα πεζών-κεφαλαίων
 Proxy password:	Settings Window		Κωδικός μεσολαβητή:
 Failed to delete bookmark:\n'%path%'	BookmarkBar		Δεν ήταν δυνατή η διαγραφή του σελιδοδείκτη:\n"%path%"
 Size:	Font Selection view		Μέγεθος:
-Page source	WebPositive Window		Πηγαίος κώδικας σελίδας
 Proxy server port:	Settings Window		Θύρα μεσολαβητή:
 Error opening downloads folder	Download Window		Σφάλμα ανοίγματος φακέλου λήψεων
 Show bookmark bar	WebPositive Window		Εμφάνιση μπάρας σελιδοδεικτών
@@ -78,7 +75,6 @@ Download aborted	Download Window		Η λήψη ακυρώθηκε
 Number of days to keep links in History menu:	Settings Window		Αριθμός ημερών διατήρησης ιστορικού:
 Password:	Authentication Panel		Κωδικός:
 Forward	WebPositive Window		Προώθηση
-Clear	Console Window		Εκκαθάριση
 Cut	URL Bar		Αποκοπή
 View	WebPositive Window		Προβολή
 Paste	URL Bar		Επικόλληση
@@ -109,7 +105,6 @@ There was an error trying to show the Bookmarks folder.\n\nError: %error	WebPosi
 Revert	Settings Window		Επαναφορά
 Copy	WebPositive Window		Αντιγραφή
 Your CPU is too old and does not support the SSE2 extensions, without which %appname% cannot run. We recommend installing NetSurf instead.	WebPositive		Η ΚΜΕ σας είναι πολύ παλιά και δεν υποστηρίζει τις επεκτάσεις SSE2, χωρίς τις οποίες η εφαρμογή %appname% δεν μπορεί να εκτελεστεί. Σας συστήνουμε αντ' αυτού να εγκαταστήσετε την εφαρμογή NetSurf.
-{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}	Console Window		{0, plural,one{Η τελευταία γραμμή επαναλήφθηκε # φορά.}other{Η τελευταία γραμμή επαναλήφθηκε # φορές.}}
 Default standard font size:	Settings Window		Προεπιλεγμένο μέγεθος γραμματοσειράς:
 Custom	Settings Window		Προσαρμογή
 Bookmark this page	WebPositive Window		Προσθήκη στους σελιδοδείκτες
@@ -143,7 +138,6 @@ OK	WebPositive Window		Εντάξει
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% από %expectedSize%, %rate%/δευτ.)
 Save page as…	WebPositive Window		Αποθήκευση σελίδας ως…
 Zoom text only	WebPositive Window		Να μεγενθυθεί το κείμενο μόνο
-Page source error	WebPositive Window		Σφάλμα πηγαίου κώδικα σελίδας
 Auto-hide mouse pointer	Settings Window		Αυτόματη απόκρυψη δείκτη ποντικιού
 Requesting %url	WebPositive Window		Γίνεται αίτημα για %url
 Flags	Cookie Manager		Επισημάνσεις
@@ -168,7 +162,6 @@ Downloads	Download Window		Λήψεις
 Open blank page	Settings Window		Άνοιγμα κενής σελίδας
 Clear history	WebPositive Window		Εκκαθάριση ιστορικού
 Cancel	WebPositive Window		Ακύρωση
-Script console	Console Window		Κονσόλα σεναρίων
 Copy	URL Bar		Αντιγραφή
 Open in new tab	BookmarkBar		Άνοιγμα σε νέα καρτέλα
 Open start page	Settings Window		Άνοιγμα αρχικής σελίδας

@@ -1,4 +1,4 @@
-1	portuguese (brazil)	x-vnd.RenkuOS-NetNegative	447432618
+1	portuguese (brazil)	x-vnd.RenkuOS-NetNegative	1692786193
 Authentication required	Authentication Panel		Autenticação necessária
 Previous	WebPositive Window		Anterior
 (Finish: %date)	Download Window		(Encerrar: %date)
@@ -6,7 +6,6 @@ Open bookmarks confirmation	WebPositive Window		Abrir confirmação de marcadore
 Download folder:	Settings Window		Pasta de downloads:
 Close window	WebPositive Window		Fechar janela
 Find:	WebPositive Window		Localizar:
-Script console	WebPositive Window		Console de script
 Fonts	Settings Window		Fontes
 Path	Cookie Manager		Caminho
 Bookmarks	WebPositive Window		Marcadores
@@ -32,7 +31,6 @@ Resume prior session	Settings Window		Continuar sessão anterior
 Match case	WebPositive Window		Caso de compatibilidade
 Proxy password:	Settings Window		Senha do proxy:
 Size:	Font Selection view		Tamanho:
-Page source	WebPositive Window		Código-fonte da página
 Proxy server port:	Settings Window		Porta do servidor proxy:
 Error opening downloads folder	Download Window		Erro ao abrir a pasta de downloads
 Show bookmark bar	WebPositive Window		Mostrar barra de marcadores
@@ -70,7 +68,6 @@ Download aborted	Download Window		Download cancelado
 Number of days to keep links in History menu:	Settings Window		Número de dias para manter os links no menu do Histórico:
 Password:	Authentication Panel		Senha:
 Forward	WebPositive Window		Avançar
-Clear	Console Window		Limpar
 Cut	URL Bar		Recortar
 View	WebPositive Window		Visualizar
 Paste	URL Bar		Colar
@@ -131,7 +128,6 @@ OK	WebPositive Window		OK
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% de %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		Salvar página como…
 Zoom text only	WebPositive Window		Aumentar somente o texto
-Page source error	WebPositive Window		Erro no código-fonte da página
 Auto-hide mouse pointer	Settings Window		Auto-ocultar ponteiro do mouse
 Requesting %url	WebPositive Window		Solicitando %url
 Flags	Cookie Manager		Sinalizadores
@@ -151,6 +147,5 @@ Downloads	Download Window		Downloads
 Open blank page	Settings Window		Abrir página em branco
 Clear history	WebPositive Window		Limpar histórico
 Cancel	WebPositive Window		Cancelar
-Script console	Console Window		Console de script
 Copy	URL Bar		Copiar
 Open start page	Settings Window		Abrir página inicial

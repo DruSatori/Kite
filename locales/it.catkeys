@@ -1,7 +1,6 @@
-1	italian	x-vnd.RenkuOS-NetNegative	867278012
+1	italian	x-vnd.RenkuOS-NetNegative	674223737
 Authentication required	Authentication Panel		Richiesta autenticazione
 Previous	WebPositive Window		Precedente
-Copy	Console Window		Copia
 (Finish: %date)	Download Window		(Terminato: %date)
 Open bookmarks confirmation	WebPositive Window		Conferma apertura segnalibri
 Delete	BookmarkBar		Elimina
@@ -9,7 +8,6 @@ Download folder:	Settings Window		Cartella dei file scaricati:
 Close window	WebPositive Window		Chiudi finestra
 Rename	BookmarkBar		Rinomina
 Find:	WebPositive Window		Trova:
-Script console	WebPositive Window		Console
 There was an error setting up the bookmark.	WebPositive Window		Si è verificato un errore durante l'impostazione del segnalibro.
 Fonts	Settings Window		Tipi di caratteri
 Path	Cookie Manager		Percorso:
@@ -38,7 +36,6 @@ Match case	WebPositive Window		Distingui maiuscole/minuscole
 Proxy password:	Settings Window		Password server proxy:
 Failed to delete bookmark:\n'%path%'	BookmarkBar		Impossibile rimuovere il segnalibro:\n'%path%'
 Size:	Font Selection view		Dimensione:
-Page source	WebPositive Window		Sorgente della pagina
 Proxy server port:	Settings Window		Porta del server proxy:
 Error opening downloads folder	Download Window		Errore nell'apertura della cartella dei file scaricati
 Show bookmark bar	WebPositive Window		Mostra barra dei segnalibri
@@ -78,7 +75,6 @@ Download aborted	Download Window		Download interrotto
 Number of days to keep links in History menu:	Settings Window		Numero di giorni in cui mantenere i collegamenti nel menu Cronologia:
 Password:	Authentication Panel		Password:
 Forward	WebPositive Window		Avanti
-Clear	Console Window		Cancella Console
 Cut	URL Bar		Taglia
 View	WebPositive Window		Vista
 Paste	URL Bar		Incolla
@@ -109,7 +105,6 @@ There was an error trying to show the Bookmarks folder.\n\nError: %error	WebPosi
 Revert	Settings Window		Ripristina
 Copy	WebPositive Window		Copia
 Your CPU is too old and does not support the SSE2 extensions, without which %appname% cannot run. We recommend installing NetSurf instead.	WebPositive		La tua CPU è troppo vecchia e non supporta le estensioni SSE2, senza le quali %appname% non può funzionare. Ti consigliamo invece di installare NetSurf.
-{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}	Console Window		{0, plural,one{Ultima riga ripetuta # volta.}other{Ultima riga ripetuta # volte.}}
 Default standard font size:	Settings Window		Dimensione predefinita caratteri:
 Custom	Settings Window		Personalizzato
 Bookmark this page	WebPositive Window		Aggiungi questa pagina ai segnalibri
@@ -143,7 +138,6 @@ OK	WebPositive Window		OK
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% di %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		Salva pagina come…
 Zoom text only	WebPositive Window		Ingrandisci solo il testo
-Page source error	WebPositive Window		Errore nel sorgente della pagina
 Auto-hide mouse pointer	Settings Window		Nascondi automaticamente puntatore del mouse
 Requesting %url	WebPositive Window		In attesa di %url
 Flags	Cookie Manager		Attributi
@@ -168,7 +162,6 @@ Downloads	Download Window		File scaricati
 Open blank page	Settings Window		Apri pagina vuota
 Clear history	WebPositive Window		Cancella cronologia
 Cancel	WebPositive Window		Annulla
-Script console	Console Window		Console
 Copy	URL Bar		Copia
 Open in new tab	BookmarkBar		Apri in una nuova tab
 Open start page	Settings Window		Apri pagina iniziale

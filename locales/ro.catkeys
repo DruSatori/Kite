@@ -1,7 +1,6 @@
-1	romanian	x-vnd.RenkuOS-NetNegative	4105446067
+1	romanian	x-vnd.RenkuOS-NetNegative	3912391792
 Authentication required	Authentication Panel		Autentificare necesară
 Previous	WebPositive Window		Anterior
-Copy	Console Window		Copiază
 (Finish: %date)	Download Window		(Finalizare: %date)
 Open bookmarks confirmation	WebPositive Window		Deschide confirmarea marcajelor
 Delete	BookmarkBar		Șterge
@@ -9,7 +8,6 @@ Download folder:	Settings Window		Dosar de descărcări:
 Close window	WebPositive Window		Închide fereastra
 Rename	BookmarkBar		Redenumește
 Find:	WebPositive Window		Găsește:
-Script console	WebPositive Window		Consolă de script
 There was an error setting up the bookmark.	WebPositive Window		A apărut o eroare la configurarea marcajului.
 Fonts	Settings Window		Fonturi
 Path	Cookie Manager		Cale
@@ -38,7 +36,6 @@ Match case	WebPositive Window		Potrivește majusculele
 Proxy password:	Settings Window		Parolă proxy:
 Failed to delete bookmark:\n'%path%'	BookmarkBar		Nu s-a putut șterge marcajul:\n„%path%”
 Size:	Font Selection view		Dimensiune:
-Page source	WebPositive Window		Sursa paginii
 Proxy server port:	Settings Window		Portul serverului proxy:
 Error opening downloads folder	Download Window		Eroare la deschiderea dosarului de descărcări
 Show bookmark bar	WebPositive Window		Arată bara de marcaje
@@ -78,7 +75,6 @@ Download aborted	Download Window		Descărcare întreruptă
 Number of days to keep links in History menu:	Settings Window		Numărul de zile pentru păstrarea legăturilor în meniul istoric:
 Password:	Authentication Panel		Parolă:
 Forward	WebPositive Window		Înainte
-Clear	Console Window		Eliberează
 Cut	URL Bar		Taie
 View	WebPositive Window		Vizualizare
 Paste	URL Bar		Lipește
@@ -107,7 +103,6 @@ Apply	Settings Window		Aplică
 There was an error trying to show the Bookmarks folder.\n\nError: %error	WebPositive Window	Don't translate variable %error	A apărut o eroare la încercarea de a afișa dosajul de marcaje.\n\nEroare: %error
 Revert	Settings Window		Revenire
 Copy	WebPositive Window		Copiază
-{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}	Console Window		{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}
 Default standard font size:	Settings Window		Dimensiunea standard implicită a fontului:
 Custom	Settings Window		Personalizat
 Bookmark this page	WebPositive Window		Marchează această pagină
@@ -141,7 +136,6 @@ OK	WebPositive Window		OK
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% din %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		Salvează pagina ca...
 Zoom text only	WebPositive Window		Focalizează doar textul
-Page source error	WebPositive Window		Eroare de sursă a paginii
 Auto-hide mouse pointer	Settings Window		Ascunde automat indicatorul mausului
 Requesting %url	WebPositive Window		Se cere %url
 Flags	Cookie Manager		Fanioane
@@ -165,7 +159,6 @@ Downloads	Download Window		Descărcări
 Open blank page	Settings Window		Deschide o pagină vidă
 Clear history	WebPositive Window		Eliberează istoricul
 Cancel	WebPositive Window		Anulează
-Script console	Console Window		Consola de script
 Copy	URL Bar		Copiază
 Open in new tab	BookmarkBar		Deschide în filă nouă
 Open start page	Settings Window		Deschide pagina de pornire

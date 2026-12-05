@@ -1,11 +1,10 @@
-1	lithuanian	x-vnd.RenkuOS-NetNegative	4112953208
+1	lithuanian	x-vnd.RenkuOS-NetNegative	1063339487
 Authentication required	Authentication Panel		Būtina nustatyti tapatybę
 Previous	WebPositive Window		Ankstesnis
 Open bookmarks confirmation	WebPositive Window		Adresyno įrašų atvėrimo patvirtinimas
 Download folder:	Settings Window		Parsiuntimų aplankas:
 Close window	WebPositive Window		Užverti langą
 Find:	WebPositive Window		Ieškoti:
-Script console	WebPositive Window		Scenarijų pultas
 Fonts	Settings Window		Šriftai
 Bookmarks	WebPositive Window		Adresynas
 Use proxy server to connect to the internet	Settings Window		Jungimuisi prie interneto naudoti įgaliotąjį serverį
@@ -26,7 +25,6 @@ Downloads	WebPositive Window		Parsiuntimai
 Match case	WebPositive Window		Paisyti raidžių registro
 Proxy password:	Settings Window		Įgaliotojo serverio slaptažodis:
 Size:	Font Selection view		Dydis:
-Page source	WebPositive Window		Tinklapio pirminis tekstas
 Proxy server port:	Settings Window		Įgaliotojo serverio prievadas:
 Error opening downloads folder	Download Window		Klaida atveriant parsiuntimų aplanką
 Find	WebPositive Window		Ieškoti
@@ -55,7 +53,6 @@ Quit	WebPositive		Baigti darbą
 Number of days to keep links in History menu:	Settings Window		Kiek dienų laikyti saitus žurnalo meniu:
 Password:	Authentication Panel		Slaptažodis:
 Forward	WebPositive Window		Pirmyn
-Clear	Console Window		Išvalyti
 Cut	URL Bar		Iškirpti
 View	WebPositive Window		Rodymas
 Paste	URL Bar		Įdėti
@@ -108,7 +105,6 @@ Next	WebPositive Window		Toliau
 Bookmark error	WebPositive Window		Adresyno įrašo klaida
 OK	WebPositive Window		Gerai
 Zoom text only	WebPositive Window		Keisti tik teksto dydį
-Page source error	WebPositive Window		Tinklapio pirminio teksto klaida
 Auto-hide mouse pointer	Settings Window		Automatiškai slėpti pelės žymeklį
 Requesting %url	WebPositive Window		Siunčiama užklausa tinklapiui %url
 Window	WebPositive Window		Langas
@@ -125,6 +121,5 @@ Downloads	Download Window		Parsiuntimai
 Open blank page	Settings Window		Atverti tuščią tinklapį
 Clear history	WebPositive Window		Išvalyti žurnalą
 Cancel	WebPositive Window		Atsisakyti
-Script console	Console Window		Scenarijų pultas
 Copy	URL Bar		Kopijuoti
 Open start page	Settings Window		Atverti pradžios tinklapį

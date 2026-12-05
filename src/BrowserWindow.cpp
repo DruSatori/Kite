@@ -121,7 +121,7 @@ enum {
 	TOGGLE_AUTO_HIDE_INTERFACE_IN_FULLSCREEN	= 'tgah',
 	CHECK_AUTO_HIDE_INTERFACE					= 'cahi',
 
-	SHOW_PAGE_SOURCE							= 'spgs',
+	TOGGLE_INSPECTOR							= 'tins',
 
 	EDIT_SHOW_FIND_GROUP						= 'sfnd',
 	EDIT_HIDE_FIND_GROUP						= 'hfnd',
@@ -418,8 +418,8 @@ BrowserWindow::BrowserWindow(BRect frame, SettingsMessage* appSettings, const BS
 		new BMessage(SHOW_SETTINGS_WINDOW), ','));
 	menu->AddItem(new BMenuItem(B_TRANSLATE("Cookie manager"),
 		new BMessage(SHOW_COOKIE_WINDOW)));
-	menu->AddItem(new BMenuItem(B_TRANSLATE("Script console"),
-		new BMessage(SHOW_CONSOLE_WINDOW)));
+	menu->AddItem(new BMenuItem(B_TRANSLATE("Developer tools"),
+		new BMessage(TOGGLE_INSPECTOR), 'U'));
 	BMenuItem* aboutItem = new BMenuItem(B_TRANSLATE("About"),
 		new BMessage(B_ABOUT_REQUESTED));
 	menu->AddItem(aboutItem);
@@ -473,8 +473,6 @@ BrowserWindow::BrowserWindow(BRect frame, SettingsMessage* appSettings, const BS
 	fFullscreenItem = new BMenuItem(B_TRANSLATE("Full screen"),
 		new BMessage(TOGGLE_FULLSCREEN), B_RETURN);
 	menu->AddItem(fFullscreenItem);
-	menu->AddItem(new BMenuItem(B_TRANSLATE("Page source"),
-		new BMessage(SHOW_PAGE_SOURCE), 'U'));
 	mainMenu->AddItem(menu);
 
 	fHistoryMenu = new BMenu(B_TRANSLATE("History"));
@@ -721,6 +719,10 @@ BrowserWindow::DispatchMessage(BMessage* message, BHandler* target)
 
 					case B_F11_KEY:
 						PostMessage(TOGGLE_FULLSCREEN);
+						break;
+
+					case B_F12_KEY:
+						PostMessage(TOGGLE_INSPECTOR);
 						break;
 
 					default:
@@ -1060,11 +1062,9 @@ BrowserWindow::MessageReceived(BMessage* message)
 			_CheckAutoHideInterface();
 			break;
 
-		case SHOW_PAGE_SOURCE:
-			CurrentWebView()->WebPage()->SendPageSource();
-			break;
-		case B_PAGE_SOURCE_RESULT:
-			_HandlePageSourceResult(message);
+		case TOGGLE_INSPECTOR:
+			if (CurrentWebView() != NULL)
+				CurrentWebView()->toggleInspector();
 			break;
 
 		case EDIT_FIND_NEXT:
@@ -1132,7 +1132,6 @@ BrowserWindow::MessageReceived(BMessage* message)
 
 		case SHOW_DOWNLOAD_WINDOW:
 		case SHOW_SETTINGS_WINDOW:
-		case SHOW_CONSOLE_WINDOW:
 		case SHOW_COOKIE_WINDOW:
 			message->AddUInt32("workspaces", Workspaces());
 			be_app->PostMessage(message);
@@ -1240,11 +1239,6 @@ BrowserWindow::MessageReceived(BMessage* message)
 			}
 			break;
 		}
-		case ADD_CONSOLE_MESSAGE:
-			be_app->PostMessage(message);
-			BWebWindow::MessageReceived(message);
-			break;
-
 		case B_COPY_TARGET:
 		{
 			const char* filetype = message->GetString("be:filetypes");
@@ -2823,81 +2817,6 @@ BrowserWindow::_SmartURLHandler(const BString& url)
 				_VisitSearchEngine(url);
 			}
 		}
-	}
-}
-
-
-void
-BrowserWindow::_HandlePageSourceResult(const BMessage* message)
-{
-	// TODO: This should be done in an extra thread perhaps. Doing it in
-	// the application thread is not much better, since it actually draws
-	// the pages...
-
-	BPath pathToPageSource;
-
-	BString url;
-	status_t ret = message->FindString("url", &url);
-	if (ret == B_OK && url.FindFirst("file://") == 0) {
-		// Local file
-		url.Remove(0, strlen("file://"));
-		pathToPageSource.SetTo(url.String());
-	} else {
-		// Something else, store it.
-		// TODO: What if it isn't HTML, but for example SVG?
-		BString source;
-		ret = message->FindString("source", &source);
-
-		if (ret == B_OK)
-			ret = find_directory(B_SYSTEM_TEMP_DIRECTORY, &pathToPageSource);
-
-		BString tmpFileName("PageSource_");
-		tmpFileName << system_time() << ".html";
-		if (ret == B_OK)
-			ret = pathToPageSource.Append(tmpFileName.String());
-
-		BFile pageSourceFile(pathToPageSource.Path(),
-			B_CREATE_FILE | B_ERASE_FILE | B_WRITE_ONLY);
-		if (ret == B_OK)
-			ret = pageSourceFile.InitCheck();
-
-		if (ret == B_OK) {
-			ssize_t written = pageSourceFile.Write(source.String(),
-				source.Length());
-			if (written != source.Length())
-				ret = (status_t)written;
-		}
-
-		if (ret == B_OK) {
-			const char* type = "text/html";
-			size_t size = strlen(type);
-			pageSourceFile.WriteAttr("BEOS:TYPE", B_STRING_TYPE, 0, type, size);
-				// If it fails we don't care.
-		}
-	}
-
-	entry_ref ref;
-	if (ret == B_OK)
-		ret = get_ref_for_path(pathToPageSource.Path(), &ref);
-
-	if (ret == B_OK) {
-		BMessage refsMessage(B_REFS_RECEIVED);
-		ret = refsMessage.AddRef("refs", &ref);
-		if (ret == B_OK) {
-			ret = be_roster->Launch("text/x-source-code", &refsMessage);
-			if (ret == B_ALREADY_RUNNING)
-				ret = B_OK;
-		}
-	}
-
-	if (ret != B_OK) {
-		char buffer[1024];
-		snprintf(buffer, sizeof(buffer), "Failed to show the "
-			"page source: %s\n", strerror(ret));
-		BAlert* alert = new BAlert(B_TRANSLATE("Page source error"), buffer,
-			B_TRANSLATE("OK"));
-		alert->SetFlags(alert->Flags() | B_CLOSE_ON_ESCAPE);
-		alert->Go(NULL);
 	}
 }
 

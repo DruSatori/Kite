@@ -1,7 +1,6 @@
-1	japanese	x-vnd.RenkuOS-NetNegative	867278012
+1	japanese	x-vnd.RenkuOS-NetNegative	674223737
 Authentication required	Authentication Panel		認証が必要です
 Previous	WebPositive Window		前へ
-Copy	Console Window		コピー
 (Finish: %date)	Download Window		(完了: %date)
 Open bookmarks confirmation	WebPositive Window		ブックマーク表示確認を開く
 Delete	BookmarkBar		削除
@@ -9,7 +8,6 @@ Download folder:	Settings Window		ダウンロードフォルダー:
 Close window	WebPositive Window		ウィンドウを閉じる
 Rename	BookmarkBar		名前の変更
 Find:	WebPositive Window		検索:
-Script console	WebPositive Window		スクリプトコンソール
 There was an error setting up the bookmark.	WebPositive Window		ブックマークの設定時にエラーが発生しました。
 Fonts	Settings Window		フォント
 Path	Cookie Manager		パス
@@ -38,7 +36,6 @@ Match case	WebPositive Window		大文字小文字を区別
 Proxy password:	Settings Window		プロキシのパスワード:
 Failed to delete bookmark:\n'%path%'	BookmarkBar		以下のブックマークを削除できませんでした:\n'%path%'
 Size:	Font Selection view		サイズ:
-Page source	WebPositive Window		ページのソース
 Proxy server port:	Settings Window		ポート:
 Error opening downloads folder	Download Window		ダウンロードフォルダーを開けません
 Show bookmark bar	WebPositive Window		ブックマークバーの表示
@@ -78,7 +75,6 @@ Download aborted	Download Window		ダウンロードが中断されました
 Number of days to keep links in History menu:	Settings Window		履歴メニューにリンクを保存する日数:
 Password:	Authentication Panel		パスワード:
 Forward	WebPositive Window		進む
-Clear	Console Window		クリア
 Cut	URL Bar		切り取り
 View	WebPositive Window		表示
 Paste	URL Bar		貼り付け
@@ -109,7 +105,6 @@ There was an error trying to show the Bookmarks folder.\n\nError: %error	WebPosi
 Revert	Settings Window		戻す
 Copy	WebPositive Window		コピー
 Your CPU is too old and does not support the SSE2 extensions, without which %appname% cannot run. We recommend installing NetSurf instead.	WebPositive		CPUが古く、SSE2拡張をサポートしていません。そのため%appname%を動作できません。代わりにNetSurfのインストールをお勧めします
-{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}	Console Window		{0, plural,one{最後の行が # 回繰り返されました。}other{最後の行が # 回繰り返されました。}}
 Default standard font size:	Settings Window		標準フォントサイズ:
 Custom	Settings Window		ユーザー設定
 Bookmark this page	WebPositive Window		このページをブックマーク
@@ -143,7 +138,6 @@ OK	WebPositive Window		OK
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% / %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		名前を付けてページを保存...
 Zoom text only	WebPositive Window		文字サイズのみ変更
-Page source error	WebPositive Window		ページソースエラー
 Auto-hide mouse pointer	Settings Window		マウスポインターを自動的に隠す
 Requesting %url	WebPositive Window		%url の要求中
 Flags	Cookie Manager		フラグ
@@ -168,7 +162,6 @@ Downloads	Download Window		ダウンロード
 Open blank page	Settings Window		空白のページを表示
 Clear history	WebPositive Window		履歴の消去
 Cancel	WebPositive Window		中止
-Script console	Console Window		スクリプトコンソール
 Copy	URL Bar		コピー
 Open in new tab	BookmarkBar		新規タブに開く
 Open start page	Settings Window		スタートページを開く
