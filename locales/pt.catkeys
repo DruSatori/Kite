@@ -1,4 +1,4 @@
-1	portuguese	x-vnd.RenkuOS-NetNegative	2741381875
+1	portuguese	x-vnd.RenkuOS-NetNegative	3986735450
 Authentication required	Authentication Panel		Autenticação necessária
 Previous	WebPositive Window		Anterior
 (Finish: %date)	Download Window		(Fim: %date)
@@ -6,7 +6,6 @@ Open bookmarks confirmation	WebPositive Window		Confirmação de abertura de mar
 Download folder:	Settings Window		Pasta de descargas:
 Close window	WebPositive Window		Fechar janela
 Find:	WebPositive Window		Procurar:
-Script console	WebPositive Window		Consola de scripts
 Fonts	Settings Window		Tipos de letra
 Path	Cookie Manager		Caminho
 Bookmarks	WebPositive Window		Marcadores
@@ -32,7 +31,6 @@ Resume prior session	Settings Window		Retomar sessão anterior
 Match case	WebPositive Window		Distinguir maiúsculas/minúsculas
 Proxy password:	Settings Window		Palavra-passe do proxy:
 Size:	Font Selection view		Tamanho:
-Page source	WebPositive Window		Código-fonte da página
 Proxy server port:	Settings Window		Porta do servidor proxy:
 Error opening downloads folder	Download Window		Erro ao abrir a pasta de descargas
 Show bookmark bar	WebPositive Window		Mostrar barra de marcadores
@@ -71,7 +69,6 @@ Download aborted	Download Window		Descarga interrompida
 Number of days to keep links in History menu:	Settings Window		Número de dias a manter hiperligações no menu Histórico:
 Password:	Authentication Panel		Palavra-passe:
 Forward	WebPositive Window		Avançar
-Clear	Console Window		Limpar
 Cut	URL Bar		Cortar
 View	WebPositive Window		Visualização
 Paste	URL Bar		Colar
@@ -132,7 +129,6 @@ OK	WebPositive Window		OK
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% de %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		Guardar página como…
 Zoom text only	WebPositive Window		Ampliar apenas o texto
-Page source error	WebPositive Window		Erro de código-fonte da página
 Auto-hide mouse pointer	Settings Window		Esconder automaticamente o ponteiro do rato
 Requesting %url	WebPositive Window		A solicitar %url
 Flags	Cookie Manager		Atributos
@@ -153,6 +149,5 @@ Downloads	Download Window		Descargas
 Open blank page	Settings Window		Abrir página em branco
 Clear history	WebPositive Window		Limpar histórico
 Cancel	WebPositive Window		Cancelar
-Script console	Console Window		Consola de scripts
 Copy	URL Bar		Copiar
 Open start page	Settings Window		Abrir página inicial

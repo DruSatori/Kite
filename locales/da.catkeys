@@ -1,13 +1,11 @@
-1	danish	x-vnd.RenkuOS-NetNegative	527672229
+1	danish	x-vnd.RenkuOS-NetNegative	334617954
 Authentication required	Authentication Panel		Godkendelse er påkrævet
 Previous	WebPositive Window		Forrige
-Copy	Console Window		Kopiér
 (Finish: %date)	Download Window		(færdig: %date)
 Open bookmarks confirmation	WebPositive Window		Åbn bogmærkebekræftelse
 Download folder:	Settings Window		Hentningsmappe:
 Close window	WebPositive Window		Luk vindue
 Find:	WebPositive Window		Søg:
-Script console	WebPositive Window		Skriptkonsol
 There was an error setting up the bookmark.	WebPositive Window		Der opstod en fejl ved opsætning af bogmærket.
 Fonts	Settings Window		Skrifttyper
 Path	Cookie Manager		Sti
@@ -34,7 +32,6 @@ Resume prior session	Settings Window		Genoptag forrige session
 Match case	WebPositive Window		Skel mellem store og små bogstaver
 Proxy password:	Settings Window		Proxy-adgangskode:
 Size:	Font Selection view		Størrelse:
-Page source	WebPositive Window		Sidekilde
 Proxy server port:	Settings Window		Port for proxy-server:
 Error opening downloads folder	Download Window		Fejl ved åbning af hentningsmappe
 Show bookmark bar	WebPositive Window		Vis bogmærkelinje
@@ -73,7 +70,6 @@ Download aborted	Download Window		Overførsel afbrudt
 Number of days to keep links in History menu:	Settings Window		Antal dage, som lænker skal beholdes i historikmenuen:
 Password:	Authentication Panel		Adgangskode:
 Forward	WebPositive Window		Fremad
-Clear	Console Window		Ryd
 Cut	URL Bar		Klip
 View	WebPositive Window		Vis
 Paste	URL Bar		Indsæt
@@ -101,7 +97,6 @@ Apply	Settings Window		Anvend
 There was an error trying to show the Bookmarks folder.\n\nError: %error	WebPositive Window	Don't translate variable %error	Der opstod en fejl ved forsøg på at vise bogmærkemappen.\n\nFejl: %error
 Revert	Settings Window		Tilbagefør
 Copy	WebPositive Window		Kopiér
-{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}	Console Window		{0, plural,one{Sidste linje gentaget # gang.}other{Sidste linje gentaget # gange.}}
 Default standard font size:	Settings Window		Forvalgt størrelse for forvalgt skrifttype:
 Custom	Settings Window		Tilpasset
 Bookmark this page	WebPositive Window		Bogmærk denne side
@@ -135,7 +130,6 @@ OK	WebPositive Window		O.k.
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% af %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		Gem side som…
 Zoom text only	WebPositive Window		Zoom kun tekst
-Page source error	WebPositive Window		Fejl ved sidekilde
 Auto-hide mouse pointer	Settings Window		Skjul automatisk musemarkør
 Requesting %url	WebPositive Window		Anmoder %url
 Flags	Cookie Manager		Flag
@@ -156,6 +150,5 @@ Downloads	Download Window		Hentninger
 Open blank page	Settings Window		Åbn tom side
 Clear history	WebPositive Window		Ryd historik
 Cancel	WebPositive Window		Afbryd
-Script console	Console Window		Skriptkonsol
 Copy	URL Bar		Kopiér
 Open start page	Settings Window		Åbn startside

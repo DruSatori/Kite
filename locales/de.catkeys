@@ -1,7 +1,6 @@
-1	german	x-vnd.RenkuOS-NetNegative	867278012
+1	german	x-vnd.RenkuOS-NetNegative	674223737
 Authentication required	Authentication Panel		Anmeldung erforderlich
 Previous	WebPositive Window		Zurück
-Copy	Console Window		Kopieren
 (Finish: %date)	Download Window		(Fertig: %date)
 Open bookmarks confirmation	WebPositive Window		Lesezeichen öffnen
 Delete	BookmarkBar		Entfernen
@@ -9,7 +8,6 @@ Download folder:	Settings Window		Download-Ordner:
 Close window	WebPositive Window		Fenster schließen
 Rename	BookmarkBar		Umbenennen
 Find:	WebPositive Window		Suchen:
-Script console	WebPositive Window		Skript-Konsole
 There was an error setting up the bookmark.	WebPositive Window		Fehler beim erstellen des Lesezeichens.
 Fonts	Settings Window		Schriftarten
 Path	Cookie Manager		Pfad
@@ -38,7 +36,6 @@ Match case	WebPositive Window		Groß-/Kleinschreibung beachten
 Proxy password:	Settings Window		Proxy-Passwort:
 Failed to delete bookmark:\n'%path%'	BookmarkBar		Das Lesezeichen konnte nicht entfernt werden:\n'%path%'
 Size:	Font Selection view		Größe:
-Page source	WebPositive Window		Quelltext der Seite
 Proxy server port:	Settings Window		Proxy-Serverport:
 Error opening downloads folder	Download Window		Fehler beim Öffnen des Download-Ordners
 Show bookmark bar	WebPositive Window		Lesezeichenleiste einblenden
@@ -78,7 +75,6 @@ Download aborted	Download Window		Download abgebrochen
 Number of days to keep links in History menu:	Settings Window		Anzahl der Tage im Verlauf-Menü:
 Password:	Authentication Panel		Kennwort:
 Forward	WebPositive Window		Vorwärts
-Clear	Console Window		Leeren
 Cut	URL Bar		Ausschneiden
 View	WebPositive Window		Ansicht
 Paste	URL Bar		Einfügen
@@ -109,7 +105,6 @@ There was an error trying to show the Bookmarks folder.\n\nError: %error	WebPosi
 Revert	Settings Window		Anfangswerte
 Copy	WebPositive Window		Kopieren
 Your CPU is too old and does not support the SSE2 extensions, without which %appname% cannot run. We recommend installing NetSurf instead.	WebPositive		Der Prozessor ist zu alt und unterstützt keine SSE2-Erweiterungen, ohne die %appname% nicht läuft. Es wird empfohlen NetSurf zu installieren.
-{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}	Console Window		{0, plural,one{Die letzte Zeile wurde einmal wiederholt.}other{Die letzte Zeile wurde # mal wiederholt.}}
 Default standard font size:	Settings Window		Größe der Standard-Schrift:
 Custom	Settings Window		Benutzerdefiniert
 Bookmark this page	WebPositive Window		Lesezeichen für diese Seite anlegen
@@ -143,7 +138,6 @@ OK	WebPositive Window		OK
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% von %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		Seite speichern unter …
 Zoom text only	WebPositive Window		Nur Text vergrößern
-Page source error	WebPositive Window		Fehler im Quellcode der Seite
 Auto-hide mouse pointer	Settings Window		Mauszeiger automatisch ausblenden
 Requesting %url	WebPositive Window		%url wird angefordert
 Flags	Cookie Manager		Kennzeichen
@@ -168,7 +162,6 @@ Downloads	Download Window		Downloads
 Open blank page	Settings Window		Leere Seite öffnen
 Clear history	WebPositive Window		Verlauf leeren
 Cancel	WebPositive Window		Abbrechen
-Script console	Console Window		Skript-Konsole
 Copy	URL Bar		Kopieren
 Open in new tab	BookmarkBar		In neuem Reiter öffnen
 Open start page	Settings Window		Startseite öffnen

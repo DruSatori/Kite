@@ -1,7 +1,6 @@
-1	turkish	x-vnd.RenkuOS-NetNegative	867278012
+1	turkish	x-vnd.RenkuOS-NetNegative	674223737
 Authentication required	Authentication Panel		Kimlik doğrulaması gerekli
 Previous	WebPositive Window		Önceki
-Copy	Console Window		Kopyala
 (Finish: %date)	Download Window		(Bitiş: %date)
 Open bookmarks confirmation	WebPositive Window		Yer imi aç onayı
 Delete	BookmarkBar		Sil
@@ -9,7 +8,6 @@ Download folder:	Settings Window		İndirmeler klasörü
 Close window	WebPositive Window		Pencereyi kapat
 Rename	BookmarkBar		Yeniden adlandır
 Find:	WebPositive Window		Bul:
-Script console	WebPositive Window		Betik konsolu
 There was an error setting up the bookmark.	WebPositive Window		Yer imini ayarlarken bir hata oluştu.
 Fonts	Settings Window		Yazıtipleri
 Path	Cookie Manager		Yol
@@ -38,7 +36,6 @@ Match case	WebPositive Window		BÜYÜK/küçük harf duyarlı
 Proxy password:	Settings Window		Vekil parolası:
 Failed to delete bookmark:\n'%path%'	BookmarkBar		Yer imi silinemedi:\n“%path%”
 Size:	Font Selection view		Boyut:
-Page source	WebPositive Window		Sayfa kaynağı
 Proxy server port:	Settings Window		Vekil sunucu kapısı:
 Error opening downloads folder	Download Window		İndirilenler klasörü açılırken hata
 Show bookmark bar	WebPositive Window		Yer imi çubuğunu göster
@@ -78,7 +75,6 @@ Download aborted	Download Window		İndirme iptal edildi
 Number of days to keep links in History menu:	Settings Window		Geçmiş menüsünde bağlantıların tutulacağı gün sayısı:
 Password:	Authentication Panel		Parola:
 Forward	WebPositive Window		İleri
-Clear	Console Window		Temizle
 Cut	URL Bar		Kes
 View	WebPositive Window		Görüntü
 Paste	URL Bar		Yapıştır
@@ -109,7 +105,6 @@ There was an error trying to show the Bookmarks folder.\n\nError: %error	WebPosi
 Revert	Settings Window		Eski haline döndür
 Copy	WebPositive Window		Kopyala
 Your CPU is too old and does not support the SSE2 extensions, without which %appname% cannot run. We recommend installing NetSurf instead.	WebPositive		CPU’nuz pek eski ve %appname% uygulamasının çalışması için gerekli olan SSE2 genişletmelerini desteklemiyor. Bunun yerine NetSurf uygulamasını kurmanızı öneririz.
-{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}	Console Window		{0, plural,one{Son satır # kez yinelendi.}other{Son satır # kez yinelendi.}}
 Default standard font size:	Settings Window		Saptanmış standart yazıtipi boyutu:
 Custom	Settings Window		Özel
 Bookmark this page	WebPositive Window		Bu sayfaya yer imi koy
@@ -143,7 +138,6 @@ OK	WebPositive Window		Tamam
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize%/%expectedSize%, %rate%/sn)
 Save page as…	WebPositive Window		Sayfayı farklı kaydet…
 Zoom text only	WebPositive Window		Yalnızca metni büyüt
-Page source error	WebPositive Window		Sayfa kaynağı hatası
 Auto-hide mouse pointer	Settings Window		Fare imlecini kendiliğinden gizle
 Requesting %url	WebPositive Window		%url isteniyor
 Flags	Cookie Manager		Bayraklar
@@ -168,7 +162,6 @@ Downloads	Download Window		İndirmeler
 Open blank page	Settings Window		Boş sayfa aç
 Clear history	WebPositive Window		Geçmişi sil
 Cancel	WebPositive Window		Vazgeç
-Script console	Console Window		Betik konsolu
 Copy	URL Bar		Kopyala
 Open in new tab	BookmarkBar		Yeni sekmede aç
 Open start page	Settings Window		Başlangıç sayfasını aç

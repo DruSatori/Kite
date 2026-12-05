@@ -1,7 +1,6 @@
-1	spanish; castilian	x-vnd.RenkuOS-NetNegative	2514794862
+1	spanish; castilian	x-vnd.RenkuOS-NetNegative	2321740587
 Authentication required	Authentication Panel		Autenticación requerida
 Previous	WebPositive Window		Anterior
-Copy	Console Window		Copiar
 (Finish: %date)	Download Window		(Finaliza: %date)
 Open bookmarks confirmation	WebPositive Window		Confirmación para abrir marcadores
 Delete	BookmarkBar		Eliminar
@@ -9,7 +8,6 @@ Download folder:	Settings Window		Carpeta de descargas:
 Close window	WebPositive Window		Cerrar ventana
 Rename	BookmarkBar		Renombrar
 Find:	WebPositive Window		Buscar:
-Script console	WebPositive Window		Consola de scripts
 There was an error setting up the bookmark.	WebPositive Window		Ha ocurrido un error al configurar el marcador.
 Fonts	Settings Window		Tipos de letra
 Path	Cookie Manager		Ruta
@@ -36,7 +34,6 @@ Resume prior session	Settings Window		Continuar con sesión anterior
 Match case	WebPositive Window		Coincidir mayúsculas y minúsculas
 Proxy password:	Settings Window		Contraseña del proxy:
 Size:	Font Selection view		Tamaño:
-Page source	WebPositive Window		Código fuente de la página
 Proxy server port:	Settings Window		Puerto del servidor proxy:
 Error opening downloads folder	Download Window		Error al abrir la carpeta de descargas
 Show bookmark bar	WebPositive Window		Mostrar barra de marcadores
@@ -75,7 +72,6 @@ Download aborted	Download Window		Descarga cancelada
 Number of days to keep links in History menu:	Settings Window		Cantidad de días a mantener el enlace en el menú Historial:
 Password:	Authentication Panel		Contraseña:
 Forward	WebPositive Window		Siguiente
-Clear	Console Window		Limpiar
 Cut	URL Bar		Cortar
 View	WebPositive Window		Ver
 Paste	URL Bar		Pegar
@@ -103,7 +99,6 @@ Apply	Settings Window		Aplicar
 There was an error trying to show the Bookmarks folder.\n\nError: %error	WebPositive Window	Don't translate variable %error	Hubo un error al intentar mostrar la carpeta de Marcadores.\n\nError: %error
 Revert	Settings Window		Revertir
 Copy	WebPositive Window		Copiar
-{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}	Console Window		{0, plural,one{La última línea se repitió # vez.}other{La última línea se repitió # veces.}}
 Default standard font size:	Settings Window		Tamaño de texto predeterminado:
 Custom	Settings Window		Personalizado
 Bookmark this page	WebPositive Window		Agregar esta página a marcadores
@@ -137,7 +132,6 @@ OK	WebPositive Window		Aceptar
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% de %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		Guardar página como…
 Zoom text only	WebPositive Window		Zoom en el texto únicamente
-Page source error	WebPositive Window		Error del código fuente
 Auto-hide mouse pointer	Settings Window		Ocultar automáticamente el puntero del mouse
 Requesting %url	WebPositive Window		Solicitando %url
 Flags	Cookie Manager		Opciones
@@ -160,7 +154,6 @@ Downloads	Download Window		Descargas
 Open blank page	Settings Window		Abrir página en blanco
 Clear history	WebPositive Window		Borrar historial
 Cancel	WebPositive Window		Cancelar
-Script console	Console Window		Consola de scripts
 Copy	URL Bar		Copiar
 Open in new tab	BookmarkBar		Abrir en una nueva pestaña
 Open start page	Settings Window		Abrir página de inicio

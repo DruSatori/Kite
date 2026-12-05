@@ -1,7 +1,6 @@
-1	swedish	x-vnd.RenkuOS-NetNegative	867278012
+1	swedish	x-vnd.RenkuOS-NetNegative	674223737
 Authentication required	Authentication Panel		Autentisiering krävs
 Previous	WebPositive Window		Tidigare
-Copy	Console Window		Kopiera
 (Finish: %date)	Download Window		(Avsluta: %date)
 Open bookmarks confirmation	WebPositive Window		Öppna bokmärkesbekräftelse
 Delete	BookmarkBar		Radera
@@ -9,7 +8,6 @@ Download folder:	Settings Window		Nedladdningskatalog:
 Close window	WebPositive Window		Stäng fönster
 Rename	BookmarkBar		Döpa om
 Find:	WebPositive Window		Hitta:
-Script console	WebPositive Window		Skriptkonsoll
 There was an error setting up the bookmark.	WebPositive Window		Det uppstod ett fel när bokmärket skulle ställas in.
 Fonts	Settings Window		Teckensnitt
 Path	Cookie Manager		Sökväg
@@ -38,7 +36,6 @@ Match case	WebPositive Window		Matcha skiftläge
 Proxy password:	Settings Window		Lösenord för proxy:
 Failed to delete bookmark:\n'%path%'	BookmarkBar		Det gick inte att ta bort bokmärke:\n'%path%'
 Size:	Font Selection view		Storlek:
-Page source	WebPositive Window		Sidkälla
 Proxy server port:	Settings Window		Proxyserverport:
 Error opening downloads folder	Download Window		Fel vid öppning av nedladdningsmapp
 Show bookmark bar	WebPositive Window		Visa bokmärkesfältet
@@ -78,7 +75,6 @@ Download aborted	Download Window		Nedladdning avbruten
 Number of days to keep links in History menu:	Settings Window		Antal dagar att spara länkar i historikmenyn:
 Password:	Authentication Panel		Lösenord:
 Forward	WebPositive Window		Framåt
-Clear	Console Window		Rensa
 Cut	URL Bar		Klipp ut
 View	WebPositive Window		Vy
 Paste	URL Bar		Klistra in
@@ -109,7 +105,6 @@ There was an error trying to show the Bookmarks folder.\n\nError: %error	WebPosi
 Revert	Settings Window		Återgå
 Copy	WebPositive Window		Kopiera
 Your CPU is too old and does not support the SSE2 extensions, without which %appname% cannot run. We recommend installing NetSurf instead.	WebPositive		Din processor är för gammal och stöder inte SSE2-tilläggen, utan vilka %appname% inte kan köras. Vi rekommenderar att du installerar NetSurf istället.
-{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}	Console Window		{0, plural,one{Sista raden upprepades # gång.}other{Sista raden upprepades # gånger.}}
 Default standard font size:	Settings Window		Förinställd storlek för standardtypsnitt:
 Custom	Settings Window		Egen inställning
 Bookmark this page	WebPositive Window		Bokmärk den här sidan
@@ -143,7 +138,6 @@ OK	WebPositive Window		OK
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% av %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		Spara sida som…
 Zoom text only	WebPositive Window		Zooma endast text
-Page source error	WebPositive Window		Sidkällsfel
 Auto-hide mouse pointer	Settings Window		Dölj muspekare automatiskt
 Requesting %url	WebPositive Window		Begär %url
 Flags	Cookie Manager		Flaggor
@@ -168,7 +162,6 @@ Downloads	Download Window		Nedladdningar
 Open blank page	Settings Window		Öppna tom sida
 Clear history	WebPositive Window		Töm historik
 Cancel	WebPositive Window		Avbryt
-Script console	Console Window		Skriptkonsoll
 Copy	URL Bar		Kopiera
 Open in new tab	BookmarkBar		Öppna i ny flik
 Open start page	Settings Window		Öppna startsida

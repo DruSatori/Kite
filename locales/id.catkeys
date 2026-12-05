@@ -1,4 +1,4 @@
-1	indonesian	x-vnd.RenkuOS-NetNegative	2173311743
+1	indonesian	x-vnd.RenkuOS-NetNegative	3418665318
 Authentication required	Authentication Panel		Otentikasi dibutuhkan
 Previous	WebPositive Window		Sebelumnya
 (Finish: %date)	Download Window		(Selesai: %date)
@@ -6,7 +6,6 @@ Open bookmarks confirmation	WebPositive Window		Buka konfirmasi bookmark
 Download folder:	Settings Window		Folder unduhan:
 Close window	WebPositive Window		Tutup jendela
 Find:	WebPositive Window		Cari:
-Script console	WebPositive Window		Konsol skrip
 Fonts	Settings Window		Fon
 Path	Cookie Manager		Jalur
 Bookmarks	WebPositive Window		Bookmark
@@ -32,7 +31,6 @@ Resume prior session	Settings Window		Lanjutkan sesi sebelumnya
 Match case	WebPositive Window		Cocok persis
 Proxy password:	Settings Window		Sandi proksi:
 Size:	Font Selection view		Ukuran:
-Page source	WebPositive Window		Sumber halaman
 Proxy server port:	Settings Window		Port proksi server:
 Error opening downloads folder	Download Window		Galat membuka folder unduhan
 Show bookmark bar	WebPositive Window		Tampilkan bilah bookmark
@@ -70,7 +68,6 @@ Download aborted	Download Window		Unduhan dibatalkan
 Number of days to keep links in History menu:	Settings Window		Jumlah hari untuk menyimpan tautan di menu Riwayat:
 Password:	Authentication Panel		Sandi:
 Forward	WebPositive Window		Selanjutnya
-Clear	Console Window		Bersihkan
 Cut	URL Bar		Potong
 View	WebPositive Window		Tampilan
 Paste	URL Bar		Tempel
@@ -130,7 +127,6 @@ OK	WebPositive Window		OKE
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% dari %expectedSize%, %rate%/d)
 Save page as…	WebPositive Window		Simpan halaman sebagai…
 Zoom text only	WebPositive Window		Perbesar teks saja
-Page source error	WebPositive Window		Kesalahan sumber laman
 Auto-hide mouse pointer	Settings Window		Sembunyikan otomatis penunjuk tetikus
 Requesting %url	WebPositive Window		Meminta %url
 Flags	Cookie Manager		Bendera
@@ -150,6 +146,5 @@ Downloads	Download Window		Unduhan
 Open blank page	Settings Window		Buka laman kosong
 Clear history	WebPositive Window		Hapus riwayat
 Cancel	WebPositive Window		Batalkan
-Script console	Console Window		Konsol skrip
 Copy	URL Bar		Salin
 Open start page	Settings Window		Buka laman mulai

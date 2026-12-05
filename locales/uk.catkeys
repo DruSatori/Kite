@@ -1,7 +1,6 @@
-1	ukrainian	x-vnd.RenkuOS-NetNegative	867278012
+1	ukrainian	x-vnd.RenkuOS-NetNegative	674223737
 Authentication required	Authentication Panel		Потрібна автентифікація
 Previous	WebPositive Window		Попереднє
-Copy	Console Window		Копіювати
 (Finish: %date)	Download Window		(Завершення: %date)
 Open bookmarks confirmation	WebPositive Window		Відкрити підтвердження закладок
 Delete	BookmarkBar		Видалити
@@ -9,7 +8,6 @@ Download folder:	Settings Window		Папка завантажень:
 Close window	WebPositive Window		Закрити вікно
 Rename	BookmarkBar		Змінити назву
 Find:	WebPositive Window		Знайти:
-Script console	WebPositive Window		Консоль сценаріїв
 There was an error setting up the bookmark.	WebPositive Window		Під час настройки закладки сталася помилка.
 Fonts	Settings Window		Шрифти
 Path	Cookie Manager		Шлях
@@ -38,7 +36,6 @@ Match case	WebPositive Window		Враховувати регістр
 Proxy password:	Settings Window		Пароль проксі:
 Failed to delete bookmark:\n'%path%'	BookmarkBar		Помилка видалення вкладки:\n«%path%»
 Size:	Font Selection view		Розмір:
-Page source	WebPositive Window		Код сторінки
 Proxy server port:	Settings Window		Порт проксі-сервера:
 Error opening downloads folder	Download Window		Помилка відкриття папки завантажень
 Show bookmark bar	WebPositive Window		Показати панель закладок
@@ -78,7 +75,6 @@ Download aborted	Download Window		Завантаження перерване
 Number of days to keep links in History menu:	Settings Window		Кількість днів збереження посилань у меню «Історія»:
 Password:	Authentication Panel		Пароль:
 Forward	WebPositive Window		Вперед
-Clear	Console Window		Очистити
 Cut	URL Bar		Вирізати
 View	WebPositive Window		Режим перегляду
 Paste	URL Bar		Вставити
@@ -109,7 +105,6 @@ There was an error trying to show the Bookmarks folder.\n\nError: %error	WebPosi
 Revert	Settings Window		Відкат змін
 Copy	WebPositive Window		Копіювати
 Your CPU is too old and does not support the SSE2 extensions, without which %appname% cannot run. We recommend installing NetSurf instead.	WebPositive		Ваш процесор не підтримує розширення SSE2, без яких %appname% не може працювати. Ми рекомендуємо встановити NetSurf.
-{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}	Console Window		{0, plural,one{Останній рядок повторили # раз.} few{Останній рядок повторили # рази.} other{Останній рядок повторили # разів.}}
 Default standard font size:	Settings Window		Розмір шрифту за замовчуванням:
 Custom	Settings Window		Вибір користувача
 Bookmark this page	WebPositive Window		Додати до закладок
@@ -143,7 +138,6 @@ OK	WebPositive Window		ОК
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% з %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		Зберегти сторінку як…
 Zoom text only	WebPositive Window		Збільшити тільки текст
-Page source error	WebPositive Window		Помилка в коді сторінки
 Auto-hide mouse pointer	Settings Window		Автоматично приховувати курсор
 Requesting %url	WebPositive Window		Запит %url
 Flags	Cookie Manager		Позначки
@@ -168,7 +162,6 @@ Downloads	Download Window		Завантаження
 Open blank page	Settings Window		Відкрити порожню сторінку
 Clear history	WebPositive Window		Очистити історію
 Cancel	WebPositive Window		Скасувати
-Script console	Console Window		Консоль сценаріїв
 Copy	URL Bar		Копіювати
 Open in new tab	BookmarkBar		Відкрити як вкладку
 Open start page	Settings Window		Відкрити стартову сторінку

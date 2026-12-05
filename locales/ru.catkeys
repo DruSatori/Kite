@@ -1,7 +1,6 @@
-1	russian	x-vnd.RenkuOS-NetNegative	867278012
+1	russian	x-vnd.RenkuOS-NetNegative	674223737
 Authentication required	Authentication Panel		Требуется авторизация
 Previous	WebPositive Window		Ранее
-Copy	Console Window		Копировать
 (Finish: %date)	Download Window		(Завершение: %date)
 Open bookmarks confirmation	WebPositive Window		Подтверждение открытия закладок
 Delete	BookmarkBar		Удалить
@@ -9,7 +8,6 @@ Download folder:	Settings Window		Папка для загрузок:
 Close window	WebPositive Window		Закрыть окно
 Rename	BookmarkBar		Переименовать
 Find:	WebPositive Window		Найти:
-Script console	WebPositive Window		Консоль сценариев
 There was an error setting up the bookmark.	WebPositive Window		При настройке закладки произошла ошибка.
 Fonts	Settings Window		Шрифты
 Path	Cookie Manager		Путь
@@ -38,7 +36,6 @@ Match case	WebPositive Window		Учитывать регистр
 Proxy password:	Settings Window		Пароль прокси:
 Failed to delete bookmark:\n'%path%'	BookmarkBar		Не удалось удалить закладку:«%path%»
 Size:	Font Selection view		Размер:
-Page source	WebPositive Window		Код страницы
 Proxy server port:	Settings Window		Порт прокси-сервера:
 Error opening downloads folder	Download Window		Ошибка открытия каталога загрузок
 Show bookmark bar	WebPositive Window		Показать панель закладок
@@ -78,7 +75,6 @@ Download aborted	Download Window		Загрузка прервана
 Number of days to keep links in History menu:	Settings Window		Количество дней хранения ссылок в меню «История»:
 Password:	Authentication Panel		Пароль:
 Forward	WebPositive Window		Вперёд
-Clear	Console Window		Очистить
 Cut	URL Bar		Вырезать
 View	WebPositive Window		Вид
 Paste	URL Bar		Вставить
@@ -109,7 +105,6 @@ There was an error trying to show the Bookmarks folder.\n\nError: %error	WebPosi
 Revert	Settings Window		Откатить
 Copy	WebPositive Window		Копировать
 Your CPU is too old and does not support the SSE2 extensions, without which %appname% cannot run. We recommend installing NetSurf instead.	WebPositive		Ваш процессор не поддерживает расширения SSE2, без которых %appname% не может работать. Мы рекомендуем установить NetSurf.
-{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}	Console Window		{0, plural,one{Крайняя строка повторена́ # раз.} few{Крайняя строка повторена́ # раза.} other{Крайняя строка повторена́ # раз.}}
 Default standard font size:	Settings Window		Размер стандартного шрифта:
 Custom	Settings Window		Вручную
 Bookmark this page	WebPositive Window		Добавить в закладки
@@ -143,7 +138,6 @@ OK	WebPositive Window		OK
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% из %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		Сохранить страницу как…
 Zoom text only	WebPositive Window		Масштабировать только текст
-Page source error	WebPositive Window		Ошибка в исходном коде страницы
 Auto-hide mouse pointer	Settings Window		Автоматически скрывать курсор
 Requesting %url	WebPositive Window		Запрашивается %url
 Flags	Cookie Manager		Флаги
@@ -168,7 +162,6 @@ Downloads	Download Window		Загрузки
 Open blank page	Settings Window		Открыть пустую страницу
 Clear history	WebPositive Window		Очистить историю
 Cancel	WebPositive Window		Отменить
-Script console	Console Window		Консоль сценариев
 Copy	URL Bar		Копировать
 Open in new tab	BookmarkBar		Открыть в новой вкладке
 Open start page	Settings Window		Открыть стартовую страницу

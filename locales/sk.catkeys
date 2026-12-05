@@ -1,4 +1,4 @@
-1	slovak	x-vnd.RenkuOS-NetNegative	1136132760
+1	slovak	x-vnd.RenkuOS-NetNegative	2381486335
 Authentication required	Authentication Panel		Vyžaduje sa overenie totožnosti
 Previous	WebPositive Window		Predošlé
 (Finish: %date)	Download Window		(Dokončenie: %date)
@@ -6,7 +6,6 @@ Open bookmarks confirmation	WebPositive Window		Otvoriť potvrdenie záložiek
 Download folder:	Settings Window		Priečinok sťahovaní:
 Close window	WebPositive Window		Zatvoriť okno
 Find:	WebPositive Window		Nájsť:
-Script console	WebPositive Window		Konzola skriptov
 Fonts	Settings Window		Písma
 Path	Cookie Manager		Cesta
 Bookmarks	WebPositive Window		Záložky
@@ -30,7 +29,6 @@ Downloads	WebPositive Window		Sťahovania
 Match case	WebPositive Window		Rozlišovať veľkosť písmen
 Proxy password:	Settings Window		Heslo proxy:
 Size:	Font Selection view		Veľkosť:
-Page source	WebPositive Window		Zdroj stránky
 Proxy server port:	Settings Window		Port servera proxy:
 Error opening downloads folder	Download Window		Chyba pri otváraní priečinka sťahovaní
 Show bookmark bar	WebPositive Window		Zobraziť panel záložiek
@@ -67,7 +65,6 @@ Download aborted	Download Window		Sťahovanie zrušené
 Number of days to keep links in History menu:	Settings Window		Koľko dní ponechať odkazy v menu História:
 Password:	Authentication Panel		Heslo:
 Forward	WebPositive Window		Dopredu
-Clear	Console Window		Vyčistiť
 Cut	URL Bar		Vystrihnúť
 View	WebPositive Window		Zobrazenie
 Paste	URL Bar		Vložiť
@@ -125,7 +122,6 @@ Bookmark error	WebPositive Window		Chyba záložky
 OK	WebPositive Window		OK
 Save page as…	WebPositive Window		Uložiť stránku ako…
 Zoom text only	WebPositive Window		Zväčšovať iba text
-Page source error	WebPositive Window		Chyba zdroja stránky
 Auto-hide mouse pointer	Settings Window		Automaticky skrývať ukazovateľ myši
 Requesting %url	WebPositive Window		Požiadavka na %url
 Flags	Cookie Manager		Príznaky
@@ -144,6 +140,5 @@ Downloads	Download Window		Sťahovania
 Open blank page	Settings Window		Otvoriť prázdnu stránku
 Clear history	WebPositive Window		Vymazať históriu
 Cancel	WebPositive Window		Zrušiť
-Script console	Console Window		Konzola skriptov
 Copy	URL Bar		Skopírovať
 Open start page	Settings Window		Otvoriť úvodnú stránku

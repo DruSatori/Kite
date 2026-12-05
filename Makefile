@@ -43,7 +43,6 @@ SRCS = \
 	src/BrowserApp.cpp \
 	src/BrowserWindow.cpp \
 	src/BrowsingHistory.cpp \
-	src/ConsoleWindow.cpp \
 	src/CookieWindow.cpp \
 	src/CredentialsStorage.cpp \
 	src/DownloadProgressView.cpp \

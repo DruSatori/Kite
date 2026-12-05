@@ -1,7 +1,6 @@
-1	english	x-vnd.RenkuOS-NetNegative	4105446067
+1	english	x-vnd.RenkuOS-NetNegative	3912391792
 Authentication required	Authentication Panel		需要认证
 Previous	WebPositive Window		上一个
-Copy	Console Window		复制
 (Finish: %date)	Download Window		(完成: %date)
 Open bookmarks confirmation	WebPositive Window		确认打开书签
 Delete	BookmarkBar		删除
@@ -9,7 +8,6 @@ Download folder:	Settings Window		下载文件夹：
 Close window	WebPositive Window		关闭窗口
 Rename	BookmarkBar		重命名
 Find:	WebPositive Window		查找：
-Script console	WebPositive Window		脚本控制台
 There was an error setting up the bookmark.	WebPositive Window		设置书签时出错。
 Fonts	Settings Window		字体
 Path	Cookie Manager		路径
@@ -38,7 +36,6 @@ Match case	WebPositive Window		匹配大小写
 Proxy password:	Settings Window		代理密码:
 Failed to delete bookmark:\n'%path%'	BookmarkBar		删除书签失败：\n'%path%'
 Size:	Font Selection view		大小：
-Page source	WebPositive Window		页面源
 Proxy server port:	Settings Window		代理服务器端口：
 Error opening downloads folder	Download Window		打开下载文件夹时发生错误
 Show bookmark bar	WebPositive Window		显示书签栏
@@ -78,7 +75,6 @@ Download aborted	Download Window		下载中止
 Number of days to keep links in History menu:	Settings Window		在历史记录菜单中保留链接的天数：
 Password:	Authentication Panel		密码:
 Forward	WebPositive Window		前进
-Clear	Console Window		清除
 Cut	URL Bar		剪切
 View	WebPositive Window		视图
 Paste	URL Bar		粘贴
@@ -107,7 +103,6 @@ Apply	Settings Window		应用
 There was an error trying to show the Bookmarks folder.\n\nError: %error	WebPositive Window	Don't translate variable %error	尝试显示书签目录发生错误。\n\n错误：%error
 Revert	Settings Window		恢复
 Copy	WebPositive Window		复制
-{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}	Console Window		{0, plural,one{最后一行重复了 # 次。}other{最后一行重复了 # 次。}}
 Default standard font size:	Settings Window		默认标准字体大小：
 Custom	Settings Window		自定义
 Bookmark this page	WebPositive Window		添加页面到书签
@@ -141,7 +136,6 @@ OK	WebPositive Window		确定
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(已下载 %currentSize%, 共 %expectedSize%, 速度 %rate%/s)
 Save page as…	WebPositive Window		页面保存为…
 Zoom text only	WebPositive Window		仅缩放文本
-Page source error	WebPositive Window		网页源代码错误
 Auto-hide mouse pointer	Settings Window		自动隐藏鼠标指针
 Requesting %url	WebPositive Window		正在请求 %url
 Flags	Cookie Manager		标志
@@ -165,7 +159,6 @@ Downloads	Download Window		下载
 Open blank page	Settings Window		打开空白页
 Clear history	WebPositive Window		清空历史记录
 Cancel	WebPositive Window		取消
-Script console	Console Window		脚本控制台
 Copy	URL Bar		复制
 Open in new tab	BookmarkBar		在新标签中打开
 Open start page	Settings Window		打开起始页

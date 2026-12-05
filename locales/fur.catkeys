@@ -1,7 +1,6 @@
-1	friulian	x-vnd.RenkuOS-NetNegative	867278012
+1	friulian	x-vnd.RenkuOS-NetNegative	674223737
 Authentication required	Authentication Panel		Autenticazion necessarie
 Previous	WebPositive Window		Precedent
-Copy	Console Window		Copie
 (Finish: %date)	Download Window		(Terminât: %date)
 Open bookmarks confirmation	WebPositive Window		Conferme vierzidure dai segnelibris
 Delete	BookmarkBar		Elimine
@@ -9,7 +8,6 @@ Download folder:	Settings Window		Cartele dai file discjariâts:
 Close window	WebPositive Window		Siere barcon
 Rename	BookmarkBar		Cambie non
 Find:	WebPositive Window		Cjate:
-Script console	WebPositive Window		Console script
 There was an error setting up the bookmark.	WebPositive Window		Al è vignût fûr un erôr tal configurâ il segnelibri.
 Fonts	Settings Window		Caratars
 Path	Cookie Manager		Percors
@@ -38,7 +36,6 @@ Match case	WebPositive Window		Corispondence maiusc./minusc.
 Proxy password:	Settings Window		Peraule di ordin dal proxy:
 Failed to delete bookmark:\n'%path%'	BookmarkBar		Impussibil eliminâ il segnelibri:\n'%path%'
 Size:	Font Selection view		Dimension:
-Page source	WebPositive Window		Sorzint de pagjine
 Proxy server port:	Settings Window		Puarte servidôr proxy:
 Error opening downloads folder	Download Window		Erôr tal vierzi la cartele dai files discjariâts
 Show bookmark bar	WebPositive Window		Mostre sbare dai segnelibris
@@ -78,7 +75,6 @@ Download aborted	Download Window		Discjariament interot
 Number of days to keep links in History menu:	Settings Window		Numar di dîs che si à di tignî i colegaments tal menù Cronologjie:
 Password:	Authentication Panel		Peraule di ordin:
 Forward	WebPositive Window		Indenant
-Clear	Console Window		Nete
 Cut	URL Bar		Taie
 View	WebPositive Window		Viodude
 Paste	URL Bar		Tache
@@ -109,7 +105,6 @@ There was an error trying to show the Bookmarks folder.\n\nError: %error	WebPosi
 Revert	Settings Window		Ripristine
 Copy	WebPositive Window		Copie
 Your CPU is too old and does not support the SSE2 extensions, without which %appname% cannot run. We recommend installing NetSurf instead.	WebPositive		La tô CPU e je masse vecje e no supuarte lis estensions SSE2, cence chês %appname% nol pues funzionâ. Al so puest o conseìn la instalazion di NetSurf.
-{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}	Console Window		{0, plural,one{Ultime rie ripetude # volte.}other{Ultime rie ripetude # voltis.}}
 Default standard font size:	Settings Window		Dimension predefinide dal caratar standard:
 Custom	Settings Window		Personalizât
 Bookmark this page	WebPositive Window		Zonte cheste pagjine ai segnelibris
@@ -143,7 +138,6 @@ OK	WebPositive Window		Va ben
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% di %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		Salve pagjine come…
 Zoom text only	WebPositive Window		Ingrandìs dome il test
-Page source error	WebPositive Window		Erôr sorzint pagjine
 Auto-hide mouse pointer	Settings Window		Plate in automatic il pontadôr dal mouse
 Requesting %url	WebPositive Window		In spiete di %url
 Flags	Cookie Manager		Atribûts
@@ -168,7 +162,6 @@ Downloads	Download Window		Files discjariâts
 Open blank page	Settings Window		Vierç pagjine vueide
 Clear history	WebPositive Window		Nete cronologjie
 Cancel	WebPositive Window		Anule
-Script console	Console Window		Console script
 Copy	URL Bar		Copie
 Open in new tab	BookmarkBar		Vierç intune gnove schede
 Open start page	Settings Window		Vierç pagjine iniziâl

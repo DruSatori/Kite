@@ -1,7 +1,6 @@
-1	finnish	x-vnd.RenkuOS-NetNegative	4105446067
+1	finnish	x-vnd.RenkuOS-NetNegative	3912391792
 Authentication required	Authentication Panel		Vaaditaan todentamista
 Previous	WebPositive Window		Edellinen
-Copy	Console Window		Kopioi
 (Finish: %date)	Download Window		(Päättyi: %date)
 Open bookmarks confirmation	WebPositive Window		Avaa kirjanmerkkien vahvistus
 Delete	BookmarkBar		Poista
@@ -9,7 +8,6 @@ Download folder:	Settings Window		Latauskansio:
 Close window	WebPositive Window		Sulje ikkuna
 Rename	BookmarkBar		Nimeä uudelleen
 Find:	WebPositive Window		Etsi:
-Script console	WebPositive Window		Skriptipääteikkuna
 There was an error setting up the bookmark.	WebPositive Window		Kirjanmerkin asettamisessa tapahtui virhe.
 Fonts	Settings Window		Kirjasimet
 Path	Cookie Manager		Polku
@@ -38,7 +36,6 @@ Match case	WebPositive Window		Täsmää kirjainkoko
 Proxy password:	Settings Window		Välityspalvelimen salasana:
 Failed to delete bookmark:\n'%path%'	BookmarkBar		Kirjanmerkin poistaminen epäonnistui:\n'%path%'
 Size:	Font Selection view		Koko:
-Page source	WebPositive Window		Sivulähde
 Proxy server port:	Settings Window		Välityspalvelimen portti:
 Error opening downloads folder	Download Window		Virhe avattaessa lataukset-kansiota
 Show bookmark bar	WebPositive Window		Näytä kirjanmerkkipalkki
@@ -78,7 +75,6 @@ Download aborted	Download Window		Lataus keskeytettiin
 Number of days to keep links in History menu:	Settings Window		Kuinka monta päivää linkit pidetään Historia-valikossa:
 Password:	Authentication Panel		Salasana:
 Forward	WebPositive Window		Edelleen
-Clear	Console Window		Tyhjennä
 Cut	URL Bar		Leikkaa
 View	WebPositive Window		Näkymä
 Paste	URL Bar		Liitä
@@ -107,7 +103,6 @@ Apply	Settings Window		Toteuta
 There was an error trying to show the Bookmarks folder.\n\nError: %error	WebPositive Window	Don't translate variable %error	Tapahtui virhe yritettäessä näyttää kirjanmerkkikansiota.\n\nVirhe: %error
 Revert	Settings Window		Palauta
 Copy	WebPositive Window		Kopioi
-{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}	Console Window		{0, plural,one{Viimeinen rivi toistettiin # kerran.}other{Viimeinen rivi toistettiin # kertaa.}}
 Default standard font size:	Settings Window		Vakiokirjasimen oletuskoko:
 Custom	Settings Window		Mukautettu
 Bookmark this page	WebPositive Window		Merkitse tämä sivu kirjanmerkillä
@@ -141,7 +136,6 @@ OK	WebPositive Window		Valmis
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% / %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		Tallenna sivu nimellä...
 Zoom text only	WebPositive Window		Kavenna tai avarra vain tekstiä
-Page source error	WebPositive Window		Sivulähdevirhe
 Auto-hide mouse pointer	Settings Window		Piilota hiiren osoitin automaattisesti
 Requesting %url	WebPositive Window		Pyydetään verkko-osoite %url
 Flags	Cookie Manager		Liput
@@ -165,7 +159,6 @@ Downloads	Download Window		Lataukset
 Open blank page	Settings Window		Avaa tyhjä sivu
 Clear history	WebPositive Window		Tyhjennä historia
 Cancel	WebPositive Window		Peru
-Script console	Console Window		Skriptipääteikkuna
 Copy	URL Bar		Kopioi
 Open in new tab	BookmarkBar		Avaa uudessa välilehdessä
 Open start page	Settings Window		Avaa avaussivu

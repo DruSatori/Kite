@@ -1,13 +1,11 @@
-1	korean	x-vnd.RenkuOS-NetNegative	527672229
+1	korean	x-vnd.RenkuOS-NetNegative	334617954
 Authentication required	Authentication Panel		인증이 필요합니다
 Previous	WebPositive Window		이전
-Copy	Console Window		복사
 (Finish: %date)	Download Window		(완료: %date)
 Open bookmarks confirmation	WebPositive Window		북마크 확인 열기
 Download folder:	Settings Window		다운로드 폴더:
 Close window	WebPositive Window		창 닫기
 Find:	WebPositive Window		찾기:
-Script console	WebPositive Window		스크립트 콘솔
 There was an error setting up the bookmark.	WebPositive Window		북마크 설정 과정에서 오류가 발생했습니다.
 Fonts	Settings Window		글꼴
 Path	Cookie Manager		경로
@@ -34,7 +32,6 @@ Resume prior session	Settings Window		이전 세션 재개
 Match case	WebPositive Window		대소문자 구분
 Proxy password:	Settings Window		프록시 비밀번호:
 Size:	Font Selection view		크기:
-Page source	WebPositive Window		페이지 소스
 Proxy server port:	Settings Window		프록시 서버 포트:
 Error opening downloads folder	Download Window		다운로드 폴더를 여는데 오류가 발생했습니다
 Show bookmark bar	WebPositive Window		북마크바 보기
@@ -73,7 +70,6 @@ Download aborted	Download Window		다운로드 중단됨
 Number of days to keep links in History menu:	Settings Window		검색기록 메뉴에 링크를 유지할 기간:
 Password:	Authentication Panel		비밀번호:
 Forward	WebPositive Window		앞으로
-Clear	Console Window		지우기
 Cut	URL Bar		자르기
 View	WebPositive Window		보기
 Paste	URL Bar		붙여넣기
@@ -101,7 +97,6 @@ Apply	Settings Window		적용
 There was an error trying to show the Bookmarks folder.\n\nError: %error	WebPositive Window	Don't translate variable %error	북마크 폴더를 표시하는 데 오류가 발생했습니다.\n\n오류: %error
 Revert	Settings Window		되돌리기
 Copy	WebPositive Window		복사
-{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}	Console Window		{0, plural,one{마지막 줄이 #번 반복되었습니다.}other{마지막 줄이 #번 반복되었습니다.}}
 Default standard font size:	Settings Window		기본 표준 글꼴 크기:
 Custom	Settings Window		사용자 정의
 Bookmark this page	WebPositive Window		이 페이지를 북마크에 추가
@@ -135,7 +130,6 @@ OK	WebPositive Window		확인
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%expectedSize% 중 %currentSize%, %rate%/초)
 Save page as…	WebPositive Window		페이지를 다른 이름으로 저장…
 Zoom text only	WebPositive Window		문자만 키우기
-Page source error	WebPositive Window		페이지 소스 오류
 Auto-hide mouse pointer	Settings Window		마우스 포인터 자동 숨김
 Requesting %url	WebPositive Window		%url 요청 중
 Flags	Cookie Manager		플래그
@@ -156,6 +150,5 @@ Downloads	Download Window		다운로드
 Open blank page	Settings Window		빈 페이지 열기
 Clear history	WebPositive Window		검색기록 지우기
 Cancel	WebPositive Window		취소
-Script console	Console Window		스크립트 콘솔
 Copy	URL Bar		복사
 Open start page	Settings Window		시작 페이지 열기

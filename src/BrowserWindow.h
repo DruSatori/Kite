@@ -89,7 +89,6 @@ enum {
 	WINDOW_CLOSED					= 'wndc',
 	SHOW_DOWNLOAD_WINDOW			= 'sdwd',
 	SHOW_SETTINGS_WINDOW			= 'sswd',
-	SHOW_CONSOLE_WINDOW				= 'scwd',
 	SHOW_COOKIE_WINDOW				= 'skwd'
 };
 
@@ -218,9 +217,6 @@ private:
 			void				_VisitSearchEngine(const BString& search);
 	inline 	bool				_IsValidDomainChar(char ch);
 			void 				_SmartURLHandler(const BString& url);
-
-			void				_HandlePageSourceResult(
-									const BMessage* message);
 
 			void				_ShowBookmarkBar(bool show);
 

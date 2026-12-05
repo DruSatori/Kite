@@ -1,4 +1,4 @@
-1	thai	x-vnd.RenkuOS-NetNegative	251939524
+1	thai	x-vnd.RenkuOS-NetNegative	1497293099
 Authentication required	Authentication Panel		ต้องการการรับรองความถูกต้อง
 Previous	WebPositive Window		ก่อนหน้า
 (Finish: %date)	Download Window		(สิ้นสุด: %date)
@@ -6,7 +6,6 @@ Open bookmarks confirmation	WebPositive Window		เปิดการยืน�
 Download folder:	Settings Window		ดาวน์โหลดโฟลเดอร์:
 Close window	WebPositive Window		ผิดหน้าต่าง
 Find:	WebPositive Window		ค้นหา:
-Script console	WebPositive Window		คอนโซลสคริปต์
 Fonts	Settings Window		ตัวอักษร
 Path	Cookie Manager		พาธ
 Bookmarks	WebPositive Window		บุคมาร์ค
@@ -32,7 +31,6 @@ Resume prior session	Settings Window		สรุปเซสชั่นก่อ
 Match case	WebPositive Window		กรณีตรงกัน
 Proxy password:	Settings Window		รหัสผ่านพร็อกซี:
 Size:	Font Selection view		ขนาด:
-Page source	WebPositive Window		แหล่งที่มาของหน้า
 Proxy server port:	Settings Window		พอร์ตพร็อกซีเซิร์ฟเวอร์:
 Error opening downloads folder	Download Window		เกิดข้อผิดพลาดในการเปิดโฟลเดอร์ดาวน์โหลด
 Show bookmark bar	WebPositive Window		แสดงแถบคั่นหน้า
@@ -69,7 +67,6 @@ Download aborted	Download Window		ดาวน์โหลดยกเลิก
 Number of days to keep links in History menu:	Settings Window		จำนวนวันที่จะเก็บลิงค์ไว้ในเมนูประวัติ:
 Password:	Authentication Panel		รหัสผ่าน:
 Forward	WebPositive Window		ส่งต่อ
-Clear	Console Window		ลบ
 Cut	URL Bar		ตัด
 View	WebPositive Window		ดู
 Paste	URL Bar		วาง
@@ -128,7 +125,6 @@ Bookmark error	WebPositive Window		คั่นหน้าผิดพลาด
 OK	WebPositive Window		ตกลง
 Save page as…	WebPositive Window		บันทึกหน้าเป็น
 Zoom text only	WebPositive Window		ขยายข้อความอย่างเดียว
-Page source error	WebPositive Window		ข้อผิดพลาดของแหล่งหน้า
 Auto-hide mouse pointer	Settings Window		ซ่อนตัวชี้เมาส์โดยอัตโนมัติ
 Requesting %url	WebPositive Window		ค้นหา %url
 Flags	Cookie Manager		ปักธง
@@ -148,6 +144,5 @@ Downloads	Download Window		ดาวน์โหลด
 Open blank page	Settings Window		เปิดหน้าเปล่า
 Clear history	WebPositive Window		ลบประวัติ
 Cancel	WebPositive Window		ยกเลิก
-Script console	Console Window		คอนโซลสคริปต์
 Copy	URL Bar		คัดลอก
 Open start page	Settings Window		เปิดหน้าเริ่มต้น
