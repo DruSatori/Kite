@@ -1,4 +1,4 @@
-1	portuguese	x-vnd.RenkuOS-NetNegative	3986735450
+1	portuguese	x-vnd.RenkuOS-NetNegative	2088102532
 Authentication required	Authentication Panel		Autenticação necessária
 Previous	WebPositive Window		Anterior
 (Finish: %date)	Download Window		(Fim: %date)
@@ -7,12 +7,10 @@ Download folder:	Settings Window		Pasta de descargas:
 Close window	WebPositive Window		Fechar janela
 Find:	WebPositive Window		Procurar:
 Fonts	Settings Window		Tipos de letra
-Path	Cookie Manager		Caminho
 Bookmarks	WebPositive Window		Marcadores
 Use proxy server to connect to the internet	Settings Window		Utilizar servidor proxy para ligar à internet
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url terminado
 Auto-hide interface in full screen mode	Settings Window		Esconder a interface automaticamente no modo de ecrã completo
-Delete	Cookie Manager		Eliminar
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	Ocorreu um erro ao recuperar a pasta de marcadores.\n\nErro: %error
 (Finish: %date - Over %duration left)	Download Window		(Fim: %date - Falta mais do que %duration)
 Open containing folder	Download Window		Mostrar na pasta correspondente
@@ -48,17 +46,13 @@ Default fixed font size:	Settings Window		Tamanho predefinido de tipo de letra m
 Sans serif font:	Settings Window		Tipo de letra sem serifas:
 Clear	WebPositive Window		Limpar
 The download could not be opened.	Download Window		Não foi possível abrir o ficheiro descarregado.
-Cookies for %s	Cookie Manager		Cookies para %s
 Close	Download Window		Fechar
 %s - Search term	Settings Window		%s - Termo de pesquisa
-Expiration	Cookie Manager		Validade
 Reload	WebPositive Window		Atualizar
 Download finished	Download Window		A descarga finalizou
-Cookie manager	WebPositive Window		Gestor de cookies
 Username:	Authentication Panel		Utilizador:
 Hide password text	Authentication Panel		Esconder palavra-passe
 OK	Authentication Panel		OK
-Name	Cookie Manager		Nome
 Remove finished	Download Window		Remover terminados
 Earlier	WebPositive Window		Mais cedo
 Edit	WebPositive Window		Editar
@@ -115,11 +109,8 @@ Quit	WebPositive Window		Sair
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	Procurar ocorrência anterior dos termos de pesquisa
 Remember username and password for this site	Authentication Panel		Lembrar nome de utilizador e palavra-passe para este sítio
 (Finish: %date - %duration left)	Download Window		(Fim: %date - falta %duration)
-Cookie manager	Cookie Manager		Gestor de cookies
 Show home button	Settings Window		Mostrar botão da página inicial
 Start new session	Settings Window		Iniciar nova sessão
-The cookie jar is empty!	Cookie Manager		A caixa de cookies está vazia!
-Value	Cookie Manager		Valor
 Remove missing	Download Window		Remover em falta
 Paste	WebPositive Window		Colar
 Double-click or middle-click to open new tab.	Tab Manager		Faça duplo-clique ou clique com o botão do meio para abrir um novo separador.
@@ -131,7 +122,6 @@ Save page as…	WebPositive Window		Guardar página como…
 Zoom text only	WebPositive Window		Ampliar apenas o texto
 Auto-hide mouse pointer	Settings Window		Esconder automaticamente o ponteiro do rato
 Requesting %url	WebPositive Window		A solicitar %url
-Flags	Cookie Manager		Atributos
 Window	WebPositive Window		Janela
 Proxy server address:	Settings Window		Endereço do servidor proxy:
 Search page:	Settings Window		Página de pesquisa:
@@ -141,7 +131,6 @@ Loading %url	WebPositive Window		A carregar %url
 The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate this literally ! Use a phrase showing all chars from A to Z.	Um pequeno jabuti xereta viu dez cegonhas felizes.
 Start up:	Settings Window		Arranque:
 Confirmation	WebPositive Window		Confirmação
-Session cookie	Cookie Manager		Cookie de sessão
 No SSE2 support	WebPositive		Sem suporte de SSE2
 Open all	WebPositive Window		Abrir tudo
 Cut	WebPositive Window		Cortar

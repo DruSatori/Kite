@@ -1,4 +1,4 @@
-1	thai	x-vnd.RenkuOS-NetNegative	1497293099
+1	thai	x-vnd.RenkuOS-NetNegative	3893627477
 Authentication required	Authentication Panel		ต้องการการรับรองความถูกต้อง
 Previous	WebPositive Window		ก่อนหน้า
 (Finish: %date)	Download Window		(สิ้นสุด: %date)
@@ -7,12 +7,10 @@ Download folder:	Settings Window		ดาวน์โหลดโฟลเดอ�
 Close window	WebPositive Window		ผิดหน้าต่าง
 Find:	WebPositive Window		ค้นหา:
 Fonts	Settings Window		ตัวอักษร
-Path	Cookie Manager		พาธ
 Bookmarks	WebPositive Window		บุคมาร์ค
 Use proxy server to connect to the internet	Settings Window		ใช้พร็อกซีเซิร์ฟเวอร์เพื่อเชื่อมต่ออินเทอร์เน็ต
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url เสร็จ
 Auto-hide interface in full screen mode	Settings Window		ซ่อนอินเตอร์เฟซอัตโนมัติในโหมดเต็มหน้าจอ
-Delete	Cookie Manager		ลบ
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	มีข้อผิดพลาดในการเรียกโฟลเดอร์บุ๊คมาร์ค\n\nผิดพลาด: %error
 (Finish: %date - Over %duration left)	Download Window		(เสร็จ: %date - เกิน %duration คงเหลือ)
 Open containing folder	Download Window		เปิดโฟลเดอร์ที่มี
@@ -47,16 +45,12 @@ Default fixed font size:	Settings Window		ขนาดตัวอักษร�
 Sans serif font:	Settings Window		ตัวอักษร Sans serif:
 Clear	WebPositive Window		ลบ
 The download could not be opened.	Download Window		ไม่สามารถเปิดการดาวน์โหลด
-Cookies for %s	Cookie Manager		คุกกี้ %s
 Close	Download Window		ปิด
-Expiration	Cookie Manager		หมดอายุ
 Reload	WebPositive Window		โหลดใหม่
 Download finished	Download Window		การดาวน์โหลดเสร็จสิ้น
-Cookie manager	WebPositive Window		ผู้จัดการคุกกี้
 Username:	Authentication Panel		ชื่อผู้ใช้:
 Hide password text	Authentication Panel		ซ่อนข้อความรหัสผ่าน
 OK	Authentication Panel		ตกลง
-Name	Cookie Manager		ชื่อ
 Remove finished	Download Window		ลบเสร็จแล้ว
 Earlier	WebPositive Window		ก่อนหน้านี้
 Edit	WebPositive Window		แก้ไข
@@ -112,11 +106,8 @@ Quit	WebPositive Window		ออก
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	ค้นหาคำที่ค้นหาก่อนหน้านี้
 Remember username and password for this site	Authentication Panel		จำชื่อผู้ใช้และรหัสผ่านสำหรับเว็บไซต์นี้
 (Finish: %date - %duration left)	Download Window		(เสร็จ: %date - %duration เหลือ)
-Cookie manager	Cookie Manager		จัดการคุกกี้
 Show home button	Settings Window		แสดงปุ่มหน้าหลัก
 Start new session	Settings Window		เริ่มเซสชั่นใหม่
-The cookie jar is empty!	Cookie Manager		ที่เก็บคุกกี้ว่างเหล่า!
-Value	Cookie Manager		ค่า
 Remove missing	Download Window		ลบหายไป
 Paste	WebPositive Window		วาง
 Double-click or middle-click to open new tab.	Tab Manager		ดับเบิลคลิกหรือคลิกกลางเพื่อเปิดแท็บใหม่
@@ -127,7 +118,6 @@ Save page as…	WebPositive Window		บันทึกหน้าเป็น
 Zoom text only	WebPositive Window		ขยายข้อความอย่างเดียว
 Auto-hide mouse pointer	Settings Window		ซ่อนตัวชี้เมาส์โดยอัตโนมัติ
 Requesting %url	WebPositive Window		ค้นหา %url
-Flags	Cookie Manager		ปักธง
 Window	WebPositive Window		หน้าต่าง
 Proxy server address:	Settings Window		ที่อยู่พร็อกซีเซิร์ฟเวอร์:
 Search page:	Settings Window		ค้นหาหน้า:
@@ -137,7 +127,6 @@ Loading %url	WebPositive Window		กำลังโหลด %url
 The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate this literally ! Use a phrase showing all chars from A to Z.	สุนัขจิ้งจอกสีน้ำตาลอย่างรวดเร็วกระโดดข้ามสุนัขขี้เกียจ
 Start up:	Settings Window		เริ่มต้น:
 Confirmation	WebPositive Window		ยืนยัน
-Session cookie	Cookie Manager		คุกกี้เซสชั่น
 Open all	WebPositive Window		เปิดทั้งหมด
 Cut	WebPositive Window		ตัด
 Downloads	Download Window		ดาวน์โหลด

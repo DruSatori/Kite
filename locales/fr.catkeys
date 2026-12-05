@@ -1,4 +1,4 @@
-1	french	x-vnd.RenkuOS-NetNegative	4115317674
+1	french	x-vnd.RenkuOS-NetNegative	2216684756
 Authentication required	Authentication Panel		Authentification requise
 Previous	WebPositive Window		Précédent
 (Finish: %date)	Download Window		(Fin : %date)
@@ -10,13 +10,11 @@ Rename	BookmarkBar		Renommer
 Find:	WebPositive Window		Rechercher :
 There was an error setting up the bookmark.	WebPositive Window		Il y a eu une erreur à la définition du signet.
 Fonts	Settings Window		Polices
-Path	Cookie Manager		Emplacement
 Bookmarks	WebPositive Window		Signets
 Failed to remove bookmark '%leaf%' from boookmark bar.	BookmarkBar		Échec de la suppression du signet « %leaf% » de la barre des signets.
 Use proxy server to connect to the internet	Settings Window		Utiliser un serveur mandataire pour se connecter à Internet
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url terminé
 Auto-hide interface in full screen mode	Settings Window		Cacher automatiquement l’interface en mode plein écran
-Delete	Cookie Manager		Supprimer
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	Une erreur est survenue en récupérant le dossier des signets.\n\nErreur : %error
 (Finish: %date - Over %duration left)	Download Window		(Fin : %date - il reste plus de %duration)
 Open containing folder	Download Window		Ouvrir le dossier contenant le fichier
@@ -53,18 +51,14 @@ Default fixed font size:	Settings Window		Taille par défaut de la police à cha
 Sans serif font:	Settings Window		Police sans empattement :
 Clear	WebPositive Window		Vider
 The download could not be opened.	Download Window		Impossible d’ouvrir l’objet téléchargé.
-Cookies for %s	Cookie Manager		Cookies pour %s
 Close	Download Window		Fermer
 %s - Search term	Settings Window		%s - Terme à rechercher
 Old name: %s	BookmarkBar		Ancien nom : %s
-Expiration	Cookie Manager		Expiration
 Reload	WebPositive Window		Recharger
 Download finished	Download Window		Téléchargement terminé
-Cookie manager	WebPositive Window		Gestionnaire de cookies
 Username:	Authentication Panel		Utilisateur :
 Hide password text	Authentication Panel		Camoufler le mot de passe
 OK	Authentication Panel		OK
-Name	Cookie Manager		Nom
 Remove finished	Download Window		Nettoyer les éléments achevés
 Earlier	WebPositive Window		Avant
 Edit	WebPositive Window		Édition
@@ -122,11 +116,8 @@ Quit	WebPositive Window		Quitter
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	Rechercher la précédente occurrence de la chaîne
 Remember username and password for this site	Authentication Panel		Mémoriser l’utilisateur et son mot de passe pour ce site
 (Finish: %date - %duration left)	Download Window		(Fin : %date - il reste %duration)
-Cookie manager	Cookie Manager		Gestionnaire de cookies
 Show home button	Settings Window		Afficher le bouton de la page d’accueil
 Start new session	Settings Window		Démarrer une nouvelle session
-The cookie jar is empty!	Cookie Manager		La boîte à biscuits est vide !
-Value	Cookie Manager		Valeur
 Remove missing	Download Window		Nettoyer les éléments orphelins
 Paste	WebPositive Window		Coller
 Double-click or middle-click to open new tab.	Tab Manager		Double-cliquez ou cliquez au milieu pour ouvrir un nouvel onglet.
@@ -138,7 +129,6 @@ Save page as…	WebPositive Window		Enregistrer la page sous…
 Zoom text only	WebPositive Window		Grossir uniquement le texte
 Auto-hide mouse pointer	Settings Window		Cacher automatiquement le pointeur de souris
 Requesting %url	WebPositive Window		Requête de %url
-Flags	Cookie Manager		Drapeaux
 Window	WebPositive Window		Fenêtre
 Proxy server address:	Settings Window		Adresse du serveur mandataire :
 Search page:	Settings Window		Page de recherche :
@@ -148,7 +138,6 @@ Loading %url	WebPositive Window		Chargement de %url
 The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate this literally ! Use a phrase showing all chars from A to Z.	Voix ambiguë d’un cœur qui au zéphyr préfère les jattes de kiwis.
 Start up:	Settings Window		Démarrage :
 Confirmation	WebPositive Window		Confirmation
-Session cookie	Cookie Manager		Cookie de session
 New name:	BookmarkBar		Nouveau nom :
 No SSE2 support	WebPositive		Aucun support SSE2
 Open all	WebPositive Window		Tout ouvrir

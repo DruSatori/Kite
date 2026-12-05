@@ -1,4 +1,4 @@
-1	russian	x-vnd.RenkuOS-NetNegative	674223737
+1	russian	x-vnd.RenkuOS-NetNegative	3070558115
 Authentication required	Authentication Panel		Требуется авторизация
 Previous	WebPositive Window		Ранее
 (Finish: %date)	Download Window		(Завершение: %date)
@@ -10,13 +10,11 @@ Rename	BookmarkBar		Переименовать
 Find:	WebPositive Window		Найти:
 There was an error setting up the bookmark.	WebPositive Window		При настройке закладки произошла ошибка.
 Fonts	Settings Window		Шрифты
-Path	Cookie Manager		Путь
 Bookmarks	WebPositive Window		Закладки
 Failed to remove bookmark '%leaf%' from boookmark bar.	BookmarkBar		Не удалось убрать закладку «%leaf%» из панели закладок.
 Use proxy server to connect to the internet	Settings Window		Использовать прокси-сервер для соединения с интернетом
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url загружен
 Auto-hide interface in full screen mode	Settings Window		Автоматически скрывать интерфейс в полноэкранном режиме
-Delete	Cookie Manager		Удалить
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	Произошла ошибка при открытии папки с закладками.\n\nОшибка: %error
 (Finish: %date - Over %duration left)	Download Window		(Окончание: %date – Более %duration осталось)
 Open containing folder	Download Window		Открыть папку с файлом
@@ -53,18 +51,14 @@ Default fixed font size:	Settings Window		Размер моноширинног�
 Sans serif font:	Settings Window		Шрифт без засечек:
 Clear	WebPositive Window		Очистить
 The download could not be opened.	Download Window		Невозможно открыть загруженный файл.
-Cookies for %s	Cookie Manager		Куки для %s
 Close	Download Window		Закрыть
 %s - Search term	Settings Window		%s – Условия поиска
 Old name: %s	BookmarkBar		Старое название: %s
-Expiration	Cookie Manager		Срок действия
 Reload	WebPositive Window		Обновить
 Download finished	Download Window		Загрузка завершена
-Cookie manager	WebPositive Window		Менеджер куков
 Username:	Authentication Panel		Имя пользователя:
 Hide password text	Authentication Panel		Скрыть текст пароля
 OK	Authentication Panel		OK
-Name	Cookie Manager		Название
 Remove finished	Download Window		Убрать загруженные
 Earlier	WebPositive Window		Ранее
 Edit	WebPositive Window		Правка
@@ -124,11 +118,8 @@ Quit	WebPositive Window		Выйти
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	Найти назад
 Remember username and password for this site	Authentication Panel		Запомнить имя пользователя и пароль для этого сайта
 (Finish: %date - %duration left)	Download Window		(Завершение: %date – %duration осталось)
-Cookie manager	Cookie Manager		Менеджер куков
 Show home button	Settings Window		Показывать кнопку «Домой»
 Start new session	Settings Window		Запуск нового сеанса
-The cookie jar is empty!	Cookie Manager		Архив куков пуст!
-Value	Cookie Manager		Значение
 Remove missing	Download Window		Убрать отсутствующие
 Paste	WebPositive Window		Вставить
 Double-click or middle-click to open new tab.	Tab Manager		Нажатие средней кнопки или двойной клик откроет новую вкладку.
@@ -140,7 +131,6 @@ Save page as…	WebPositive Window		Сохранить страницу как�
 Zoom text only	WebPositive Window		Масштабировать только текст
 Auto-hide mouse pointer	Settings Window		Автоматически скрывать курсор
 Requesting %url	WebPositive Window		Запрашивается %url
-Flags	Cookie Manager		Флаги
 Window	WebPositive Window		Окно
 Proxy server address:	Settings Window		Адрес прокси-сервера:
 Search page:	Settings Window		Страница поиска:
@@ -153,7 +143,6 @@ The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate
 OK	BookmarkBar		OK
 Start up:	Settings Window		При запуске:
 Confirmation	WebPositive Window		Подтверждение
-Session cookie	Cookie Manager		Куки сессии
 New name:	BookmarkBar		Новое название:
 No SSE2 support	WebPositive		Без поддержки SSE2
 Open all	WebPositive Window		Открыть все

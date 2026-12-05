@@ -1,4 +1,4 @@
-1	english	x-vnd.RenkuOS-NetNegative	3912391792
+1	english	x-vnd.RenkuOS-NetNegative	2013758874
 Authentication required	Authentication Panel		需要认证
 Previous	WebPositive Window		上一个
 (Finish: %date)	Download Window		(完成: %date)
@@ -10,13 +10,11 @@ Rename	BookmarkBar		重命名
 Find:	WebPositive Window		查找：
 There was an error setting up the bookmark.	WebPositive Window		设置书签时出错。
 Fonts	Settings Window		字体
-Path	Cookie Manager		路径
 Bookmarks	WebPositive Window		书签
 Failed to remove bookmark '%leaf%' from boookmark bar.	BookmarkBar		无法从书签栏中删除书签 '%leaf%' 。
 Use proxy server to connect to the internet	Settings Window		使用代理服务器连接互联网
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url 已完成
 Auto-hide interface in full screen mode	Settings Window		在全屏模式下自动隐藏界面
-Delete	Cookie Manager		删除
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	获取书签文件夹时发生错误。\n\n错误：%error
 (Finish: %date - Over %duration left)	Download Window		（完成时间：%date - 还需大于%duration）
 Open containing folder	Download Window		打开所在文件夹
@@ -53,18 +51,14 @@ Default fixed font size:	Settings Window		默认固定字体大小：
 Sans serif font:	Settings Window		非衬线字体：
 Clear	WebPositive Window		清除
 The download could not be opened.	Download Window		不能打开该下载
-Cookies for %s	Cookie Manager		%s 的 Cookie
 Close	Download Window		关闭
 %s - Search term	Settings Window		%s - 搜索术语
 Old name: %s	BookmarkBar		原名称: %s
-Expiration	Cookie Manager		有效期
 Reload	WebPositive Window		刷新
 Download finished	Download Window		下载完成
-Cookie manager	WebPositive Window		Cookie管理器
 Username:	Authentication Panel		用户名:
 Hide password text	Authentication Panel		隐藏密码文本
 OK	Authentication Panel		确定
-Name	Cookie Manager		名称
 Remove finished	Download Window		移除已完成
 Earlier	WebPositive Window		更早
 Edit	WebPositive Window		编辑
@@ -122,11 +116,8 @@ Quit	WebPositive Window		退出
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	查找上一个出现的搜索词
 Remember username and password for this site	Authentication Panel		记住这个网站的用户名和密码
 (Finish: %date - %duration left)	Download Window		(完成时间: %date - 还需 %duration)
-Cookie manager	Cookie Manager		Cookie 管理器
 Show home button	Settings Window		显示主页按钮
 Start new session	Settings Window		启动新会话
-The cookie jar is empty!	Cookie Manager		Cookie列表是空的!
-Value	Cookie Manager		值
 Remove missing	Download Window		删除所缺失的文件
 Paste	WebPositive Window		粘贴
 Double-click or middle-click to open new tab.	Tab Manager		双击或者中键点击打开新标签页。
@@ -138,7 +129,6 @@ Save page as…	WebPositive Window		页面保存为…
 Zoom text only	WebPositive Window		仅缩放文本
 Auto-hide mouse pointer	Settings Window		自动隐藏鼠标指针
 Requesting %url	WebPositive Window		正在请求 %url
-Flags	Cookie Manager		标志
 Window	WebPositive Window		窗口
 Proxy server address:	Settings Window		代理服务器地址:
 Search page:	Settings Window		搜索页:
@@ -150,7 +140,6 @@ The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate
 OK	BookmarkBar		确定
 Start up:	Settings Window		起始页：
 Confirmation	WebPositive Window		确认
-Session cookie	Cookie Manager		会话 cookie
 New name:	BookmarkBar		新名称：
 No SSE2 support	WebPositive		不支持 SSE2
 Open all	WebPositive Window		全部打开

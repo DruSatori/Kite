@@ -1,4 +1,4 @@
-1	slovak	x-vnd.RenkuOS-NetNegative	2381486335
+1	slovak	x-vnd.RenkuOS-NetNegative	482853417
 Authentication required	Authentication Panel		Vyžaduje sa overenie totožnosti
 Previous	WebPositive Window		Predošlé
 (Finish: %date)	Download Window		(Dokončenie: %date)
@@ -7,12 +7,10 @@ Download folder:	Settings Window		Priečinok sťahovaní:
 Close window	WebPositive Window		Zatvoriť okno
 Find:	WebPositive Window		Nájsť:
 Fonts	Settings Window		Písma
-Path	Cookie Manager		Cesta
 Bookmarks	WebPositive Window		Záložky
 Use proxy server to connect to the internet	Settings Window		Použiť na pripojenie k internetu server proxy
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url hotovo
 Auto-hide interface in full screen mode	Settings Window		Automaticky skrývať rozhranie v celoobrazovkovom režime
-Delete	Cookie Manager		Zmazať
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	Nastala chyba pri sťahovaní priečinka záložiek.\n\nChyba: %error
 (Finish: %date - Over %duration left)	Download Window		(Dokončenie: %date - Zostáva viac ako %duration)
 Open containing folder	Download Window		Otvoriť nadradený priečinok
@@ -45,16 +43,12 @@ Default fixed font size:	Settings Window		Predvolená veľkosť proporcionálneh
 Sans serif font:	Settings Window		Bezpätkové písmo:
 Clear	WebPositive Window		Vyčistiť
 The download could not be opened.	Download Window		Sťahovanie sa nepodarilo otvoriť.
-Cookies for %s	Cookie Manager		Cookies pre %s
 Close	Download Window		Zatvoriť
-Expiration	Cookie Manager		Expirácia
 Reload	WebPositive Window		Obnoviť
 Download finished	Download Window		Sťahovanie dokončené
-Cookie manager	WebPositive Window		Správca cookies
 Username:	Authentication Panel		Meno používateľa:
 Hide password text	Authentication Panel		Skryť text hesla
 OK	Authentication Panel		OK
-Name	Cookie Manager		Názov
 Remove finished	Download Window		Odstrániť dokončené
 Earlier	WebPositive Window		Skôr
 Edit	WebPositive Window		Upraviť
@@ -110,10 +104,7 @@ Quit	WebPositive Window		Ukončiť
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	Nájsť predošlé výskyty hľadaného textu
 Remember username and password for this site	Authentication Panel		Zapamätať si používateľské meno a heslo pre túto stránku
 (Finish: %date - %duration left)	Download Window		(Dokončenie: %date - zostáva %duration)
-Cookie manager	Cookie Manager		Správca cookies
 Show home button	Settings Window		Zobraziť tlačidlo domov
-The cookie jar is empty!	Cookie Manager		Úložisko cookies je prázdne!
-Value	Cookie Manager		Hodnota
 Remove missing	Download Window		Odstrániť chýbajúce
 Paste	WebPositive Window		Vložiť
 Double-click or middle-click to open new tab.	Tab Manager		Novú kartu otvoríte dvojitým kliknutím alebo kliknutím stredným tlačidlom.
@@ -124,7 +115,6 @@ Save page as…	WebPositive Window		Uložiť stránku ako…
 Zoom text only	WebPositive Window		Zväčšovať iba text
 Auto-hide mouse pointer	Settings Window		Automaticky skrývať ukazovateľ myši
 Requesting %url	WebPositive Window		Požiadavka na %url
-Flags	Cookie Manager		Príznaky
 Window	WebPositive Window		Okno
 Proxy server address:	Settings Window		Adresa servera proxy:
 Search page:	Settings Window		Vyhľadávacia stránka:
@@ -133,7 +123,6 @@ Clear	URL Bar		Vyčistiť
 Loading %url	WebPositive Window		Načítava sa %url
 The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate this literally ! Use a phrase showing all chars from A to Z.	Kŕdeľ ďatľov učí koňa žrať kôru.
 Confirmation	WebPositive Window		Potvrdenie
-Session cookie	Cookie Manager		Cookie relácie
 Open all	WebPositive Window		Otvoriť všetky
 Cut	WebPositive Window		Vystrihnúť
 Downloads	Download Window		Sťahovania

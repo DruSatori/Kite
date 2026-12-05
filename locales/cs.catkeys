@@ -1,4 +1,4 @@
-1	czech	x-vnd.RenkuOS-NetNegative	674223737
+1	czech	x-vnd.RenkuOS-NetNegative	3070558115
 Authentication required	Authentication Panel		Ověření vyžadováno
 Previous	WebPositive Window		Předchozí
 (Finish: %date)	Download Window		(Dokončeno: %date)
@@ -10,13 +10,11 @@ Rename	BookmarkBar		Přejmenovat
 Find:	WebPositive Window		Najít:
 There was an error setting up the bookmark.	WebPositive Window		Chyba při nastavení záložky.
 Fonts	Settings Window		Písma
-Path	Cookie Manager		Cesta
 Bookmarks	WebPositive Window		Záložky
 Failed to remove bookmark '%leaf%' from boookmark bar.	BookmarkBar		Chyba při mazání záložky '%leaf%' z panelu.
 Use proxy server to connect to the internet	Settings Window		Použít proxy server pro připojení k internetu
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url hotovo
 Auto-hide interface in full screen mode	Settings Window		Automaticky skrývat rozhraní v režimu celé obrazovky
-Delete	Cookie Manager		Smazat
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	Při načítání složky záložek došlo k chybě.\n\nChyba: %error
 (Finish: %date - Over %duration left)	Download Window		(Dokončeno: %date - Zbývá přes %duration)
 Open containing folder	Download Window		Otevřít nahrazenou složku
@@ -53,18 +51,14 @@ Default fixed font size:	Settings Window		Výchozí velikost proporcionálního 
 Sans serif font:	Settings Window		Bezpatkové písmo:
 Clear	WebPositive Window		Vyčistit
 The download could not be opened.	Download Window		Stahování se nepodařilo otevřít.
-Cookies for %s	Cookie Manager		Sušenky pro %s
 Close	Download Window		Zavřít
 %s - Search term	Settings Window		%s - Hledat výraz
 Old name: %s	BookmarkBar		Původní název: %s
-Expiration	Cookie Manager		Expirace
 Reload	WebPositive Window		Obnovit
 Download finished	Download Window		Stahování dokončeno
-Cookie manager	WebPositive Window		Správce sušenek
 Username:	Authentication Panel		Uživatelské jméno:
 Hide password text	Authentication Panel		Skrýt text hesla
 OK	Authentication Panel		OK
-Name	Cookie Manager		Název
 Remove finished	Download Window		Odstranit dokončené
 Earlier	WebPositive Window		Dříve
 Edit	WebPositive Window		Upravit
@@ -124,11 +118,8 @@ Quit	WebPositive Window		Konec
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	Najít předchozí výskyt hledaného textu
 Remember username and password for this site	Authentication Panel		Zapamatovat uživatelské jméno a heslo pro tuto stránku
 (Finish: %date - %duration left)	Download Window		(Dokončení: %date - zbývá %duration)
-Cookie manager	Cookie Manager		Správce sušenek
 Show home button	Settings Window		Zobrazit tlačítko domů
 Start new session	Settings Window		Začít novou relaci
-The cookie jar is empty!	Cookie Manager		Krabice na sušenky je prázdná!
-Value	Cookie Manager		Hodnota
 Remove missing	Download Window		Odstranit chybějící
 Paste	WebPositive Window		Vložit
 Double-click or middle-click to open new tab.	Tab Manager		Dvojklikem nebo prostředním tlačítkem otevřete novou záložku.
@@ -140,7 +131,6 @@ Save page as…	WebPositive Window		Uložit stránku jako…
 Zoom text only	WebPositive Window		Zvětšovat pouze text
 Auto-hide mouse pointer	Settings Window		Automaticky skrývat ukazatel myši
 Requesting %url	WebPositive Window		Požadavek na %url
-Flags	Cookie Manager		Příznaky
 Window	WebPositive Window		Okno
 Proxy server address:	Settings Window		Adresa proxy serveru:
 Search page:	Settings Window		Stránka hledání:
@@ -153,7 +143,6 @@ The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate
 OK	BookmarkBar		OK
 Start up:	Settings Window		Spouštění:
 Confirmation	WebPositive Window		Potvrzení
-Session cookie	Cookie Manager		Sušenky relace
 New name:	BookmarkBar		Nový název:
 No SSE2 support	WebPositive		Žádná podpora SSE2
 Open all	WebPositive Window		Otevřít všechny

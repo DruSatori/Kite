@@ -49,7 +49,6 @@
 #include "SettingsKeys.h"
 #include "SettingsMessage.h"
 #include "SettingsWindow.h"
-#include "CookieWindow.h"
 #include "WebKitInfo.h"
 #include "WebPage.h"
 #include "WebSettings.h"
@@ -75,8 +74,7 @@ BrowserApp::BrowserApp()
 	fSettings(NULL),
 	fSession(NULL),
 	fDownloadWindow(NULL),
-	fSettingsWindow(NULL),
-	fCookieWindow(NULL)
+	fSettingsWindow(NULL)
 {
 #ifdef __i386__
 	// First let's check SSE2 is available
@@ -193,8 +191,6 @@ BrowserApp::ReadyToRun()
 		defaultDownloadWindowFrame);
 	BRect settingsWindowFrame = fSettings->GetValue("settings window frame",
 		BRect());
-	BRect cookieWindowFrame = fSettings->GetValue("cookie window frame",
-		BRect(50, 50, 400, 300));
 	bool showDownloads = fSettings->GetValue("show downloads", false);
 
 	fDownloadWindow = new DownloadWindow(downloadWindowFrame, showDownloads,
@@ -215,8 +211,6 @@ BrowserApp::ReadyToRun()
 	fSettingsWindow = new SettingsWindow(settingsWindowFrame, fSettings);
 
 	BWebPage::SetDownloadListener(BMessenger(fDownloadWindow));
-
-	fCookieWindow = new CookieWindow(cookieWindowFrame);
 
 	fInitialized = true;
 
@@ -329,9 +323,6 @@ BrowserApp::MessageReceived(BMessage* message)
 	case SHOW_SETTINGS_WINDOW:
 		_ShowWindow(message, fSettingsWindow);
 		break;
-	case SHOW_COOKIE_WINDOW:
-		_ShowWindow(message, fCookieWindow);
-		break;
 
 	default:
 		BApplication::MessageReceived(message);
@@ -428,10 +419,6 @@ BrowserApp::QuitRequested()
 	if (fSettingsWindow->Lock()) {
 		fSettings->SetValue("settings window frame", fSettingsWindow->Frame());
 		fSettingsWindow->Unlock();
-	}
-	if (fCookieWindow->Lock()) {
-		fSettings->SetValue("cookie window frame", fCookieWindow->Frame());
-		fCookieWindow->Unlock();
 	}
 
 	return true;

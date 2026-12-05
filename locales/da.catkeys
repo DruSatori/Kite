@@ -1,4 +1,4 @@
-1	danish	x-vnd.RenkuOS-NetNegative	334617954
+1	danish	x-vnd.RenkuOS-NetNegative	2730952332
 Authentication required	Authentication Panel		Godkendelse er påkrævet
 Previous	WebPositive Window		Forrige
 (Finish: %date)	Download Window		(færdig: %date)
@@ -8,12 +8,10 @@ Close window	WebPositive Window		Luk vindue
 Find:	WebPositive Window		Søg:
 There was an error setting up the bookmark.	WebPositive Window		Der opstod en fejl ved opsætning af bogmærket.
 Fonts	Settings Window		Skrifttyper
-Path	Cookie Manager		Sti
 Bookmarks	WebPositive Window		Bogmærker
 Use proxy server to connect to the internet	Settings Window		Brug proxyserver til at oprette forbindelse til internettet
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url færdig
 Auto-hide interface in full screen mode	Settings Window		Skjul automatisk brugerfladen i fuldskærmstilstand
-Delete	Cookie Manager		Slet
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	Der opstod en fejl ved forsøg på at hente bogmærkemappen.\n\nFejl: %error
 (Finish: %date - Over %duration left)	Download Window		(færdig: %date - Over %duration tilbage)
 Open containing folder	Download Window		Åbn indeholdende mappe
@@ -49,17 +47,13 @@ Default fixed font size:	Settings Window		Forvalgt skriftstørrelse med fast bre
 Sans serif font:	Settings Window		Skrifttype for sans serif:
 Clear	WebPositive Window		Ryd
 The download could not be opened.	Download Window		Overførslen kunne ikke åbnes.
-Cookies for %s	Cookie Manager		Cookies til %s
 Close	Download Window		Luk
 %s - Search term	Settings Window		%s - søgeterm
-Expiration	Cookie Manager		Udløb
 Reload	WebPositive Window		Genindlæs
 Download finished	Download Window		Hentning fuldført
-Cookie manager	WebPositive Window		Cookiehåndtering
 Username:	Authentication Panel		Brugernavn:
 Hide password text	Authentication Panel		Skjul adgangskodetekst
 OK	Authentication Panel		O.k.
-Name	Cookie Manager		Navn
 Remove finished	Download Window		Fjern fuldførte
 Earlier	WebPositive Window		Tidligere
 Edit	WebPositive Window		Redigér
@@ -116,11 +110,8 @@ Quit	WebPositive Window		Afslut
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	Find forrige forekomster af søgeord
 Remember username and password for this site	Authentication Panel		Husk brugernavn og adgangskode for dette sted
 (Finish: %date - %duration left)	Download Window		(Færdig: %date - %duration tilbage)
-Cookie manager	Cookie Manager		Cookiehåndtering
 Show home button	Settings Window		Vis hjemknap
 Start new session	Settings Window		Start ny session
-The cookie jar is empty!	Cookie Manager		Kagedåsen er tom!
-Value	Cookie Manager		Værdi
 Remove missing	Download Window		Fjern manglende
 Paste	WebPositive Window		Indsæt
 Double-click or middle-click to open new tab.	Tab Manager		Dobbeltklik eller midterklik for at åbne nyt faneblad.
@@ -132,7 +123,6 @@ Save page as…	WebPositive Window		Gem side som…
 Zoom text only	WebPositive Window		Zoom kun tekst
 Auto-hide mouse pointer	Settings Window		Skjul automatisk musemarkør
 Requesting %url	WebPositive Window		Anmoder %url
-Flags	Cookie Manager		Flag
 Window	WebPositive Window		Vindue
 Proxy server address:	Settings Window		Adresse for proxy-server:
 Search page:	Settings Window		Søgeside:
@@ -142,7 +132,6 @@ Loading %url	WebPositive Window		Indlæser %url
 The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate this literally ! Use a phrase showing all chars from A to Z.	Blåbærgrød med fløde i en dyb tallerken.
 Start up:	Settings Window		Opstart:
 Confirmation	WebPositive Window		Bekræftelse
-Session cookie	Cookie Manager		Sessionscookie
 No SSE2 support	WebPositive		Ingen understøttelse af SSE2
 Open all	WebPositive Window		Åbn alle
 Cut	WebPositive Window		Klip

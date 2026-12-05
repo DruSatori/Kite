@@ -1,4 +1,4 @@
-1	polish	x-vnd.RenkuOS-NetNegative	334617954
+1	polish	x-vnd.RenkuOS-NetNegative	2730952332
 Authentication required	Authentication Panel		Wymagane uwierzytelnienie
 Previous	WebPositive Window		Poprzedni
 (Finish: %date)	Download Window		(Koniec: %date)
@@ -8,12 +8,10 @@ Close window	WebPositive Window		Zamknij okno
 Find:	WebPositive Window		Znajdź:
 There was an error setting up the bookmark.	WebPositive Window		Wystąpił błąd podczas ustawiania zakładki.
 Fonts	Settings Window		Fonty
-Path	Cookie Manager		Ścieżka
 Bookmarks	WebPositive Window		Zakładki
 Use proxy server to connect to the internet	Settings Window		Użyj serwera proxy, żeby połączyć się z internetem
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url załadowany
 Auto-hide interface in full screen mode	Settings Window		Automatyczne ukrywanie interfejsu w trybie pełnoekranowym 
-Delete	Cookie Manager		Usuń
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	Wystąpił błąd podczas otwierania katalogu zakładek.\n\nBłąd: %error
 (Finish: %date - Over %duration left)	Download Window		(Koniec: %date – pozostało ponad %duration)
 Open containing folder	Download Window		Otwórz katalog zawierający
@@ -49,17 +47,13 @@ Default fixed font size:	Settings Window		Domyślny rozmiar fontu o stałej szer
 Sans serif font:	Settings Window		Font bezszeryfowy:
 Clear	WebPositive Window		Wyczyść
 The download could not be opened.	Download Window		Pobrania nie można otworzyć.
-Cookies for %s	Cookie Manager		Ciasteczka dla %s
 Close	Download Window		Zamknij
 %s - Search term	Settings Window		%s – Wyszukiwane hasło
-Expiration	Cookie Manager		Data ważności
 Reload	WebPositive Window		Odśwież
 Download finished	Download Window		Pobieranie zakończone
-Cookie manager	WebPositive Window		Menedżer ciasteczek
 Username:	Authentication Panel		Nazwa użytkownika:
 Hide password text	Authentication Panel		Ukryj tekst hasła
 OK	Authentication Panel		OK
-Name	Cookie Manager		Nazwa
 Remove finished	Download Window		Usuń zakończone
 Earlier	WebPositive Window		Wcześniej
 Edit	WebPositive Window		Edycja
@@ -116,11 +110,8 @@ Quit	WebPositive Window		Zakończ
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	Wyszukuje poprzednie wystąpienie tekstu
 Remember username and password for this site	Authentication Panel		Pamiętaj nazwę użytkownika i hasło dla tej strony
 (Finish: %date - %duration left)	Download Window		(Koniec: %date – pozostało %duration)
-Cookie manager	Cookie Manager		Menedżer ciasteczek
 Show home button	Settings Window		Pokaż przycisk domowy
 Start new session	Settings Window		Rozpocznij nową sesję
-The cookie jar is empty!	Cookie Manager		Słoik ciasteczek jest pusty!
-Value	Cookie Manager		Wartość
 Remove missing	Download Window		Usuń brakujące
 Paste	WebPositive Window		Wklej
 Double-click or middle-click to open new tab.	Tab Manager		Dwuklik lub wciśnięcie środkowego przycisku myszy spowoduje otworzenie nowej karty.
@@ -132,7 +123,6 @@ Save page as…	WebPositive Window		Zapisz stronę jako…
 Zoom text only	WebPositive Window		Powiększaj tylko tekst
 Auto-hide mouse pointer	Settings Window		Auto-ukrywanie wskaźnika myszy
 Requesting %url	WebPositive Window		Odpytywanie %url
-Flags	Cookie Manager		Znaczniki
 Window	WebPositive Window		Okno
 Proxy server address:	Settings Window		Adres serwera proxy:
 Search page:	Settings Window		Strona wyszukiwania:
@@ -142,7 +132,6 @@ Loading %url	WebPositive Window		Ładowanie %url
 The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate this literally ! Use a phrase showing all chars from A to Z.	Pchnąć w tę łódź jeża lub ośm skrzyń fig.
 Start up:	Settings Window		Po uruchomieniu:
 Confirmation	WebPositive Window		Potwierdzenie
-Session cookie	Cookie Manager		Ciasteczko sesji
 No SSE2 support	WebPositive		Brak obsługi SSE2
 Open all	WebPositive Window		Otwórz wszystko
 Cut	WebPositive Window		Wytnij

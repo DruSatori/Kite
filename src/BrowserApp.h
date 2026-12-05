@@ -34,7 +34,6 @@
 #include <Rect.h>
 
 
-class CookieWindow;
 class DownloadWindow;
 class BrowserWindow;
 class SettingsMessage;
@@ -83,7 +82,6 @@ private:
 
 			DownloadWindow*		fDownloadWindow;
 			SettingsWindow*		fSettingsWindow;
-			CookieWindow*		fCookieWindow;
 };
 
 

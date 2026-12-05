@@ -1,4 +1,4 @@
-1	korean	x-vnd.RenkuOS-NetNegative	334617954
+1	korean	x-vnd.RenkuOS-NetNegative	2730952332
 Authentication required	Authentication Panel		인증이 필요합니다
 Previous	WebPositive Window		이전
 (Finish: %date)	Download Window		(완료: %date)
@@ -8,12 +8,10 @@ Close window	WebPositive Window		창 닫기
 Find:	WebPositive Window		찾기:
 There was an error setting up the bookmark.	WebPositive Window		북마크 설정 과정에서 오류가 발생했습니다.
 Fonts	Settings Window		글꼴
-Path	Cookie Manager		경로
 Bookmarks	WebPositive Window		북마크
 Use proxy server to connect to the internet	Settings Window		프록시 서버를 통하여 인터넷 통신
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url 불러오기 완료
 Auto-hide interface in full screen mode	Settings Window		전체화면 모드에서 인터페이스 자동 숨김
-Delete	Cookie Manager		삭제
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	북마크 폴더를 가져오는 데 오류가 발생했습니다.\n\n오류: %error
 (Finish: %date - Over %duration left)	Download Window		(완료: %date - %duration 남음)
 Open containing folder	Download Window		저장된 폴더 열기
@@ -49,17 +47,13 @@ Default fixed font size:	Settings Window		기본 고정 글꼴 크기:
 Sans serif font:	Settings Window		산세리프 글꼴:
 Clear	WebPositive Window		지우기
 The download could not be opened.	Download Window		다운로드를 열 수 없습니다.
-Cookies for %s	Cookie Manager		%s의 쿠키
 Close	Download Window		닫기
 %s - Search term	Settings Window		%s - 검색 문자열
-Expiration	Cookie Manager		만료
 Reload	WebPositive Window		새로고침
 Download finished	Download Window		다운로드 완료
-Cookie manager	WebPositive Window		쿠키 관리자
 Username:	Authentication Panel		사용자 이름:
 Hide password text	Authentication Panel		비밀번호 문자 숨기기
 OK	Authentication Panel		확인
-Name	Cookie Manager		이름
 Remove finished	Download Window		삭제 완료
 Earlier	WebPositive Window		더 이전
 Edit	WebPositive Window		편집
@@ -116,11 +110,8 @@ Quit	WebPositive Window		종료
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	찾는 문자열의 이전 위치 찾기
 Remember username and password for this site	Authentication Panel		이 사이트의 사용자 이름과 비밀번호를 기억합니다
 (Finish: %date - %duration left)	Download Window		(완료: %date - %duration 남음)
-Cookie manager	Cookie Manager		쿠키 관리자
 Show home button	Settings Window		홈 버튼 보이기
 Start new session	Settings Window		새 세션 시작
-The cookie jar is empty!	Cookie Manager		쿠기 단지가 비었습니다!
-Value	Cookie Manager		값
 Remove missing	Download Window		찾을 수 없는 항목 제거
 Paste	WebPositive Window		붙여넣기
 Double-click or middle-click to open new tab.	Tab Manager		더블클릭이나 가운데 클릭으로 새 탭 열기
@@ -132,7 +123,6 @@ Save page as…	WebPositive Window		페이지를 다른 이름으로 저장…
 Zoom text only	WebPositive Window		문자만 키우기
 Auto-hide mouse pointer	Settings Window		마우스 포인터 자동 숨김
 Requesting %url	WebPositive Window		%url 요청 중
-Flags	Cookie Manager		플래그
 Window	WebPositive Window		창
 Proxy server address:	Settings Window		프록시 서버 주소:
 Search page:	Settings Window		검색 페이지:
@@ -142,7 +132,6 @@ Loading %url	WebPositive Window		%url 로딩 중
 The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate this literally ! Use a phrase showing all chars from A to Z.	다람쥐 헌 쳇바퀴에 타고파
 Start up:	Settings Window		시작:
 Confirmation	WebPositive Window		확인
-Session cookie	Cookie Manager		세션 쿠키
 No SSE2 support	WebPositive		SSE2 지원 없음
 Open all	WebPositive Window		모두 열기
 Cut	WebPositive Window		자르기

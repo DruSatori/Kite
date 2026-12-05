@@ -416,8 +416,6 @@ BrowserWindow::BrowserWindow(BRect frame, SettingsMessage* appSettings, const BS
 		new BMessage(SHOW_DOWNLOAD_WINDOW), 'D'));
 	menu->AddItem(new BMenuItem(B_TRANSLATE("Settings"),
 		new BMessage(SHOW_SETTINGS_WINDOW), ','));
-	menu->AddItem(new BMenuItem(B_TRANSLATE("Cookie manager"),
-		new BMessage(SHOW_COOKIE_WINDOW)));
 	menu->AddItem(new BMenuItem(B_TRANSLATE("Developer tools"),
 		new BMessage(TOGGLE_INSPECTOR), 'U'));
 	BMenuItem* aboutItem = new BMenuItem(B_TRANSLATE("About"),
@@ -1132,7 +1130,6 @@ BrowserWindow::MessageReceived(BMessage* message)
 
 		case SHOW_DOWNLOAD_WINDOW:
 		case SHOW_SETTINGS_WINDOW:
-		case SHOW_COOKIE_WINDOW:
 			message->AddUInt32("workspaces", Workspaces());
 			be_app->PostMessage(message);
 			break;

@@ -8,7 +8,7 @@ It is not a new browser engine or toolkit, and not a port of the WebKit tree: th
 
 ## Status
 
-Step 1 of the WebKit2 API build-out: WebPositive's sources build unchanged against the WebKit2 API facade of `haikuwebkit2`, and a page loads. Many features behind the facade are still stubs (cookie manager, MHTML save, find, some settings); see the API gap notes for the plan.
+Step 1 of the WebKit2 API build-out: WebPositive's sources build unchanged against the WebKit2 API facade of `haikuwebkit2`, and a page loads. Many features behind the facade are still stubs (MHTML save, find, some settings); see the API gap notes for the plan.
 
 The history of this repository is the history of `src/apps/webpositive` and its catalogs in RenkuOS/Source (imported with `git filter-repo` at Source commit `2b9cf5a15e`, whose newest WebPositive change is `16a76a6612`, "WebPositive: add an option to remove finished downloads on exit"). The NetNegative commits start after that.
 

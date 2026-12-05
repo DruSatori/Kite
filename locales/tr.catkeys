@@ -1,4 +1,4 @@
-1	turkish	x-vnd.RenkuOS-NetNegative	674223737
+1	turkish	x-vnd.RenkuOS-NetNegative	3070558115
 Authentication required	Authentication Panel		Kimlik doğrulaması gerekli
 Previous	WebPositive Window		Önceki
 (Finish: %date)	Download Window		(Bitiş: %date)
@@ -10,13 +10,11 @@ Rename	BookmarkBar		Yeniden adlandır
 Find:	WebPositive Window		Bul:
 There was an error setting up the bookmark.	WebPositive Window		Yer imini ayarlarken bir hata oluştu.
 Fonts	Settings Window		Yazıtipleri
-Path	Cookie Manager		Yol
 Bookmarks	WebPositive Window		Yer imleri
 Failed to remove bookmark '%leaf%' from boookmark bar.	BookmarkBar		Yer imleri çubuğundan “%leaf%” yer imi kaldırılamadı.
 Use proxy server to connect to the internet	Settings Window		İnternete bağlanmak için vekil sunucu kullan
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url yüklendi
 Auto-hide interface in full screen mode	Settings Window		Tam ekran kipinde arayüzü kendiliğinden gizle
-Delete	Cookie Manager		Sil
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	Yer imleri klasörü getirilirken bir hata oluştu.\n\nHata: %error
 (Finish: %date - Over %duration left)	Download Window		(Bitiş: %date — %duration kaldı)
 Open containing folder	Download Window		İndirildiği klasörü aç
@@ -53,18 +51,14 @@ Default fixed font size:	Settings Window		Saptanmış eş aralıklı yazıtipi b
 Sans serif font:	Settings Window		Sans serif yazıtipi:
 Clear	WebPositive Window		Temizle
 The download could not be opened.	Download Window		İndirilen öge açılamadı.
-Cookies for %s	Cookie Manager		%s için çerezler
 Close	Download Window		Kapat
 %s - Search term	Settings Window		%s — Arama terimi
 Old name: %s	BookmarkBar		Eski adı: %s
-Expiration	Cookie Manager		Son kullanım süresi
 Reload	WebPositive Window		Yeniden yükle
 Download finished	Download Window		İndirme bitti
-Cookie manager	WebPositive Window		Çerez yöneticisi
 Username:	Authentication Panel		Kullanıcı adı:
 Hide password text	Authentication Panel		Parola metnini gizle
 OK	Authentication Panel		Tamam
-Name	Cookie Manager		Ad
 Remove finished	Download Window		Bitenleri kaldır
 Earlier	WebPositive Window		Daha önce
 Edit	WebPositive Window		Düzen
@@ -124,11 +118,8 @@ Quit	WebPositive Window		Çık
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	Arama dizgisinin önceki oluşumlarını bul
 Remember username and password for this site	Authentication Panel		Bu site için kullanıcı adı ve parolayı hatırla
 (Finish: %date - %duration left)	Download Window		(Bitiş: %date — %duration kaldı)
-Cookie manager	Cookie Manager		Çerez yöneticisi
 Show home button	Settings Window		Ana sayfa düğmesini göster
 Start new session	Settings Window		Yeni oturum başlat
-The cookie jar is empty!	Cookie Manager		Çerez kavanozu boş!
-Value	Cookie Manager		Değer
 Remove missing	Download Window		Bulunamayanları kaldır
 Paste	WebPositive Window		Yapıştır
 Double-click or middle-click to open new tab.	Tab Manager		Yeni bir sekme açmak için çift tıklayın veya orta fare düğmesine basın.
@@ -140,7 +131,6 @@ Save page as…	WebPositive Window		Sayfayı farklı kaydet…
 Zoom text only	WebPositive Window		Yalnızca metni büyüt
 Auto-hide mouse pointer	Settings Window		Fare imlecini kendiliğinden gizle
 Requesting %url	WebPositive Window		%url isteniyor
-Flags	Cookie Manager		Bayraklar
 Window	WebPositive Window		Pencere
 Proxy server address:	Settings Window		Vekil sunucu adresi:
 Search page:	Settings Window		Arama sayfası:
@@ -153,7 +143,6 @@ The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate
 OK	BookmarkBar		Tamam
 Start up:	Settings Window		Başlangıç:
 Confirmation	WebPositive Window		Onaylama
-Session cookie	Cookie Manager		Oturum çerezi
 New name:	BookmarkBar		Yeni adı:
 No SSE2 support	WebPositive		SSE2 desteği yok
 Open all	WebPositive Window		Tümünü aç

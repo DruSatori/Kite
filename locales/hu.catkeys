@@ -1,4 +1,4 @@
-1	hungarian	x-vnd.RenkuOS-NetNegative	674223737
+1	hungarian	x-vnd.RenkuOS-NetNegative	3070558115
 Authentication required	Authentication Panel		Azonosítás szükséges
 Previous	WebPositive Window		Előző
 (Finish: %date)	Download Window		(Befejezés: %date)
@@ -10,13 +10,11 @@ Rename	BookmarkBar		Átnevezés
 Find:	WebPositive Window		Keres:
 There was an error setting up the bookmark.	WebPositive Window		Hiba történt a könyvjelző mentésekor.
 Fonts	Settings Window		Betűtípusok
-Path	Cookie Manager		Elérési út
 Bookmarks	WebPositive Window		Könyvjelzők
 Failed to remove bookmark '%leaf%' from boookmark bar.	BookmarkBar		Nem sikerült a könyvjelző (%leaf%) eltávolítása a könyvjelző-sorról.
 Use proxy server to connect to the internet	Settings Window		Proxy kiszolgáló használata az internethez kapcsolódáshoz
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url kész
 Auto-hide interface in full screen mode	Settings Window		Felhasználói felület automatikus elrejtése teljes képernyős módban
-Delete	Cookie Manager		Töröl
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	A Könyvjelzők mappa nem nyitható meg.\n\nHiba: %error
 (Finish: %date - Over %duration left)	Download Window		(Elkészül: %date - %duration van hátra)
 Open containing folder	Download Window		Tartalmazó mappa megnyitása
@@ -53,18 +51,14 @@ Default fixed font size:	Settings Window		Alapértelmezett betűméret:
 Sans serif font:	Settings Window		Sans serif betű:
 Clear	WebPositive Window		Töröl
 The download could not be opened.	Download Window		A letöltött fájl nem nyitható meg.
-Cookies for %s	Cookie Manager		%s sütik
 Close	Download Window		Bezár
 %s - Search term	Settings Window		%s - Keresési feltétel
 Old name: %s	BookmarkBar		Előző név: %s
-Expiration	Cookie Manager		Érvényesség
 Reload	WebPositive Window		Újratöltés
 Download finished	Download Window		Elkészült a letöltés
-Cookie manager	WebPositive Window		Süti kezelő
 Username:	Authentication Panel		Felhasználónév:
 Hide password text	Authentication Panel		Jelszó elrejtése
 OK	Authentication Panel		Rendben
-Name	Cookie Manager		Név
 Remove finished	Download Window		Elkészültek eltávolítása
 Earlier	WebPositive Window		Korábban
 Edit	WebPositive Window		Szerkeszt
@@ -124,11 +118,8 @@ Quit	WebPositive Window		Kilépés
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	Előző találat
 Remember username and password for this site	Authentication Panel		Felhasználói név és jelszó megjegyzése ehhez az oldalhoz
 (Finish: %date - %duration left)	Download Window		(Elkészül: %date - %duration van hátra)
-Cookie manager	Cookie Manager		Sütikezelő
 Show home button	Settings Window		Kezdőlap gomb megjelenítése
 Start new session	Settings Window		Új munkamenet kezdése
-The cookie jar is empty!	Cookie Manager		A sütisdoboz üres!
-Value	Cookie Manager		Érték
 Remove missing	Download Window		Hiányzók eltávolítása
 Paste	WebPositive Window		Beilleszt
 Double-click or middle-click to open new tab.	Tab Manager		Dupla kattintás vagy a középső gomb új fület nyit.
@@ -140,7 +131,6 @@ Save page as…	WebPositive Window		Oldal mentése mint…
 Zoom text only	WebPositive Window		Csak a szöveg nagyítása
 Auto-hide mouse pointer	Settings Window		Egerkurzor automatikus elrejtése
 Requesting %url	WebPositive Window		%url lekérése
-Flags	Cookie Manager		Zászlók
 Window	WebPositive Window		Ablak
 Proxy server address:	Settings Window		Proxy kiszolgáló címe
 Search page:	Settings Window		Keresőoldal:
@@ -153,7 +143,6 @@ The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate
 OK	BookmarkBar		Rendben
 Start up:	Settings Window		Indítás:
 Confirmation	WebPositive Window		Megerősítés
-Session cookie	Cookie Manager		Folyamat-süti
 New name:	BookmarkBar		Új név:
 No SSE2 support	WebPositive		Az SSE2 nem támogatott
 Open all	WebPositive Window		Összes megnyitása

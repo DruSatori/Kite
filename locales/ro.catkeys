@@ -1,4 +1,4 @@
-1	romanian	x-vnd.RenkuOS-NetNegative	3912391792
+1	romanian	x-vnd.RenkuOS-NetNegative	2013758874
 Authentication required	Authentication Panel		Autentificare necesară
 Previous	WebPositive Window		Anterior
 (Finish: %date)	Download Window		(Finalizare: %date)
@@ -10,13 +10,11 @@ Rename	BookmarkBar		Redenumește
 Find:	WebPositive Window		Găsește:
 There was an error setting up the bookmark.	WebPositive Window		A apărut o eroare la configurarea marcajului.
 Fonts	Settings Window		Fonturi
-Path	Cookie Manager		Cale
 Bookmarks	WebPositive Window		Marcaje
 Failed to remove bookmark '%leaf%' from boookmark bar.	BookmarkBar		Nu s-a putut elimina marcajul „%leaf%” din bara de marcaje.
 Use proxy server to connect to the internet	Settings Window		Utilizează serverul proxy pentru conectare la internet
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url finalizată
 Auto-hide interface in full screen mode	Settings Window		Ascunde automat interfața în modul ecran complet
-Delete	Cookie Manager		Șterge
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	A apărut o eroare la recuperarea dosarului de marcaje.\n\nEroare: %error
 (Finish: %date - Over %duration left)	Download Window		(Finalizare: %date - peste %duration rămase)
 Open containing folder	Download Window		Deschide dosarul conținător
@@ -53,18 +51,14 @@ Default fixed font size:	Settings Window		Dimensiune fixă implicită a fontului
 Sans serif font:	Settings Window		Fontul sans serif:
 Clear	WebPositive Window		Eliberează
 The download could not be opened.	Download Window		Descărcarea nu a putut fi deschisă.
-Cookies for %s	Cookie Manager		Cookies pentru %s
 Close	Download Window		Închide
 %s - Search term	Settings Window		%s - termen de căutare
 Old name: %s	BookmarkBar		Nume vechi: %s
-Expiration	Cookie Manager		Expirare
 Reload	WebPositive Window		Reîncarcă
 Download finished	Download Window		Descărcare finalizată
-Cookie manager	WebPositive Window		Manager de cookie
 Username:	Authentication Panel		Nume de utilizator:
 Hide password text	Authentication Panel		Ascunde textul parolei
 OK	Authentication Panel		OK
-Name	Cookie Manager		Nume
 Remove finished	Download Window		Elimină finalizate
 Earlier	WebPositive Window		Mai devreme
 Edit	WebPositive Window		Editare
@@ -122,11 +116,8 @@ Quit	WebPositive Window		Ieșire
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	Găsiți apariția anterioară a termenilor de căutare
 Remember username and password for this site	Authentication Panel		Reține numele de utilizator și parola pentru această pagină web
 (Finish: %date - %duration left)	Download Window		(Finalizare: %date - %duration rămase)
-Cookie manager	Cookie Manager		Manager de cookie
 Show home button	Settings Window		Arată butonul home
 Start new session	Settings Window		Începe o sesiune nouă
-The cookie jar is empty!	Cookie Manager		Recipientul de cookie este gol!
-Value	Cookie Manager		Valoare
 Remove missing	Download Window		Elimină cele lipsă
 Paste	WebPositive Window		Lipește
 Double-click or middle-click to open new tab.	Tab Manager		Clic dublu sau clic pe mijloc pentru a deschide o filă nouă.
@@ -138,7 +129,6 @@ Save page as…	WebPositive Window		Salvează pagina ca...
 Zoom text only	WebPositive Window		Focalizează doar textul
 Auto-hide mouse pointer	Settings Window		Ascunde automat indicatorul mausului
 Requesting %url	WebPositive Window		Se cere %url
-Flags	Cookie Manager		Fanioane
 Window	WebPositive Window		Fereastră
 Proxy server address:	Settings Window		Adresă de server proxy:
 Search page:	Settings Window		Caută în pagină:
@@ -150,7 +140,6 @@ The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate
 OK	BookmarkBar		OK
 Start up:	Settings Window		La pornire:
 Confirmation	WebPositive Window		Confirmare
-Session cookie	Cookie Manager		Cookie de sesiune
 New name:	BookmarkBar		Nume nou:
 No SSE2 support	WebPositive		Fără suport SSE2
 Open all	WebPositive Window		Deschide toate

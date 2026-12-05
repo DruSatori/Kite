@@ -1,4 +1,4 @@
-1	italian	x-vnd.RenkuOS-NetNegative	674223737
+1	italian	x-vnd.RenkuOS-NetNegative	3070558115
 Authentication required	Authentication Panel		Richiesta autenticazione
 Previous	WebPositive Window		Precedente
 (Finish: %date)	Download Window		(Terminato: %date)
@@ -10,13 +10,11 @@ Rename	BookmarkBar		Rinomina
 Find:	WebPositive Window		Trova:
 There was an error setting up the bookmark.	WebPositive Window		Si è verificato un errore durante l'impostazione del segnalibro.
 Fonts	Settings Window		Tipi di caratteri
-Path	Cookie Manager		Percorso:
 Bookmarks	WebPositive Window		Segnalibri
 Failed to remove bookmark '%leaf%' from boookmark bar.	BookmarkBar		Impossibile rimuovere '%leaf%' dalla barra dei segnalibri.
 Use proxy server to connect to the internet	Settings Window		Utilizza un server proxy per la connessione a Internet
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url completato
 Auto-hide interface in full screen mode	Settings Window		Nasconti automaticamente l'interfaccia in modalità a schermo intero
-Delete	Cookie Manager		Elimina
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	C'è stato un errore nell'accesso alla cartella dei segnalibri.\n\nErrore: %error
 (Finish: %date - Over %duration left)	Download Window		(Termine: %date - Mancano oltre %duration)
 Open containing folder	Download Window		Mostra nella cartella
@@ -53,18 +51,14 @@ Default fixed font size:	Settings Window		Dimensione predefinita caratteri a spa
 Sans serif font:	Settings Window		Tipo di carattere senza grazie:
 Clear	WebPositive Window		Cancella
 The download could not be opened.	Download Window		La cartella dei file scaricati non può essere aperta.
-Cookies for %s	Cookie Manager		Cookie per %s
 Close	Download Window		Chiudi
 %s - Search term	Settings Window		%s - Termine di ricerca
 Old name: %s	BookmarkBar		Vecchio nome: %s
-Expiration	Cookie Manager		Scadenza
 Reload	WebPositive Window		Ricarica
 Download finished	Download Window		Download completato
-Cookie manager	WebPositive Window		Gestore dei cookie
 Username:	Authentication Panel		Nome utente:
 Hide password text	Authentication Panel		Nascondi testo password
 OK	Authentication Panel		OK
-Name	Cookie Manager		Nome
 Remove finished	Download Window		Rimuovi completati
 Earlier	WebPositive Window		Più remoti
 Edit	WebPositive Window		Modifica
@@ -124,11 +118,8 @@ Quit	WebPositive Window		Esci
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	Cerca la precedente occorrenza dei termini di ricerca
 Remember username and password for this site	Authentication Panel		Ricorda nome utente e password per questo sito
 (Finish: %date - %duration left)	Download Window		(Termine: %date - mancano %duration)
-Cookie manager	Cookie Manager		Gestione dei Cookie
 Show home button	Settings Window		Mostra pulsante home
 Start new session	Settings Window		Inizia una nuova sessione
-The cookie jar is empty!	Cookie Manager		Il barattolo dei biscotti è vuoto!
-Value	Cookie Manager		Valore
 Remove missing	Download Window		Rimuovi mancanti
 Paste	WebPositive Window		Incolla
 Double-click or middle-click to open new tab.	Tab Manager		Doppio click o click centrale per aprire una nuova tab.
@@ -140,7 +131,6 @@ Save page as…	WebPositive Window		Salva pagina come…
 Zoom text only	WebPositive Window		Ingrandisci solo il testo
 Auto-hide mouse pointer	Settings Window		Nascondi automaticamente puntatore del mouse
 Requesting %url	WebPositive Window		In attesa di %url
-Flags	Cookie Manager		Attributi
 Window	WebPositive Window		Finestra
 Proxy server address:	Settings Window		Indirizzo del server proxy:
 Search page:	Settings Window		Cerca nella pagina:
@@ -153,7 +143,6 @@ The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate
 OK	BookmarkBar		OK
 Start up:	Settings Window		Avvio:
 Confirmation	WebPositive Window		Conferma
-Session cookie	Cookie Manager		Cookie di sessione
 New name:	BookmarkBar		Nuovo nome:
 No SSE2 support	WebPositive		Nessun supporto SSE2
 Open all	WebPositive Window		Apri tutti

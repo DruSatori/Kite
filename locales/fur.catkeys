@@ -1,4 +1,4 @@
-1	friulian	x-vnd.RenkuOS-NetNegative	674223737
+1	friulian	x-vnd.RenkuOS-NetNegative	3070558115
 Authentication required	Authentication Panel		Autenticazion necessarie
 Previous	WebPositive Window		Precedent
 (Finish: %date)	Download Window		(Terminât: %date)
@@ -10,13 +10,11 @@ Rename	BookmarkBar		Cambie non
 Find:	WebPositive Window		Cjate:
 There was an error setting up the bookmark.	WebPositive Window		Al è vignût fûr un erôr tal configurâ il segnelibri.
 Fonts	Settings Window		Caratars
-Path	Cookie Manager		Percors
 Bookmarks	WebPositive Window		Segnelibris
 Failed to remove bookmark '%leaf%' from boookmark bar.	BookmarkBar		Impussibil gjavâ il segnelibri '%leaf%' de sbare dai segnelibris.
 Use proxy server to connect to the internet	Settings Window		Doprâ un servidôr proxy par conetisi a internet
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url completât
 Auto-hide interface in full screen mode	Settings Window		Plate in automatic la interface in modalitât plen visôr
-Delete	Cookie Manager		Elimine
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	Al è vignût fûr un erôr tal recuperâ la cartele dai segnelibris.\n\nErôr: %error
 (Finish: %date - Over %duration left)	Download Window		(Fin: %date - A mancjin plui di %duration)
 Open containing folder	Download Window		Mostre te cartele
@@ -53,18 +51,14 @@ Default fixed font size:	Settings Window		Dimension predefinide dal caratar a sp
 Sans serif font:	Settings Window		Caratar Sans serif:
 Clear	WebPositive Window		Nete
 The download could not be opened.	Download Window		Nol è stât pussibil vierzi il file discjariât.
-Cookies for %s	Cookie Manager		Cookie par %s
 Close	Download Window		Siere
 %s - Search term	Settings Window		%s - Tiermin di cirî
 Old name: %s	BookmarkBar		Non vecjo: %s
-Expiration	Cookie Manager		Scjadince
 Reload	WebPositive Window		Torne cjarie
 Download finished	Download Window		Discjariament completât
-Cookie manager	WebPositive Window		Gjestôr dai Cookie
 Username:	Authentication Panel		Non utent:
 Hide password text	Authentication Panel		Plate test peraule di ordin
 OK	Authentication Panel		Va ben
-Name	Cookie Manager		Non
 Remove finished	Download Window		Gjave completâts
 Earlier	WebPositive Window		Prime
 Edit	WebPositive Window		Modifiche
@@ -124,11 +118,8 @@ Quit	WebPositive Window		Jes
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	Cjate il câs precedent dai tiermins di ricercje
 Remember username and password for this site	Authentication Panel		Visâsi non utent e peraule di ordin par chest sît
 (Finish: %date - %duration left)	Download Window		(Fin: %date - a mancjin %duration)
-Cookie manager	Cookie Manager		Gjestôr dai Cookie
 Show home button	Settings Window		Mostre boton di inizi
 Start new session	Settings Window		Tache une gnove session
-The cookie jar is empty!	Cookie Manager		Il bussulot dai biscots al è vueit!
-Value	Cookie Manager		Valôr
 Remove missing	Download Window		Gjave mancjants
 Paste	WebPositive Window		Tache
 Double-click or middle-click to open new tab.	Tab Manager		Dopli clic o clic centrâl par vierzi une gnove schede.
@@ -140,7 +131,6 @@ Save page as…	WebPositive Window		Salve pagjine come…
 Zoom text only	WebPositive Window		Ingrandìs dome il test
 Auto-hide mouse pointer	Settings Window		Plate in automatic il pontadôr dal mouse
 Requesting %url	WebPositive Window		In spiete di %url
-Flags	Cookie Manager		Atribûts
 Window	WebPositive Window		Barcon
 Proxy server address:	Settings Window		Direzion servidôr proxy:
 Search page:	Settings Window		Pagjine di ricercje:
@@ -153,7 +143,6 @@ The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate
 OK	BookmarkBar		Va ben
 Start up:	Settings Window		Inviament:
 Confirmation	WebPositive Window		Conferme
-Session cookie	Cookie Manager		Cookie di session
 New name:	BookmarkBar		Gnûf non:
 No SSE2 support	WebPositive		Nissun supuart aes SSE2
 Open all	WebPositive Window		Vierç ducj

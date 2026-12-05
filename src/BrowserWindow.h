@@ -88,8 +88,7 @@ enum {
 	WINDOW_OPENED					= 'wndo',
 	WINDOW_CLOSED					= 'wndc',
 	SHOW_DOWNLOAD_WINDOW			= 'sdwd',
-	SHOW_SETTINGS_WINDOW			= 'sswd',
-	SHOW_COOKIE_WINDOW				= 'skwd'
+	SHOW_SETTINGS_WINDOW			= 'sswd'
 };
 
 

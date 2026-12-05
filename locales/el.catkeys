@@ -1,4 +1,4 @@
-1	greek, modern (1453-)	x-vnd.RenkuOS-NetNegative	674223737
+1	greek, modern (1453-)	x-vnd.RenkuOS-NetNegative	3070558115
 Authentication required	Authentication Panel		Απαιτείται ταυτοποίηση
 Previous	WebPositive Window		Προηγούμενο
 (Finish: %date)	Download Window		(Ολοκλήρωση: %date)
@@ -10,13 +10,11 @@ Rename	BookmarkBar		Μετονομασία
 Find:	WebPositive Window		Εύρεση:
 There was an error setting up the bookmark.	WebPositive Window		Υπήρξε ένα πρόβλημα κατά την αποθήκευση του σελιδοδείκτη.
 Fonts	Settings Window		Γραμματοσειρές
-Path	Cookie Manager		Διαδρομή
 Bookmarks	WebPositive Window		Σελιδοδείκτες
 Failed to remove bookmark '%leaf%' from boookmark bar.	BookmarkBar		Δεν ήταν δυνατή η διαγραφή του σελιδοδείκτη "%leaf%" από τη γραμμή σελιδοδεικτών.
 Use proxy server to connect to the internet	Settings Window		Χρήση μεσολαβητή για την σύνδεση στο διαδίκτυο
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url ολοκληρώθηκε
 Auto-hide interface in full screen mode	Settings Window		Να γίνεται αυτόματη απόκρυψη διεπαφής σε λειτουργία πλήρης οθόνης
-Delete	Cookie Manager		Διαγραφή
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	Προέκυψε ένα σφάλμα κατά την ανάγνωση του φακέλου σελιδοδεικτών.\n\nΣφάλμα: %error
 (Finish: %date - Over %duration left)	Download Window		(Ολοκλήρωση: %date - Απομένει παραπάνω από %duration)
 Open containing folder	Download Window		Άνοιγμα εμπεριεχόμενου φακέλου
@@ -53,18 +51,14 @@ Default fixed font size:	Settings Window		Προεπιλεγμένο μέγεθ�
 Sans serif font:	Settings Window		Γραμματοσειρά Sans serif:
 Clear	WebPositive Window		Εκκαθάριση
 The download could not be opened.	Download Window		Δεν ήταν δυνατό το άνοιγμα της λήψης.
-Cookies for %s	Cookie Manager		Cookies για %s
 Close	Download Window		Κλείσιμο
 %s - Search term	Settings Window		%s – όρος αναζήτησης
 Old name: %s	BookmarkBar		Παλιά ονομασία: %s
-Expiration	Cookie Manager		Λήξη
 Reload	WebPositive Window		Ανανέωση
 Download finished	Download Window		Η λήψη ολοκληρώθηκε
-Cookie manager	WebPositive Window		Διαχειριστής Cookie
 Username:	Authentication Panel		Όνομα χρήστης:
 Hide password text	Authentication Panel		Απόκρυψη κωδικού
 OK	Authentication Panel		Εντάξει
-Name	Cookie Manager		Όνομα
 Remove finished	Download Window		Αφαίρεση ολοκληρωμένων λήψεων
 Earlier	WebPositive Window		Νωρίτερα
 Edit	WebPositive Window		Επεξεργασία
@@ -124,11 +118,8 @@ Quit	WebPositive Window		Έξοδος
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	Εύρεση προηγούμενης εμφάνισης των όρων αναζήτησης
 Remember username and password for this site	Authentication Panel		Να απομνημονευτεί το όνομα χρήστη και ο κωδικός για αυτήν την σελίδα
 (Finish: %date - %duration left)	Download Window		(Ολοκλήρωση: %date - Απομένουν %duration)
-Cookie manager	Cookie Manager		Διαχειριστής Cookie
 Show home button	Settings Window		Εμφάνιση κουμπιού αρχικής σελίδας
 Start new session	Settings Window		Έναρξη νέας συνεδρίας
-The cookie jar is empty!	Cookie Manager		Το βάζο μπισκότων είναι άδειο!
-Value	Cookie Manager		Τιμή
 Remove missing	Download Window		Αφαίρεση λήψεων που λείπουν
 Paste	WebPositive Window		Επικόλληση
 Double-click or middle-click to open new tab.	Tab Manager		Κάντε διπλό κλικ ή μεσαίο κλικ για να ανοίξετε νέα καρτέλα.
@@ -140,7 +131,6 @@ Save page as…	WebPositive Window		Αποθήκευση σελίδας ως…
 Zoom text only	WebPositive Window		Να μεγενθυθεί το κείμενο μόνο
 Auto-hide mouse pointer	Settings Window		Αυτόματη απόκρυψη δείκτη ποντικιού
 Requesting %url	WebPositive Window		Γίνεται αίτημα για %url
-Flags	Cookie Manager		Επισημάνσεις
 Window	WebPositive Window		Παράθυρο
 Proxy server address:	Settings Window		Διεύθυνση μεσολαβητή:
 Search page:	Settings Window		Σελίδα αναζήτησης:
@@ -153,7 +143,6 @@ The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate
 OK	BookmarkBar		Εντάξει
 Start up:	Settings Window		Εκκίνηση:
 Confirmation	WebPositive Window		Επιβεβαίωση
-Session cookie	Cookie Manager		Cookie συνεδρίας
 New name:	BookmarkBar		Νέα ονομασία:
 No SSE2 support	WebPositive		Χωρίς υποστήριξη SSE2
 Open all	WebPositive Window		Άνοιγμα όλων

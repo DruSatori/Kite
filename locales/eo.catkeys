@@ -1,4 +1,4 @@
-1	esperanto	x-vnd.RenkuOS-NetNegative	1692786193
+1	esperanto	x-vnd.RenkuOS-NetNegative	4089120571
 Authentication required	Authentication Panel		Aŭtentigo nepra
 Previous	WebPositive Window		Antaŭa
 (Finish: %date)	Download Window		(Fino: %date)
@@ -7,12 +7,10 @@ Download folder:	Settings Window		Elŝutujo
 Close window	WebPositive Window		Fermi fenestron
 Find:	WebPositive Window		Serĉi:
 Fonts	Settings Window		Tiparoj
-Path	Cookie Manager		Itinero
 Bookmarks	WebPositive Window		Legosignaro
 Use proxy server to connect to the internet	Settings Window		Konekti al interreto per prokurilo
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url elŝutita
 Auto-hide interface in full screen mode	Settings Window		Aŭtomate kaŝi interfacon dum la plenekrana reĝimo
-Delete	Cookie Manager		Forigi
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	Eraro dum ricevado el legosigna dosierujo.\n\nEraro: %error
 (Finish: %date - Over %duration left)	Download Window		(Fino: %date - Ĉirkaŭ %duration restis)
 Open containing folder	Download Window		Uzi enhavantan dosierujon
@@ -47,17 +45,13 @@ Default fixed font size:	Settings Window		Defaŭlta grado de fiksitlarĝa tiparo
 Sans serif font:	Settings Window		Senserifa tiparo:
 Clear	WebPositive Window		Viŝi
 The download could not be opened.	Download Window		La elŝutito ne povas esti uzata.
-Cookies for %s	Cookie Manager		Retkuketo por %s
 Close	Download Window		Fermi
 %s - Search term	Settings Window		%s - Serĉvorto
-Expiration	Cookie Manager		Eksvalidiĝo
 Reload	WebPositive Window		Reŝargi
 Download finished	Download Window		Ŝargado finiĝis
-Cookie manager	WebPositive Window		Administrilo de retkuketoj
 Username:	Authentication Panel		Uzantnomo:
 Hide password text	Authentication Panel		Kaŝi pasvorton
 OK	Authentication Panel		Bone
-Name	Cookie Manager		Nomo
 Remove finished	Download Window		Forigado finiĝis
 Earlier	WebPositive Window		Antaŭa
 Edit	WebPositive Window		Redakti
@@ -114,11 +108,8 @@ Quit	WebPositive Window		Ĉesi
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	Serĉi antaŭan aperon de serĉaĵo
 Remember username and password for this site	Authentication Panel		Memorigi uzantnomon kaj pasvorton por ĉi retejo
 (Finish: %date - %duration left)	Download Window		(Fino: %date - %duration restis)
-Cookie manager	Cookie Manager		Administrilo de retkuketoj
 Show home button	Settings Window		Montri hejman butonon
 Start new session	Settings Window		Komenci novan sesion
-The cookie jar is empty!	Cookie Manager		Ujo de retkuketoj estas malplena!
-Value	Cookie Manager		Valoro
 Remove missing	Download Window		Forigi mankantajn
 Paste	WebPositive Window		Alglui
 Double-click or middle-click to open new tab.	Tab Manager		Dufoja alklako aŭ mezbutona alklako por uzi novan paĝon.
@@ -130,7 +121,6 @@ Save page as…	WebPositive Window		Konservi paĝon kiel...
 Zoom text only	WebPositive Window		Zomi nur tekston
 Auto-hide mouse pointer	Settings Window		Aŭtomatkaŝi musan montrilon
 Requesting %url	WebPositive Window		Datumpetado de %url
-Flags	Cookie Manager		Flagoj
 Window	WebPositive Window		Fenestro
 Proxy server address:	Settings Window		Adreso de prokurila servilo:
 Search page:	Settings Window		Serĉi paĝon:
@@ -140,7 +130,6 @@ Loading %url	WebPositive Window		Ŝargado de %url
 The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate this literally ! Use a phrase showing all chars from A to Z.	Deca paroĥo havebligas ŝinkon. Almozatoj furaĝas ĉiuĵaŭde.
 Start up:	Settings Window		Startado:
 Confirmation	WebPositive Window		Konfirmo
-Session cookie	Cookie Manager		Sesia retkuketo
 Open all	WebPositive Window		Uzi ĉion
 Cut	WebPositive Window		Eltondi
 Downloads	Download Window		Elŝutoj
