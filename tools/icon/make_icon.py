@@ -3,11 +3,12 @@
 # Copyright (c) 2026 Druware
 """
 @file make_icon.py
-@brief The Net Negative icon: a globe in photographic negative (amber sea, violet land) with a red BeOS-style minus
-slab, the negative of Web Positive's plus and a nod to BeOS's NetPositive. Authored once as geometry.
+@brief The Kite icon: a diamond kite in 3/4 view with a globe graticule printed on its sail, a coral tail of bows
+and a navy string. Authored once as geometry.
 
-Writes, next to this script, netnegative.svg (a preview generated from the decoded HVIF), and replaces the
-`resource vector_icon { ... };` block of ../../NetNegative.rdef in place.
+Writes, next to this script, kite-hvif.svg (a preview generated from the decoded HVIF) and kite.svg (the
+large-format marketing icon, same geometry with more detail), and replaces the `resource vector_icon { ... };` block
+of ../../NetNegative.rdef in place.
 
 The HVIF encoder and the strict decoder used for the round-trip check are carried over from NetPaste's
 guest/icon/make_icon.py (ports of Haiku's FlatIconExporter / FlatIconImporter); only the model differs.
@@ -24,7 +25,8 @@ import sys
 import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SVG_PATH = os.path.join(HERE, "netnegative.svg")
+SVG_PATH = os.path.join(HERE, "kite-hvif.svg")
+MARKETING_PATH = os.path.join(HERE, "kite.svg")
 RDEF_PATH = os.path.join(HERE, "..", "..", "NetNegative.rdef")
 
 # FlatIconFormat.h
@@ -109,16 +111,6 @@ def ellipse(cx, cy, rx, ry):
     return [(qp((x, y)), qp(i), qp(o)) for x, y, i, o in pts], True
 
 
-def blob(points):
-    """@brief A closed Catmull-Rom spline through the canvas @p points."""
-    n, nodes = len(points), []
-    for i, p in enumerate(points):
-        a, b = points[i - 1], points[(i + 1) % n]
-        d = ((b[0] - a[0]) / 6, (b[1] - a[1]) / 6)
-        nodes.append((qp(p), qp((p[0] - d[0], p[1] - d[1])), qp((p[0] + d[0], p[1] + d[1]))))
-    return nodes, True
-
-
 def linear(p0, p1, stops):
     dx, dy = p1[0] - p0[0], p1[1] - p0[1]
     s = math.hypot(dx, dy) / 128.0
@@ -131,46 +123,222 @@ def rgba(hexcode, alpha=255):
     return (int(hexcode[0:2], 16), int(hexcode[2:4], 16), int(hexcode[4:6], 16), alpha)
 
 
-def model():
-    """@brief Back to front: floor shadow, globe (contour, amber sea), two violet continents, a soft specular
-    highlight, then the minus slab (contour, dark side, red face, glint). Light from the top left, one dark navy
-    contour 2.5 units outside every part, as Haiku's own icons. Highlight and glint are LOD shapes (from 21 px up).
-    """
-    def grad(p0, p1, stops):
-        return linear(p0, p1, [(o, rgba(c)) for o, c in stops])
+def snap(path):
+    """@brief @p path with every coordinate rounded to a whole unit: one byte each in HVIF instead of two."""
+    nodes, closed = path
+    return [tuple((float(round(x)), float(round(y))) for x, y in node) for node in nodes], closed
 
+
+def poly(points, closed=True):
+    """@brief A straight-edged path through the canvas @p points."""
+    return [(qp(p), qp(p), qp(p)) for p in points], closed
+
+
+# Kite geometry, shared by the HVIF model and the marketing SVG. A diamond kite leans to the right and is turned
+# well away from the viewer; it is drawn in its own flat "sail" space (x right, y down, origin at the spar
+# crossing) and mapped to the canvas by one affine projection, so curves stay exact. The sail is a slab: its
+# thickness shows as two dark side faces on the bottom-right edges. A coral tail of bows streams down to the
+# right, the string runs to the lower left.
+
+KITE_O = (31.0, 21.0)                        # canvas point of the spar crossing
+KITE_EX, KITE_EY = (0.68, 0.34), (-0.36, 0.93)  # canvas images of the sail's x and y unit vectors (x foreshortened)
+KITE_DEPTH = (2.6, 1.8)                      # the slab's thickness as a canvas offset, toward the bottom right
+TOP, RIGHT, BOTTOM, LEFT, CROSS = (0, -18), (17, 0), (0, 28), (-17, 0), (0, 0)
+GRID_R = 10.5                                # the globe printed round the crossing
+
+
+def kite_pt(p, dx=0.0, dy=0.0):
+    """@brief Canvas point of sail point @p p, shifted by (@p dx, @p dy)."""
+    x, y = p
+    return (KITE_O[0] + x * KITE_EX[0] + y * KITE_EY[0] + dx, KITE_O[1] + x * KITE_EX[1] + y * KITE_EY[1] + dy)
+
+
+def on_sail(path, dx=0.0, dy=0.0):
+    """@brief A sail-space path projected onto the canvas (an affine map, so curve handles map exactly)."""
+    nodes, closed = path
+    return [tuple(qp(kite_pt(c, dx, dy)) for c in node) for node in nodes], closed
+
+
+def sail(dx=0.0, dy=0.0):
+    return on_sail(poly([TOP, RIGHT, BOTTOM, LEFT]), dx, dy)
+
+
+def sail_panel(a, b):
+    return on_sail(poly([CROSS, a, b]))
+
+
+def side(a, b):
+    """@brief The slab's side face under sail edge @p a - @p b."""
+    return poly([kite_pt(a), kite_pt(b), kite_pt(b, *KITE_DEPTH), kite_pt(a, *KITE_DEPTH)])
+
+
+def slab():
+    """@brief Outline of the whole slab (sail plus its sides), for the contour."""
+    return poly([kite_pt(TOP), kite_pt(TOP, *KITE_DEPTH), kite_pt(RIGHT, *KITE_DEPTH), kite_pt(BOTTOM, *KITE_DEPTH),
+                 kite_pt(BOTTOM), kite_pt(LEFT)])
+
+
+def arc(p0, p1, bulge):
+    """@brief A sail-space cubic from @p p0 to @p p1, bowed by @p bulge along y (a parallel of the globe)."""
+    k = 0.55
+    c0 = (p0[0] + (p1[0] - p0[0]) * (1 - k) / 2, p0[1] + bulge)
+    c1 = (p1[0] - (p1[0] - p0[0]) * (1 - k) / 2, p1[1] + bulge)
+    return p0, c0, c1, p1
+
+
+def segment(p0, c0, c1, p1):
+    """@brief A single-cubic open path."""
+    return [(p0, p0, c0), (p1, c1, p1)], False
+
+
+def graticule(meridians=(0.5,), parallels=(0.5,)):
+    """@brief Sail-space globe lines cut at the spars into quarters, as (on a light panel, cubic) pairs. The spars
+    split the sail into its four panels, so each quarter lies on exactly one panel: the cream ones are the
+    top-left (x < 0, y < 0) and bottom-right. The cross spar doubles as the equator, the upright as the central
+    meridian."""
+    r, out = GRID_R, []
+    for rx in [r] + [f * r for f in meridians]:
+        nodes = ellipse(0, 0, rx, r)[0]  # top, right, bottom, left: one quarter per segment
+        for (p0, _, c0), (p1, c1, _) in zip(nodes, nodes[1:] + nodes[:1]):
+            mid = ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2)
+            out.append(((mid[0] < 0) == (mid[1] < 0), (p0, c0, c1, p1)))
+    for f in parallels:
+        half = r * math.sqrt(1 - f * f)
+        for y in (-f * r, f * r):
+            p0, c0, c1, p1 = arc((-half, y), (half, y), 1.8)
+            # de Casteljau at t = 0.5: the arc is symmetric, so this cuts it at the upright spar
+            q0, q1, q2 = [((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) for a, b in ((p0, c0), (c0, c1), (c1, p1))]
+            r0, r1 = ((q0[0] + q1[0]) / 2, (q0[1] + q1[1]) / 2), ((q1[0] + q2[0]) / 2, (q1[1] + q2[1]) / 2)
+            m = ((r0[0] + r1[0]) / 2, (r0[1] + r1[1]) / 2)
+            out += [(y < 0, (p0, q0, r0, m)), (y > 0, (m, r1, q2, p1))]
+    return out
+
+
+def tail_nodes():
+    """@brief The tail as canvas nodes, from the bottom corner down and away to the right."""
+    b = kite_pt(BOTTOM)
+    return [(qp(b), qp(b), qp((b[0] + 1, b[1] + 6))),
+            (qp((31, 55)), qp((26, 55)), qp((36, 55))),
+            (qp((44, 52)), qp((39, 51)), qp((49, 53))),
+            (qp((58, 58)), qp((54, 57)), qp((58, 58)))], False
+
+
+def along(nodes, closed, fractions):
+    """@brief (point, unit tangent) at each arc-length fraction of a path."""
+    pts = flatten(nodes, closed, 1.0)
+    lens = [0.0]
+    for a, b in zip(pts, pts[1:]):
+        lens.append(lens[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
+    out = []
+    for f in fractions:
+        target = f * lens[-1]
+        i = next(k for k in range(1, len(pts)) if lens[k] >= target)
+        (x0, y0), (x1, y1) = pts[i - 1], pts[i]
+        t = (target - lens[i - 1]) / ((lens[i] - lens[i - 1]) or 1)
+        d = math.hypot(x1 - x0, y1 - y0) or 1
+        out.append(((x0 + (x1 - x0) * t, y0 + (y1 - y0) * t), ((x1 - x0) / d, (y1 - y0) / d)))
+    return out
+
+
+BOWS = (0.3, 0.62, 0.94)                    # tail fractions; the last bow is LOD only in the HVIF
+
+
+def bow(p, tangent, w=5.0, h=3.4):
+    """@brief A bow-tie across the tail at @p p: two triangles meeting at the knot (non-zero fill keeps both)."""
+    (x, y), (tx, ty) = p, tangent
+    nx, ny = -ty, tx
+    return [(x + w * nx + h * tx, y + w * ny + h * ty), (x + w * nx - h * tx, y + w * ny - h * ty),
+            (x - w * nx + h * tx, y - w * ny + h * ty), (x - w * nx - h * tx, y - w * ny - h * ty)]
+
+
+def string_nodes():
+    """@brief The flying line, from the bridle just left of the crossing down to the lower left, sagging."""
+    s = kite_pt((-3, 3))
+    return [(qp(s), qp(s), qp((s[0] - 6, s[1] + 14))), (qp((3, 61)), qp((9, 52)), qp((3, 61)))], False
+
+
+def model():
+    """@brief Back to front: the string, the tail (contour, coral ribbon, bows), then the kite (contour round the
+    whole slab, its two dark side faces, four gradient panels, the globe graticule in navy on the cream panels and
+    cream on the blue ones, the spars, a glint on the lit edges). Light from the top left, one navy contour 2.5
+    units outside the kite, as Haiku's own icons; the thin tail gets a lighter one so it stays coral at 16 px.
+    The string, the graticule, the spars, the glint and the last bow are LOD shapes (from 21 px up); at 16 px the
+    icon is a solid diamond kite with a coral tail and two bows.
+    """
+    def grad(p0, p1, stops, alpha=255):
+        return linear(p0, p1, [(o, rgba(c, alpha)) for o, c in stops])
+
+    k = kite_pt
     styles = [
-        ("solid", rgba("1C2230")),                                                     # 0 contour, dark navy
-        grad((12, 10), (44, 52), [(0, "FFE2A8"), (110, "F5A030"), (255, "9A4206")]),   # 1 sea: negative of blue
-        grad((12, 10), (44, 52), [(0, "D7A6FF"), (120, "8A3AE0"), (255, "3E0F78")]),   # 2 land: negative of green
-        ("solid", rgba("FFFFFF", 110)),                                                # 3 specular highlight
-        ("solid", rgba("7A0F06")),                                                     # 4 slab side
-        grad((47, 45), (47, 56), [(0, "FF9A85"), (110, "E8321E"), (255, "B01A0C")]),   # 5 slab face
-        ("solid", rgba("FFD6CC", 200)),                                                # 6 slab glint
-        ("solid", rgba("010101", 90)),                                                 # 7 shadow
+        ("solid", rgba("102653")),                                                      # 0 contour, string
+        grad(k(TOP), k(RIGHT, *KITE_DEPTH), [(0, "3A47B0"), (255, "232D7E")]),          # 1 upper side, Indigo
+        grad(k(RIGHT), k(BOTTOM, *KITE_DEPTH), [(0, "232D7E"), (255, "141C55")]),       # 2 lower side, in shade
+        grad(k((-10, -14)), k((-2, 0)), [(0, "FFFFFF"), (255, "F2DFB4")]),              # 3 top-left panel, Cream
+        grad(k((3, -14)), k((12, 2)), [(0, "9CD0FB"), (255, "3D9CF2")]),                # 4 top-right, Web Blue
+        grad(k((3, 0)), k((10, 24)), [(0, "F8EBC8"), (255, "CDB27C")]),                 # 5 bottom-right, shaded Cream
+        grad(k((-12, 0)), k((-2, 24)), [(0, "6584E8"), (110, "303B9B"), (255, "1E2A72")]),  # 6 bottom-left, Indigo
+        ("solid", rgba("102653", 170)),                                                 # 7 graticule on cream
+        ("solid", rgba("FFF4D9", 210)),                                                 # 8 graticule on blue, spars
+        ("solid", rgba("FF7A70")),                                                      # 9 tail, light Coral
+        ("solid", rgba("FF6258")),                                                      # 10 bows, Coral
+        ("solid", rgba("FFFFFF", 150)),                                                 # 11 glint
     ]
 
-    shadow = ellipse(31, 57, 21, 4.5)
-    globe = ellipse(28, 30, 22, 22)
-    west = blob([(13, 17), (21, 12.5), (25, 18), (20, 25), (23.5, 33), (21, 44), (16.5, 39), (15, 30), (10, 24)])
-    east = blob([(31, 14), (38, 12), (44.5, 17), (41, 22), (46.5, 28), (42, 38), (36, 43.5), (33, 35), (34, 27),
-                 (29, 22)])
-    shine = ellipse(19, 18, 7, 4.5)
-    slab_top, slab_side = line((39, 49), (55, 49)), line((39, 51.5), (55, 51.5))
-    glint = line((41, 46.5), (51, 46.5))
+    paths, ix = [], {}
 
-    paths = [shadow, globe, west, east, shine, slab_top, slab_side, glint]
-    SHADOW, GLOBE, WEST, EAST, SHINE, TOP, SIDE, GLINT = range(len(paths))
+    def add(name, *ps):
+        ix[name] = list(range(len(paths), len(paths) + len(ps)))
+        paths.extend(snap(p) for p in ps)
+
+    tail = tail_nodes()
+    bows = [poly(bow(p, t)) for p, t in along(*tail, BOWS)]
+    grid = graticule(meridians=(0.55,), parallels=(0.55,))
+    add("string", string_nodes())
+    add("tail", tail)
+    add("bows", *bows[:2])
+    add("bow3", bows[2])
+    add("slab", slab())
+    add("upper", side(TOP, RIGHT))
+    add("lower", side(RIGHT, BOTTOM))
+    add("tl", sail_panel(TOP, LEFT))
+    add("tr", sail_panel(TOP, RIGHT))
+    add("br", sail_panel(BOTTOM, RIGHT))
+    add("bl", sail_panel(BOTTOM, LEFT))
+    # The globe's outline (the first four quarters) is kept off the integer grid, where its snapped arcs kink;
+    # the thin inner lines are snapped like everything else.
+    for name, light in (("light", True), ("dark", False)):
+        quarters = [(i < 4, c) for i, (lt, c) in enumerate(grid) if lt == light]
+        ix["rim_" + name] = list(range(len(paths), len(paths) + sum(rim for rim, _ in quarters)))
+        paths.extend(on_sail(segment(*c)) for rim, c in quarters if rim)
+        add("grid_" + name, *(on_sail(segment(*c)) for rim, c in quarters if not rim))
+    add("spars", on_sail(line(TOP, BOTTOM)), on_sail(line(LEFT, RIGHT)))
+    add("glint", line(k((-14, -1.5)), k((-1.5, -15.5))))
+
+    def at(*names):
+        return [i for n in names for i in ix[n]]
+
     shapes = [  # (style, paths, stroke width, minimum LOD byte)
-        (7, [SHADOW], None, None),
-        (0, [GLOBE], 5, None),
-        (1, [GLOBE], None, None),
-        (2, [WEST, EAST], None, None),
-        (3, [SHINE], None, 20),
-        (0, [TOP, SIDE], 14, None),
-        (4, [SIDE], 9, None),
-        (5, [TOP], 9, None),
-        (6, [GLINT], 2, 20),
+        (0, at("string"), 2, 20),
+        (0, at("tail"), 6, None),   # one unit of navy each side of a four-unit coral ribbon
+        (0, at("bows"), 3, None),
+        (0, at("bow3"), 3, 20),
+        (9, at("tail"), 4, None),
+        (10, at("bows"), None, None),
+        (10, at("bow3"), None, 20),
+        (0, at("slab"), 5, None),
+        (0, at("slab"), None, None),
+        (1, at("upper"), None, None),
+        (2, at("lower"), None, None),
+        (3, at("tl"), None, None),
+        (4, at("tr"), None, None),
+        (5, at("br"), None, None),
+        (6, at("bl"), None, None),
+        (7, at("rim_light"), 2, 20),
+        (8, at("rim_dark"), 2, 20),
+        (7, at("grid_light"), 1, 20),
+        (8, at("grid_dark"), 1, 20),
+        (8, at("spars"), 1, 20),
+        (11, at("glint"), 2, 20),
     ]
     return styles, paths, shapes
 
@@ -436,6 +604,105 @@ def to_svg(styles, paths, shapes):
     return "\n".join(lines) + "\n"
 
 
+def marketing_svg():
+    """@brief The large-format Kite icon: the HVIF's composition at full precision, with the detail the HVIF drops
+    (fabric sheen, finer graticule lines, spar shading and tips, a lit slab edge, bow creases and knots, the knot
+    tying the tail on). Plain gradients and shapes only, no filters or clip paths, so it renders the same
+    everywhere.
+    """
+    k = kite_pt
+
+    def d(path):
+        return path_d(*path)
+
+    def stops_xml(stops):
+        return "".join('<stop offset="%g" stop-color="#%s"%s/>' % (o, c, "" if a == 1 else ' stop-opacity="%g"' % a)
+                       for o, c, a in stops)
+
+    def linear_def(name, p0, p1, stops):
+        return ('<linearGradient id="%s" gradientUnits="userSpaceOnUse" x1="%g" y1="%g" x2="%g" y2="%g">%s'
+                '</linearGradient>' % (name, p0[0], p0[1], p1[0], p1[1], stops_xml(stops)))
+
+    def radial_def(name, c, rr, stops, f=None):
+        f = f or c
+        return ('<radialGradient id="%s" gradientUnits="userSpaceOnUse" cx="%g" cy="%g" r="%g" fx="%g" fy="%g">%s'
+                '</radialGradient>' % (name, c[0], c[1], rr, f[0], f[1], stops_xml(stops)))
+
+    navy = "102653"
+    panels = {"tl": sail_panel(TOP, LEFT), "tr": sail_panel(TOP, RIGHT), "br": sail_panel(BOTTOM, RIGHT),
+              "bl": sail_panel(BOTTOM, LEFT)}
+    tail = tail_nodes()
+    knots = along(*tail, BOWS)
+    grid = graticule(meridians=(0.55,), parallels=(0.55,))
+    fine = graticule(meridians=(0.25,), parallels=(0.85,))[4:]  # extra lines, without a second outline
+    bottom = k(BOTTOM)
+
+    defs = [
+        linear_def("upper", k(TOP), k(RIGHT, *KITE_DEPTH), [(0, "4A57C4", 1), (1, "262F86", 1)]),
+        linear_def("lower", k(RIGHT), k(BOTTOM, *KITE_DEPTH), [(0, "262F86", 1), (1, "10174A", 1)]),
+        linear_def("tl", k((-10, -14)), k((0, 0)), [(0, "FFFFFF", 1), (.5, "FFF4D9", 1), (1, "EBD5A3", 1)]),
+        linear_def("tr", k((3, -14)), k((13, 2)), [(0, "A6D5FB", 1), (.45, "3D9CF2", 1), (1, "2F7FD0", 1)]),
+        linear_def("br", k((3, 0)), k((11, 24)), [(0, "FBF0D4", 1), (.55, "E6D1A2", 1), (1, "C4A672", 1)]),
+        linear_def("bl", k((-13, 0)), k((-2, 24)), [(0, "6F8DEA", 1), (.4, "303B9B", 1), (1, "1A2466", 1)]),
+        radial_def("sheen", k((-7, -9)), 24, [(0, "FFFFFF", .45), (.5, "FFFFFF", .08), (1, "FFFFFF", 0)]),
+        linear_def("tail", bottom, (58, 58), [(0, "FF9A92", 1), (1, "FF6F65", 1)]),
+        linear_def("bow", (20, 46), (60, 62), [(0, "FFA49B", 1), (.5, "FF6258", 1), (1, "E24A40", 1)]),
+    ]
+
+    def lines(quarters, light, colour, opacity, width):
+        return ('<path d="%s" fill="none" stroke="#%s" stroke-opacity="%g" stroke-width="%g" '
+                'stroke-linecap="round"/>' % (" ".join(d(on_sail(segment(*c))) for lt, c in quarters if lt == light),
+                                              colour, opacity, width))
+
+    body = [
+        # string
+        '<path d="%s" fill="none" stroke="#%s" stroke-width="1" stroke-linecap="round"/>' % (d(string_nodes()), navy),
+        # tail: a coral ribbon with a thin contour, bows with a crease and a knot
+        '<path d="%s" fill="none" stroke="#%s" stroke-width="5.2" stroke-linecap="round"/>' % (d(tail), navy),
+        '<g stroke="#%s" stroke-width="2.6" stroke-linejoin="round">%s</g>' % (navy, "".join(
+            '<path d="%s"/>' % d(poly(bow(p, t))) for p, t in knots)),
+        '<path d="%s" fill="none" stroke="url(#tail)" stroke-width="3.4" stroke-linecap="round"/>' % d(tail),
+        '<path d="%s" fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width=".8" stroke-linecap="round" '
+        'transform="translate(-.5 -.7)"/>' % d(tail),
+    ]
+    for p, t in knots:
+        a, b, c, e = bow(p, t)
+        body += ['<path d="%s" fill="url(#bow)"/>' % d(poly([a, b, c, e])),
+                 '<path d="%s" fill="#FFFFFF" fill-opacity=".3"/>' % d(poly([a, b, p])),
+                 '<circle cx="%g" cy="%g" r="1.3" fill="#FF6258" stroke="#%s" stroke-width=".8"/>' % (p[0], p[1],
+                                                                                                   navy)]
+    body += [
+        # kite: contour round the slab, its two side faces, the panels, a sheen
+        '<path d="%s" fill="#%s" stroke="#%s" stroke-width="4" stroke-linejoin="round"/>' % (d(slab()), navy, navy),
+        '<path d="%s" fill="url(#upper)"/>' % d(side(TOP, RIGHT)),
+        '<path d="%s" fill="url(#lower)"/>' % d(side(RIGHT, BOTTOM)),
+        '<path d="%s" fill="none" stroke="#8FA8F0" stroke-opacity=".7" stroke-width=".6" stroke-linecap="round"/>'
+        % d(poly([k(TOP, *KITE_DEPTH), k(RIGHT, *KITE_DEPTH)], False)),
+    ] + ['<path d="%s" fill="url(#%s)"/>' % (d(pp), n) for n, pp in panels.items()] + [
+        '<path d="%s" fill="url(#sheen)"/>' % d(sail()),
+        # the globe printed on the sail: navy on the cream panels, cream on the blue ones; outline heaviest
+        lines(fine, True, navy, .35, .45), lines(fine, False, "FFF4D9", .5, .45),
+        lines(grid[4:], True, navy, .8, .8), lines(grid[4:], False, "FFF4D9", .85, .8),
+        lines(grid[:4], True, navy, .9, 1.3), lines(grid[:4], False, "FFF4D9", .95, 1.3),
+        # spars: a shadow, the cream spar, tips and the crossing lashing
+        '<path d="%s" fill="none" stroke="#%s" stroke-opacity=".35" stroke-width="1.3" stroke-linecap="round"/>' % (
+            d(on_sail(line(TOP, BOTTOM), .5, .5)) + " " + d(on_sail(line(LEFT, RIGHT), .5, .5)), navy),
+        '<path d="%s" fill="none" stroke="#FFF4D9" stroke-width="1.1" stroke-linecap="round"/>' % (
+            d(on_sail(line(TOP, BOTTOM))) + " " + d(on_sail(line(LEFT, RIGHT)))),
+        '<g fill="#%s">%s</g>' % (navy, "".join('<circle cx="%g" cy="%g" r=".9"/>' % k(c)
+                                               for c in (TOP, RIGHT, LEFT, CROSS))),
+        # glint along the lit edges
+        '<path d="%s" fill="none" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="1" stroke-linecap="round"/>'
+        % d(poly([k((-14.5, -1.4)), k((-1.4, -16.0)), k((1.7, -15.2))], False)),
+        # where the tail is tied on: a small coral knot at the bottom point
+        '<circle cx="%g" cy="%g" r="1.8" fill="#FF6258" stroke="#%s" stroke-width="1"/>' % (bottom[0], bottom[1],
+                                                                                          navy),
+    ]
+    return "\n".join(['<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">',
+                      "<!-- Kite, large-format icon. Generated by tools/icon/make_icon.py; do not edit. -->",
+                      "<defs>"] + defs + ["</defs>"] + body + ["</svg>"]) + "\n"
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # rdef
 # ---------------------------------------------------------------------------------------------------------------
@@ -595,6 +862,8 @@ def main(argv):
     decoded = check_round_trip((styles, paths, shapes), data)
     with open(SVG_PATH, "w") as f:
         f.write(to_svg(*decoded))
+    with open(MARKETING_PATH, "w") as f:
+        f.write(marketing_svg())
     splice_rdef(data)
     print("HVIF %d bytes: %d styles, %d paths (%d points), %d shapes; round trip OK"
           % (len(data), len(decoded[0]), len(decoded[1]), sum(len(p[0]) for p in decoded[1]), len(decoded[2])))
