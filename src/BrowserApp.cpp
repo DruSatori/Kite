@@ -42,6 +42,7 @@
 #include <debugger.h>
 
 #include <stdio.h>
+#include <stdlib.h>
 
 #include "BrowserWindow.h"
 #include "BrowsingHistory.h"
@@ -59,9 +60,40 @@
 #undef B_TRANSLATION_CONTEXT
 #define B_TRANSLATION_CONTEXT "WebPositive"
 
-const char* kApplicationSignature = "application/x-vnd.RenkuOS-NetNegative";
-const char* kApplicationName = B_TRANSLATE_SYSTEM_NAME("NetNegative");
+const char* kApplicationSignature = "application/x-vnd.RenkuOS-Kite";
+const char* kApplicationName = B_TRANSLATE_SYSTEM_NAME("Kite");
 static const uint32 PRELOAD_BROWSING_HISTORY = 'plbh';
+
+
+/*!	Kite was named NetNegative. Once, before anything reads the settings,
+	copy ~/config/settings/NetNegative to ~/config/settings/Kite with its
+	attributes (bookmarks keep their URLs there). The old directory is never
+	touched. The copy goes to a temporary name first, so an interrupted copy
+	is redone on the next start instead of leaving a half profile.
+*/
+static void
+MigrateNetNegativeSettings()
+{
+	BPath settings;
+	if (find_directory(B_USER_SETTINGS_DIRECTORY, &settings) != B_OK)
+		return;
+	BPath oldPath(settings.Path(), "NetNegative");
+	BPath newPath(settings.Path(), kApplicationName);
+	BString tmpPath(newPath.Path());
+	tmpPath << ".migrating";
+	if (BEntry(newPath.Path()).Exists()
+		|| !BEntry(oldPath.Path()).IsDirectory())
+		return;
+
+	BString command;
+	command.SetToFormat("rm -rf \"%s\" && copyattr -d -r \"%s\" \"%s\"",
+		tmpPath.String(), oldPath.Path(), tmpPath.String());
+	if (system(command.String()) != 0
+		|| rename(tmpPath.String(), newPath.Path()) != 0) {
+		fprintf(stderr, "Could not copy the settings in %s to %s\n",
+			oldPath.Path(), newPath.Path());
+	}
+}
 
 
 BrowserApp::BrowserApp()
@@ -85,12 +117,14 @@ BrowserApp::BrowserApp()
 		BString text(B_TRANSLATE("Your CPU is "
 			"too old and does not support the SSE2 extensions, without which "
 			"%appname% cannot run. We recommend installing NetSurf instead."));
-		text.ReplaceFirst("%appname%", B_TRANSLATE_SYSTEM_NAME("NetNegative"));
+		text.ReplaceFirst("%appname%", B_TRANSLATE_SYSTEM_NAME("Kite"));
 		BAlert alert(B_TRANSLATE("No SSE2 support"), text, B_TRANSLATE("Darn!"));
 		alert.Go();
 		exit(-1);
 	}
 #endif
+
+	MigrateNetNegativeSettings();
 
 	BString sessionStorePath = kApplicationName;
 	sessionStorePath << "/Session";
@@ -184,6 +218,13 @@ BrowserApp::ReadyToRun()
 	mainSettingsPath << "/Application";
 	fSettings = new SettingsMessage(B_USER_SETTINGS_DIRECTORY,
 		mainSettingsPath.String());
+
+	// Move profiles that kept an old default start page to the shipped welcome page: the LoaderPages one
+	// was never installed, and the NetNegative one went away with the rename to Kite.
+	const char* startPage = fSettings->GetValue(kSettingsKeyStartPageURL, kDefaultStartPageURL);
+	if (strcmp(startPage, "file:///boot/home/config/settings/NetNegative/LoaderPages/Welcome") == 0
+		|| strcmp(startPage, "file:///boot/system/data/NetNegative/Welcome.html") == 0)
+		fSettings->SetValue(kSettingsKeyStartPageURL, kDefaultStartPageURL);
 
 	fLastWindowFrame = fSettings->GetValue("window frame", fLastWindowFrame);
 	BRect defaultDownloadWindowFrame(-10, -10, 365, 265);
@@ -350,7 +391,7 @@ BrowserApp::QuitRequested()
 	if (fDownloadWindow->DownloadsInProgress()) {
 		BString text(B_TRANSLATE("There are still downloads in progress, do you really "
 			"want to quit %appname% now?"));
-		text.ReplaceFirst("%appname%", B_TRANSLATE_SYSTEM_NAME("NetNegative"));
+		text.ReplaceFirst("%appname%", B_TRANSLATE_SYSTEM_NAME("Kite"));
 		BAlert* alert = new BAlert(B_TRANSLATE("Downloads in progress"), text,
 			B_TRANSLATE("Quit"), B_TRANSLATE("Continue downloads"));
 		int32 choice = alert->Go();
