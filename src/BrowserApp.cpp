@@ -185,6 +185,11 @@ BrowserApp::ReadyToRun()
 	fSettings = new SettingsMessage(B_USER_SETTINGS_DIRECTORY,
 		mainSettingsPath.String());
 
+	// The old default start page was never installed: move profiles that kept it to the shipped welcome page.
+	if (strcmp(fSettings->GetValue(kSettingsKeyStartPageURL, kDefaultStartPageURL),
+			"file:///boot/home/config/settings/NetNegative/LoaderPages/Welcome") == 0)
+		fSettings->SetValue(kSettingsKeyStartPageURL, kDefaultStartPageURL);
+
 	fLastWindowFrame = fSettings->GetValue("window frame", fLastWindowFrame);
 	BRect defaultDownloadWindowFrame(-10, -10, 365, 265);
 	BRect downloadWindowFrame = fSettings->GetValue("downloads window frame",
