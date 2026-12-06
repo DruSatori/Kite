@@ -31,7 +31,7 @@ const char* kSettingsKeySearchPageURL = "search page url";
 
 const char* kDefaultDownloadPath = "/boot/home/Desktop/";
 const char* kDefaultStartPageURL
-	= "file:///boot/system/data/NetNegative/Welcome.html";
+	= "file:///boot/system/data/Kite/Welcome.html";
 const char* kDefaultSearchPageURL = "https://noai.duckduckgo.com/?q=%s";
 
 const char* kSettingsKeyUseProxy = "use http proxy";

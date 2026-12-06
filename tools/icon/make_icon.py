@@ -8,7 +8,7 @@ and a navy string. Authored once as geometry.
 
 Writes, next to this script, kite-hvif.svg (a preview generated from the decoded HVIF) and kite.svg (the
 large-format marketing icon, same geometry with more detail), and replaces the `resource vector_icon { ... };` block
-of ../../NetNegative.rdef in place.
+of ../../Kite.rdef in place.
 
 The HVIF encoder and the strict decoder used for the round-trip check are carried over from NetPaste's
 guest/icon/make_icon.py (ports of Haiku's FlatIconExporter / FlatIconImporter); only the model differs.
@@ -27,7 +27,7 @@ import zlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 SVG_PATH = os.path.join(HERE, "kite-hvif.svg")
 MARKETING_PATH = os.path.join(HERE, "kite.svg")
-RDEF_PATH = os.path.join(HERE, "..", "..", "NetNegative.rdef")
+RDEF_PATH = os.path.join(HERE, "..", "..", "Kite.rdef")
 
 # FlatIconFormat.h
 STYLE_SOLID, STYLE_GRADIENT, STYLE_SOLID_NO_ALPHA, STYLE_GRAY, STYLE_GRAY_NO_ALPHA = 1, 2, 3, 4, 5
@@ -843,7 +843,7 @@ def preview(decoded, path):
 
 
 def splice_rdef(data):
-    """@brief Replace the vector_icon block of NetNegative.rdef with @p data, leaving every other resource alone."""
+    """@brief Replace the vector_icon block of Kite.rdef with @p data, leaving every other resource alone."""
     hexed = data.hex().upper()
     body = "\n".join('\t$"%s"' % hexed[i:i + 64] for i in range(0, len(hexed), 64))
     with open(RDEF_PATH) as f:

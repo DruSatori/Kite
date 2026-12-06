@@ -1,4 +1,4 @@
-resource app_signature "application/x-vnd.RenkuOS-NetNegative";
+resource app_signature "application/x-vnd.RenkuOS-Kite";
 
 resource app_version {
 	major      = 0,
@@ -6,8 +6,8 @@ resource app_version {
 	minor      = 0,
 	variety    = B_APPV_ALPHA,
 	internal   = 0,
-	short_info = "NetNegative",
-	long_info  = "NetNegative ©2026 Dru Satori, based on WebPositive ©2007-2021 The WebKit Haiku Project"
+	short_info = "Kite",
+	long_info  = "Kite ©2026 Dru Satori, based on WebPositive ©2007-2021 The WebKit Haiku Project"
 };
 
 resource app_flags B_SINGLE_LAUNCH;
