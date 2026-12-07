@@ -1,4 +1,4 @@
-1	indonesian	x-vnd.RenkuOS-NetNegative	2173311743
+1	indonesian	x-vnd.RenkuOS-Kite	1520032400
 Authentication required	Authentication Panel		Otentikasi dibutuhkan
 Previous	WebPositive Window		Sebelumnya
 (Finish: %date)	Download Window		(Selesai: %date)
@@ -6,14 +6,11 @@ Open bookmarks confirmation	WebPositive Window		Buka konfirmasi bookmark
 Download folder:	Settings Window		Folder unduhan:
 Close window	WebPositive Window		Tutup jendela
 Find:	WebPositive Window		Cari:
-Script console	WebPositive Window		Konsol skrip
 Fonts	Settings Window		Fon
-Path	Cookie Manager		Jalur
 Bookmarks	WebPositive Window		Bookmark
 Use proxy server to connect to the internet	Settings Window		Gunakan server proksi untuk terhubung ke internet
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url selesai
 Auto-hide interface in full screen mode	Settings Window		Otomatis sembunyikan antarmuka pada jendela mode penuh
-Delete	Cookie Manager		Hapus
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	Terjadi kesalahan saat mengambil folder bookmark.\n\nKesalahan: %error
 (Finish: %date - Over %duration left)	Download Window		(Selesai: %date - Diatas %duration tersisa)
 Open containing folder	Download Window		Buka folder yang berisi
@@ -32,7 +29,6 @@ Resume prior session	Settings Window		Lanjutkan sesi sebelumnya
 Match case	WebPositive Window		Cocok persis
 Proxy password:	Settings Window		Sandi proksi:
 Size:	Font Selection view		Ukuran:
-Page source	WebPositive Window		Sumber halaman
 Proxy server port:	Settings Window		Port proksi server:
 Error opening downloads folder	Download Window		Galat membuka folder unduhan
 Show bookmark bar	WebPositive Window		Tampilkan bilah bookmark
@@ -49,17 +45,13 @@ Default fixed font size:	Settings Window		Ukuran fon tetap standar:
 Sans serif font:	Settings Window		Fon sans serif:
 Clear	WebPositive Window		Bersihkan
 The download could not be opened.	Download Window		Unduhan tidak bisa dibuka.
-Cookies for %s	Cookie Manager		Kuki untuk %s
 Close	Download Window		Tutup
 %s - Search term	Settings Window		%s - Istilah pencarian
-Expiration	Cookie Manager		Kedaluwarsa
 Reload	WebPositive Window		Muat ulang
 Download finished	Download Window		Unduhan selesai
-Cookie manager	WebPositive Window		Manajer kuki
 Username:	Authentication Panel		Nama pengguna:
 Hide password text	Authentication Panel		Sembunyikan teks sandi
 OK	Authentication Panel		OKE
-Name	Cookie Manager		Nama
 Remove finished	Download Window		Penghapusan selesai
 Earlier	WebPositive Window		Sebelumnya
 Edit	WebPositive Window		Sunting
@@ -70,7 +62,6 @@ Download aborted	Download Window		Unduhan dibatalkan
 Number of days to keep links in History menu:	Settings Window		Jumlah hari untuk menyimpan tautan di menu Riwayat:
 Password:	Authentication Panel		Sandi:
 Forward	WebPositive Window		Selanjutnya
-Clear	Console Window		Bersihkan
 Cut	URL Bar		Potong
 View	WebPositive Window		Tampilan
 Paste	URL Bar		Tempel
@@ -116,11 +107,8 @@ Quit	WebPositive Window		Keluar
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	Temukan kemunculan istilah pencarian sebelumnya
 Remember username and password for this site	Authentication Panel		Ingat nama pengguna dan kata sandi untuk situs ini
 (Finish: %date - %duration left)	Download Window		(Selesai: %date - %duration tersisa)
-Cookie manager	Cookie Manager		Manajer kuki
 Show home button	Settings Window		Tampilkan tombol rumah
 Start new session	Settings Window		Mulai sesi baru
-The cookie jar is empty!	Cookie Manager		Tempat kuki kosong!
-Value	Cookie Manager		Nilai
 Remove missing	Download Window		Hapus yang hilang
 Paste	WebPositive Window		Tempel
 Double-click or middle-click to open new tab.	Tab Manager		Klik ganda atau klik tengah untuk membuka tab baru.
@@ -130,10 +118,8 @@ OK	WebPositive Window		OKE
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% dari %expectedSize%, %rate%/d)
 Save page as…	WebPositive Window		Simpan halaman sebagai…
 Zoom text only	WebPositive Window		Perbesar teks saja
-Page source error	WebPositive Window		Kesalahan sumber laman
 Auto-hide mouse pointer	Settings Window		Sembunyikan otomatis penunjuk tetikus
 Requesting %url	WebPositive Window		Meminta %url
-Flags	Cookie Manager		Bendera
 Window	WebPositive Window		Jendela
 Proxy server address:	Settings Window		Alamat proksi server:
 Search page:	Settings Window		Halaman pencarian:
@@ -143,13 +129,11 @@ Loading %url	WebPositive Window		Memuat %url
 The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate this literally ! Use a phrase showing all chars from A to Z.	Wibowo naik vespa dari Roxy ke Islamic Center Jakarta ikut program tahfizh Alquran.
 Start up:	Settings Window		Memulai:
 Confirmation	WebPositive Window		Konfirmasi
-Session cookie	Cookie Manager		Sesi kuki
 Open all	WebPositive Window		Buka semua
 Cut	WebPositive Window		Potong
 Downloads	Download Window		Unduhan
 Open blank page	Settings Window		Buka laman kosong
 Clear history	WebPositive Window		Hapus riwayat
 Cancel	WebPositive Window		Batalkan
-Script console	Console Window		Konsol skrip
 Copy	URL Bar		Salin
 Open start page	Settings Window		Buka laman mulai

@@ -1,7 +1,6 @@
-1	german	x-vnd.RenkuOS-NetNegative	867278012
+1	german	x-vnd.RenkuOS-Kite	3070558115
 Authentication required	Authentication Panel		Anmeldung erforderlich
 Previous	WebPositive Window		Zurück
-Copy	Console Window		Kopieren
 (Finish: %date)	Download Window		(Fertig: %date)
 Open bookmarks confirmation	WebPositive Window		Lesezeichen öffnen
 Delete	BookmarkBar		Entfernen
@@ -9,16 +8,13 @@ Download folder:	Settings Window		Download-Ordner:
 Close window	WebPositive Window		Fenster schließen
 Rename	BookmarkBar		Umbenennen
 Find:	WebPositive Window		Suchen:
-Script console	WebPositive Window		Skript-Konsole
 There was an error setting up the bookmark.	WebPositive Window		Fehler beim erstellen des Lesezeichens.
 Fonts	Settings Window		Schriftarten
-Path	Cookie Manager		Pfad
 Bookmarks	WebPositive Window		Lesezeichen
 Failed to remove bookmark '%leaf%' from boookmark bar.	BookmarkBar		'%leaf%' konnte nicht aus der Lesezeichenleiste entfernt werden.
 Use proxy server to connect to the internet	Settings Window		Proxy-Server zur Verbindung mit dem Internet nutzen
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url geladen
 Auto-hide interface in full screen mode	Settings Window		Bedienelemente im Vollbildmodus ausblenden
-Delete	Cookie Manager		Löschen
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	Auf den Lesezeichen-Ordner kann nicht zugegriffen werden.\n\nFehler: %error
 (Finish: %date - Over %duration left)	Download Window		(Fertig: %date - über %duration übrig)
 Open containing folder	Download Window		Speicherort öffnen
@@ -38,7 +34,6 @@ Match case	WebPositive Window		Groß-/Kleinschreibung beachten
 Proxy password:	Settings Window		Proxy-Passwort:
 Failed to delete bookmark:\n'%path%'	BookmarkBar		Das Lesezeichen konnte nicht entfernt werden:\n'%path%'
 Size:	Font Selection view		Größe:
-Page source	WebPositive Window		Quelltext der Seite
 Proxy server port:	Settings Window		Proxy-Serverport:
 Error opening downloads folder	Download Window		Fehler beim Öffnen des Download-Ordners
 Show bookmark bar	WebPositive Window		Lesezeichenleiste einblenden
@@ -56,18 +51,14 @@ Default fixed font size:	Settings Window		Größe der Schrift fester Breite:
 Sans serif font:	Settings Window		Serifenlose Schrift:
 Clear	WebPositive Window		Leeren
 The download could not be opened.	Download Window		Die heruntergeladene Datei kann nicht geöffnet werden.
-Cookies for %s	Cookie Manager		Cookies für %s
 Close	Download Window		Schließen
 %s - Search term	Settings Window		%s - Suchbegriff
 Old name: %s	BookmarkBar		Alter Name: %s
-Expiration	Cookie Manager		Ablaufdatum
 Reload	WebPositive Window		Aktualisieren
 Download finished	Download Window		Download abgeschlossen
-Cookie manager	WebPositive Window		Cookieverwaltung
 Username:	Authentication Panel		Benutzername:
 Hide password text	Authentication Panel		Passwort verstecken
 OK	Authentication Panel		OK
-Name	Cookie Manager		Name
 Remove finished	Download Window		Fertige entfernen
 Earlier	WebPositive Window		Früher
 Edit	WebPositive Window		Bearbeiten
@@ -78,7 +69,6 @@ Download aborted	Download Window		Download abgebrochen
 Number of days to keep links in History menu:	Settings Window		Anzahl der Tage im Verlauf-Menü:
 Password:	Authentication Panel		Kennwort:
 Forward	WebPositive Window		Vorwärts
-Clear	Console Window		Leeren
 Cut	URL Bar		Ausschneiden
 View	WebPositive Window		Ansicht
 Paste	URL Bar		Einfügen
@@ -109,7 +99,6 @@ There was an error trying to show the Bookmarks folder.\n\nError: %error	WebPosi
 Revert	Settings Window		Anfangswerte
 Copy	WebPositive Window		Kopieren
 Your CPU is too old and does not support the SSE2 extensions, without which %appname% cannot run. We recommend installing NetSurf instead.	WebPositive		Der Prozessor ist zu alt und unterstützt keine SSE2-Erweiterungen, ohne die %appname% nicht läuft. Es wird empfohlen NetSurf zu installieren.
-{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}	Console Window		{0, plural,one{Die letzte Zeile wurde einmal wiederholt.}other{Die letzte Zeile wurde # mal wiederholt.}}
 Default standard font size:	Settings Window		Größe der Standard-Schrift:
 Custom	Settings Window		Benutzerdefiniert
 Bookmark this page	WebPositive Window		Lesezeichen für diese Seite anlegen
@@ -129,11 +118,8 @@ Quit	WebPositive Window		Beenden
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	Vorheriger Treffer
 Remember username and password for this site	Authentication Panel		Benutzername und Kennwort für diese Seite speichern
 (Finish: %date - %duration left)	Download Window		(Fertig: %date - %duration übrig)
-Cookie manager	Cookie Manager		Cookieverwaltung
 Show home button	Settings Window		Home-Symbol anzeigen
 Start new session	Settings Window		Neue Sitzung starten
-The cookie jar is empty!	Cookie Manager		Keine Cookies vorhanden!
-Value	Cookie Manager		Wert
 Remove missing	Download Window		Fehlende entfernen
 Paste	WebPositive Window		Einfügen
 Double-click or middle-click to open new tab.	Tab Manager		Doppel- oder Mittelklick, um neuen Reiter zu öffnen.
@@ -143,10 +129,8 @@ OK	WebPositive Window		OK
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% von %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		Seite speichern unter …
 Zoom text only	WebPositive Window		Nur Text vergrößern
-Page source error	WebPositive Window		Fehler im Quellcode der Seite
 Auto-hide mouse pointer	Settings Window		Mauszeiger automatisch ausblenden
 Requesting %url	WebPositive Window		%url wird angefordert
-Flags	Cookie Manager		Kennzeichen
 Window	WebPositive Window		Fenster
 Proxy server address:	Settings Window		Proxy-Serveradresse:
 Search page:	Settings Window		Suchmachine:
@@ -159,7 +143,6 @@ The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate
 OK	BookmarkBar		OK
 Start up:	Settings Window		Start:
 Confirmation	WebPositive Window		Bestätigung
-Session cookie	Cookie Manager		Sitzungs-Cookie
 New name:	BookmarkBar		Neuer Name:
 No SSE2 support	WebPositive		Keine SSE2-Unterstützung
 Open all	WebPositive Window		Alle öffnen
@@ -168,7 +151,6 @@ Downloads	Download Window		Downloads
 Open blank page	Settings Window		Leere Seite öffnen
 Clear history	WebPositive Window		Verlauf leeren
 Cancel	WebPositive Window		Abbrechen
-Script console	Console Window		Skript-Konsole
 Copy	URL Bar		Kopieren
 Open in new tab	BookmarkBar		In neuem Reiter öffnen
 Open start page	Settings Window		Startseite öffnen

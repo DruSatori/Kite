@@ -1,7 +1,6 @@
-1	bokmål, norwegian; norwegian bokmål	x-vnd.RenkuOS-NetNegative	4105446067
+1	bokmål, norwegian; norwegian bokmål	x-vnd.RenkuOS-Kite	2013758874
 Authentication required	Authentication Panel		Autentisering kreves
 Previous	WebPositive Window		Forrige
-Copy	Console Window		Kopier
 (Finish: %date)	Download Window		(Fullført: %date)
 Open bookmarks confirmation	WebPositive Window		Åpne bokmerkebekreftelse
 Delete	BookmarkBar		Slett
@@ -9,16 +8,13 @@ Download folder:	Settings Window		Nedlastingsmappe:
 Close window	WebPositive Window		Lukk vindu
 Rename	BookmarkBar		Gi nytt navn
 Find:	WebPositive Window		Finn:
-Script console	WebPositive Window		Skriptkonsoll
 There was an error setting up the bookmark.	WebPositive Window		Det oppsto en feil under oppsett av bokmerket.
 Fonts	Settings Window		Skrifttyper
-Path	Cookie Manager		Sti
 Bookmarks	WebPositive Window		Bokmerker
 Failed to remove bookmark '%leaf%' from boookmark bar.	BookmarkBar		Kunne ikke slette bokmerket '%leaf%' fra bokmerkeraden.
 Use proxy server to connect to the internet	Settings Window		Bruk proxy-server for å koble til internett
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url fullført
 Auto-hide interface in full screen mode	Settings Window		Skjul grensesnitt automatisk i fullskjermmodus
-Delete	Cookie Manager		Slett
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	Det oppsto en feil ved henting av bokmerkemappen.\n\nFeil: %error
 (Finish: %date - Over %duration left)	Download Window		(Ferdig: %date - Over %duration igjen)
 Open containing folder	Download Window		Åpne overordnet mappe
@@ -38,7 +34,6 @@ Match case	WebPositive Window		Skill mellom store og små bokstaver
 Proxy password:	Settings Window		Proxy-passord:
 Failed to delete bookmark:\n'%path%'	BookmarkBar		Kunne ikke slette bokmerket:\n'%path%'
 Size:	Font Selection view		Størrelse:
-Page source	WebPositive Window		Kildekode
 Proxy server port:	Settings Window		Proxy-serverport:
 Error opening downloads folder	Download Window		Feil ved åpning av nedlastingsmappe
 Show bookmark bar	WebPositive Window		Vis bokmerkerad
@@ -56,18 +51,14 @@ Default fixed font size:	Settings Window		Standard fast skriftstørrelse:
 Sans serif font:	Settings Window		Sans serif skrifttype:
 Clear	WebPositive Window		Tøm
 The download could not be opened.	Download Window		Nedlastingen kunne ikke åpnes.
-Cookies for %s	Cookie Manager		Informasjonskapsler for %s
 Close	Download Window		Lukk
 %s - Search term	Settings Window		%s - Søkeord
 Old name: %s	BookmarkBar		Tidligere navn: %s
-Expiration	Cookie Manager		Utløper
 Reload	WebPositive Window		Last inn på nytt
 Download finished	Download Window		Nedlasting fullført
-Cookie manager	WebPositive Window		Informasjonskapselbehandler
 Username:	Authentication Panel		Brukernavn:
 Hide password text	Authentication Panel		Skjul passordtekst
 OK	Authentication Panel		OK
-Name	Cookie Manager		Navn
 Remove finished	Download Window		Fjern fullførte
 Earlier	WebPositive Window		Tidligere
 Edit	WebPositive Window		Rediger
@@ -78,7 +69,6 @@ Download aborted	Download Window		Nedlaststing avbrutt
 Number of days to keep links in History menu:	Settings Window		Antall dager å beholde koblinger i Historikk-menyen:
 Password:	Authentication Panel		Passord:
 Forward	WebPositive Window		Fremover
-Clear	Console Window		Tøm
 Cut	URL Bar		Klipp ut
 View	WebPositive Window		Vis
 Paste	URL Bar		Lim inn
@@ -107,7 +97,6 @@ Apply	Settings Window		Bruk
 There was an error trying to show the Bookmarks folder.\n\nError: %error	WebPositive Window	Don't translate variable %error	Det oppsto en feil under forsøk på å vise bokmerkemappen.\n\nFeil: %error
 Revert	Settings Window		Tilbakestill
 Copy	WebPositive Window		Kopier
-{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}	Console Window		{0, plural,one{Siste linje gjentatt # gang.}other{siste linje gjentatt # ganger.}}
 Default standard font size:	Settings Window		Standard skriftstørrelse:
 Custom	Settings Window		Tilpasset
 Bookmark this page	WebPositive Window		Bokmerk denne siden
@@ -127,11 +116,8 @@ Quit	WebPositive Window		Avslutt
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	Finn forrige forekomst av søkeord
 Remember username and password for this site	Authentication Panel		Husk brukernavn og passord for denne siden
 (Finish: %date - %duration left)	Download Window		(Ferdig: %date - %duration igjen)
-Cookie manager	Cookie Manager		Informasjonskapselbehandler
 Show home button	Settings Window		Vis hjem-knappen
 Start new session	Settings Window		Start ny økt
-The cookie jar is empty!	Cookie Manager		Ingen informasjonskapsler!
-Value	Cookie Manager		Verdi
 Remove missing	Download Window		Fjern manglende
 Paste	WebPositive Window		Lim inn
 Double-click or middle-click to open new tab.	Tab Manager		Dobbeltklikk eller midtklikk for å åpne ny fane.
@@ -141,10 +127,8 @@ OK	WebPositive Window		OK
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% av %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		Lagre siden som…
 Zoom text only	WebPositive Window		Zoom kun tekst
-Page source error	WebPositive Window		Sidekildefeil
 Auto-hide mouse pointer	Settings Window		Skjul musepekeren automatisk
 Requesting %url	WebPositive Window		Ber om %url
-Flags	Cookie Manager		Flagg
 Window	WebPositive Window		Vindu
 Proxy server address:	Settings Window		Proxy-serveradresse:
 Search page:	Settings Window		Søkeside:
@@ -156,7 +140,6 @@ The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate
 OK	BookmarkBar		OK
 Start up:	Settings Window		Oppstart:
 Confirmation	WebPositive Window		Bekreftelse
-Session cookie	Cookie Manager		Økt-informasjonskapsel
 New name:	BookmarkBar		Nytt navn:
 No SSE2 support	WebPositive		Ingen SSE2-støtte
 Open all	WebPositive Window		Åpne alle
@@ -165,7 +148,6 @@ Downloads	Download Window		Nedlastinger
 Open blank page	Settings Window		Åpne tom side
 Clear history	WebPositive Window		Tøm historikk
 Cancel	WebPositive Window		Avbryt
-Script console	Console Window		Skriptkonsoll
 Copy	URL Bar		Kopier
 Open in new tab	BookmarkBar		Åpne i ny fane
 Open start page	Settings Window		Åpne startsiden

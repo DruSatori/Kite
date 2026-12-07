@@ -653,7 +653,7 @@ DownloadProgressView::DownloadFinished()
 	fStatusBar->SetBarColor(ui_color(B_SUCCESS_COLOR));
 
 	BNotification success(B_INFORMATION_NOTIFICATION);
-	success.SetGroup(B_TRANSLATE_SYSTEM_NAME("NetNegative"));
+	success.SetGroup(B_TRANSLATE_SYSTEM_NAME("Kite"));
 	success.SetTitle(B_TRANSLATE("Download finished"));
 	success.SetContent(fPath.Leaf());
 	BEntry entry(fPath.Path());
@@ -685,7 +685,7 @@ DownloadProgressView::CancelDownload()
 		}
 
 		BNotification success(B_ERROR_NOTIFICATION);
-		success.SetGroup(B_TRANSLATE_SYSTEM_NAME("NetNegative"));
+		success.SetGroup(B_TRANSLATE_SYSTEM_NAME("Kite"));
 		success.SetTitle(B_TRANSLATE("Download aborted"));
 		success.SetContent(fPath.Leaf());
 		// Don't make a click on the notification open the file: it is not

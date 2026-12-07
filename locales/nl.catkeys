@@ -1,4 +1,4 @@
-1	dutch; flemish	x-vnd.RenkuOS-NetNegative	2741381875
+1	dutch; flemish	x-vnd.RenkuOS-Kite	2088102532
 Authentication required	Authentication Panel		Aanmelding is vereist
 Previous	WebPositive Window		Vorige
 (Finish: %date)	Download Window		(Voltooid: %date)
@@ -6,14 +6,11 @@ Open bookmarks confirmation	WebPositive Window		Bladwijzerbevestiging openen
 Download folder:	Settings Window		Downloadmap:
 Close window	WebPositive Window		Venster sluiten
 Find:	WebPositive Window		Zoeken:
-Script console	WebPositive Window		Scriptconsole
 Fonts	Settings Window		Lettertypen
-Path	Cookie Manager		Pad
 Bookmarks	WebPositive Window		Bladwijzers
 Use proxy server to connect to the internet	Settings Window		Gebruik een proxyserver om met het internet te verbinden
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url gereed
 Auto-hide interface in full screen mode	Settings Window		Verberg interface automatisch in volledig-scherm modus
-Delete	Cookie Manager		Verwijderen
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	Er was een fout bij het ophalen van de bladwijzermap.\n\nFout: %error
 (Finish: %date - Over %duration left)	Download Window		(Voltooid: %date - Meer dan %duration te doen)
 Open containing folder	Download Window		Bijbehorende map openen
@@ -32,7 +29,6 @@ Resume prior session	Settings Window		Vorige sessie hervatten
 Match case	WebPositive Window		Hoofdlettergevoelig
 Proxy password:	Settings Window		Wachtwoord proxyserver:
 Size:	Font Selection view		Grootte:
-Page source	WebPositive Window		Paginabron
 Proxy server port:	Settings Window		Poort proxyserver:
 Error opening downloads folder	Download Window		Fout bij het openen van de downloads-map
 Show bookmark bar	WebPositive Window		Toon bladwijzerbalk
@@ -50,17 +46,13 @@ Default fixed font size:	Settings Window		Standaardgrootte van proportioneel let
 Sans serif font:	Settings Window		Schreefloos lettertype:
 Clear	WebPositive Window		Wissen
 The download could not be opened.	Download Window		De download kan niet worden geöpend.
-Cookies for %s	Cookie Manager		Cookies voor %s
 Close	Download Window		Sluiten
 %s - Search term	Settings Window		%s - Zoek term
-Expiration	Cookie Manager		Vervaldatum
 Reload	WebPositive Window		Herladen
 Download finished	Download Window		Download gereed
-Cookie manager	WebPositive Window		Cookiemanager
 Username:	Authentication Panel		Gebruikersnaam:
 Hide password text	Authentication Panel		Wachtwoordtekst verbergen
 OK	Authentication Panel		Ok
-Name	Cookie Manager		Naam
 Remove finished	Download Window		Voltooide verwijderen
 Earlier	WebPositive Window		Vroeger
 Edit	WebPositive Window		Bewerken
@@ -71,7 +63,6 @@ Download aborted	Download Window		Download afgebroken
 Number of days to keep links in History menu:	Settings Window		Aantal dagen dat links in het geschiedenismenu staan:
 Password:	Authentication Panel		Wachtwoord:
 Forward	WebPositive Window		Volgende
-Clear	Console Window		Legen
 Cut	URL Bar		Knippen
 View	WebPositive Window		Beeld
 Paste	URL Bar		Plakken
@@ -118,11 +109,8 @@ Quit	WebPositive Window		Afsluiten
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	Naar de vorige plek met deze zoektermen gaan
 Remember username and password for this site	Authentication Panel		Gebruikersnaam en wachtwoord voor deze site onthouden
 (Finish: %date - %duration left)	Download Window		(Voltooid: %date - not %duration te gaan)
-Cookie manager	Cookie Manager		Cookiemanager
 Show home button	Settings Window		Thuisknop tonen
 Start new session	Settings Window		Nieuwe sessie starten
-The cookie jar is empty!	Cookie Manager		De koektrommel is leeg!
-Value	Cookie Manager		Waarde
 Remove missing	Download Window		Ontbrekende verwijderen
 Paste	WebPositive Window		Plakken
 Double-click or middle-click to open new tab.	Tab Manager		Dubbelklik of middel-klik om een nieuw tabblad te openen.
@@ -132,10 +120,8 @@ OK	WebPositive Window		Ok
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% van %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		Pagina opslaan als…
 Zoom text only	WebPositive Window		Alleen tekst inzoomen
-Page source error	WebPositive Window		Paginabronfout
 Auto-hide mouse pointer	Settings Window		Muisaanwijzer automatisch verbergen
 Requesting %url	WebPositive Window		Opvragen van %url
-Flags	Cookie Manager		Opties
 Window	WebPositive Window		Venster
 Proxy server address:	Settings Window		Adres proxyserver:
 Search page:	Settings Window		Zoekpagina:
@@ -145,7 +131,6 @@ Loading %url	WebPositive Window		Bezig met het laden van %url
 The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate this literally ! Use a phrase showing all chars from A to Z.	Pa's wijze lynx bezag vroom het fikse aquaduct.
 Start up:	Settings Window		Opstarten:
 Confirmation	WebPositive Window		Bevestiging
-Session cookie	Cookie Manager		Sessiecookie
 No SSE2 support	WebPositive		Geen SSE2 ondersteuning
 Open all	WebPositive Window		Alles openen
 Cut	WebPositive Window		Knippen
@@ -153,6 +138,5 @@ Downloads	Download Window		Downloads
 Open blank page	Settings Window		Lege pagina openen
 Clear history	WebPositive Window		Geschiedenis legen
 Cancel	WebPositive Window		Annuleren
-Script console	Console Window		Scriptconsole
 Copy	URL Bar		Kopiëren
 Open start page	Settings Window		Startpagina openen

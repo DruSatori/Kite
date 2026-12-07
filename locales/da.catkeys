@@ -1,21 +1,17 @@
-1	danish	x-vnd.RenkuOS-NetNegative	527672229
+1	danish	x-vnd.RenkuOS-Kite	2730952332
 Authentication required	Authentication Panel		Godkendelse er påkrævet
 Previous	WebPositive Window		Forrige
-Copy	Console Window		Kopiér
 (Finish: %date)	Download Window		(færdig: %date)
 Open bookmarks confirmation	WebPositive Window		Åbn bogmærkebekræftelse
 Download folder:	Settings Window		Hentningsmappe:
 Close window	WebPositive Window		Luk vindue
 Find:	WebPositive Window		Søg:
-Script console	WebPositive Window		Skriptkonsol
 There was an error setting up the bookmark.	WebPositive Window		Der opstod en fejl ved opsætning af bogmærket.
 Fonts	Settings Window		Skrifttyper
-Path	Cookie Manager		Sti
 Bookmarks	WebPositive Window		Bogmærker
 Use proxy server to connect to the internet	Settings Window		Brug proxyserver til at oprette forbindelse til internettet
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url færdig
 Auto-hide interface in full screen mode	Settings Window		Skjul automatisk brugerfladen i fuldskærmstilstand
-Delete	Cookie Manager		Slet
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	Der opstod en fejl ved forsøg på at hente bogmærkemappen.\n\nFejl: %error
 (Finish: %date - Over %duration left)	Download Window		(færdig: %date - Over %duration tilbage)
 Open containing folder	Download Window		Åbn indeholdende mappe
@@ -34,7 +30,6 @@ Resume prior session	Settings Window		Genoptag forrige session
 Match case	WebPositive Window		Skel mellem store og små bogstaver
 Proxy password:	Settings Window		Proxy-adgangskode:
 Size:	Font Selection view		Størrelse:
-Page source	WebPositive Window		Sidekilde
 Proxy server port:	Settings Window		Port for proxy-server:
 Error opening downloads folder	Download Window		Fejl ved åbning af hentningsmappe
 Show bookmark bar	WebPositive Window		Vis bogmærkelinje
@@ -52,17 +47,13 @@ Default fixed font size:	Settings Window		Forvalgt skriftstørrelse med fast bre
 Sans serif font:	Settings Window		Skrifttype for sans serif:
 Clear	WebPositive Window		Ryd
 The download could not be opened.	Download Window		Overførslen kunne ikke åbnes.
-Cookies for %s	Cookie Manager		Cookies til %s
 Close	Download Window		Luk
 %s - Search term	Settings Window		%s - søgeterm
-Expiration	Cookie Manager		Udløb
 Reload	WebPositive Window		Genindlæs
 Download finished	Download Window		Hentning fuldført
-Cookie manager	WebPositive Window		Cookiehåndtering
 Username:	Authentication Panel		Brugernavn:
 Hide password text	Authentication Panel		Skjul adgangskodetekst
 OK	Authentication Panel		O.k.
-Name	Cookie Manager		Navn
 Remove finished	Download Window		Fjern fuldførte
 Earlier	WebPositive Window		Tidligere
 Edit	WebPositive Window		Redigér
@@ -73,7 +64,6 @@ Download aborted	Download Window		Overførsel afbrudt
 Number of days to keep links in History menu:	Settings Window		Antal dage, som lænker skal beholdes i historikmenuen:
 Password:	Authentication Panel		Adgangskode:
 Forward	WebPositive Window		Fremad
-Clear	Console Window		Ryd
 Cut	URL Bar		Klip
 View	WebPositive Window		Vis
 Paste	URL Bar		Indsæt
@@ -101,7 +91,6 @@ Apply	Settings Window		Anvend
 There was an error trying to show the Bookmarks folder.\n\nError: %error	WebPositive Window	Don't translate variable %error	Der opstod en fejl ved forsøg på at vise bogmærkemappen.\n\nFejl: %error
 Revert	Settings Window		Tilbagefør
 Copy	WebPositive Window		Kopiér
-{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}	Console Window		{0, plural,one{Sidste linje gentaget # gang.}other{Sidste linje gentaget # gange.}}
 Default standard font size:	Settings Window		Forvalgt størrelse for forvalgt skrifttype:
 Custom	Settings Window		Tilpasset
 Bookmark this page	WebPositive Window		Bogmærk denne side
@@ -121,11 +110,8 @@ Quit	WebPositive Window		Afslut
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	Find forrige forekomster af søgeord
 Remember username and password for this site	Authentication Panel		Husk brugernavn og adgangskode for dette sted
 (Finish: %date - %duration left)	Download Window		(Færdig: %date - %duration tilbage)
-Cookie manager	Cookie Manager		Cookiehåndtering
 Show home button	Settings Window		Vis hjemknap
 Start new session	Settings Window		Start ny session
-The cookie jar is empty!	Cookie Manager		Kagedåsen er tom!
-Value	Cookie Manager		Værdi
 Remove missing	Download Window		Fjern manglende
 Paste	WebPositive Window		Indsæt
 Double-click or middle-click to open new tab.	Tab Manager		Dobbeltklik eller midterklik for at åbne nyt faneblad.
@@ -135,10 +121,8 @@ OK	WebPositive Window		O.k.
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% af %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		Gem side som…
 Zoom text only	WebPositive Window		Zoom kun tekst
-Page source error	WebPositive Window		Fejl ved sidekilde
 Auto-hide mouse pointer	Settings Window		Skjul automatisk musemarkør
 Requesting %url	WebPositive Window		Anmoder %url
-Flags	Cookie Manager		Flag
 Window	WebPositive Window		Vindue
 Proxy server address:	Settings Window		Adresse for proxy-server:
 Search page:	Settings Window		Søgeside:
@@ -148,7 +132,6 @@ Loading %url	WebPositive Window		Indlæser %url
 The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate this literally ! Use a phrase showing all chars from A to Z.	Blåbærgrød med fløde i en dyb tallerken.
 Start up:	Settings Window		Opstart:
 Confirmation	WebPositive Window		Bekræftelse
-Session cookie	Cookie Manager		Sessionscookie
 No SSE2 support	WebPositive		Ingen understøttelse af SSE2
 Open all	WebPositive Window		Åbn alle
 Cut	WebPositive Window		Klip
@@ -156,6 +139,5 @@ Downloads	Download Window		Hentninger
 Open blank page	Settings Window		Åbn tom side
 Clear history	WebPositive Window		Ryd historik
 Cancel	WebPositive Window		Afbryd
-Script console	Console Window		Skriptkonsol
 Copy	URL Bar		Kopiér
 Open start page	Settings Window		Åbn startside

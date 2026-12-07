@@ -1,7 +1,6 @@
-1	catalan; valencian	x-vnd.RenkuOS-NetNegative	867278012
+1	catalan; valencian	x-vnd.RenkuOS-Kite	3070558115
 Authentication required	Authentication Panel		Cal autenticació
 Previous	WebPositive Window		Anterior
-Copy	Console Window		Copia
 (Finish: %date)	Download Window		(Acabament: %date)
 Open bookmarks confirmation	WebPositive Window		Confirmació de l'obertura de marcadors
 Delete	BookmarkBar		Suprimeix
@@ -9,16 +8,13 @@ Download folder:	Settings Window		Carpeta de baixada:
 Close window	WebPositive Window		Tanca la finestra
 Rename	BookmarkBar		Canvia'n el nom
 Find:	WebPositive Window		Troba:
-Script console	WebPositive Window		Script de consola
 There was an error setting up the bookmark.	WebPositive Window		Hi ha hagut un error en configurar el marcador.
 Fonts	Settings Window		Lletres
-Path	Cookie Manager		Camí
 Bookmarks	WebPositive Window		Marcadors
 Failed to remove bookmark '%leaf%' from boookmark bar.	BookmarkBar		Ha fallat suprimir el marcador %leaf% de la barra.
 Use proxy server to connect to the internet	Settings Window		Useu un servidor intermediari per connectar-vos a Internet.
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url acabat
 Auto-hide interface in full screen mode	Settings Window		Amaga la interfície automàticament en mode de pantalla completa
-Delete	Cookie Manager		Suprimeix
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	Hi ha hagut un error en obtenir la carpeta de marcadors.\n\nError: %error
 (Finish: %date - Over %duration left)	Download Window		(Acabament: %date - Pendent: %duration)
 Open containing folder	Download Window		Obre la carpeta que ho conté
@@ -38,7 +34,6 @@ Match case	WebPositive Window		Coincidència de caixa
 Proxy password:	Settings Window		Contrasenya del servidor intermediari:
 Failed to delete bookmark:\n'%path%'	BookmarkBar		Ha fallat suprimir el marcador:\n%path%
 Size:	Font Selection view		Mida:
-Page source	WebPositive Window		Codi font de la pàgina
 Proxy server port:	Settings Window		Port del servidor intermediari:
 Error opening downloads folder	Download Window		Error en obrir la carpeta de baixades
 Show bookmark bar	WebPositive Window		Mostra la barra de marcadors
@@ -56,18 +51,14 @@ Default fixed font size:	Settings Window		Mida de lletra fixa per defecte:
 Sans serif font:	Settings Window		Lletra Sans serif:
 Clear	WebPositive Window		Neteja
 The download could not be opened.	Download Window		La baixada no s'ha pogut obrir.
-Cookies for %s	Cookie Manager		Galetes per a %s
 Close	Download Window		Tanca
 %s - Search term	Settings Window		%s - terme de cerca
 Old name: %s	BookmarkBar		Nom antic: %s
-Expiration	Cookie Manager		Venciment
 Reload	WebPositive Window		Torna a carregar
 Download finished	Download Window		Baixada acabada
-Cookie manager	WebPositive Window		Gestor de galetes
 Username:	Authentication Panel		Nom d'usuari:
 Hide password text	Authentication Panel		Amaga el text de la contrasenya
 OK	Authentication Panel		D'acord
-Name	Cookie Manager		Nom
 Remove finished	Download Window		Supressió acabada
 Earlier	WebPositive Window		Abans
 Edit	WebPositive Window		Edita
@@ -78,7 +69,6 @@ Download aborted	Download Window		Baixada avortada
 Number of days to keep links in History menu:	Settings Window		Nombre de dies per mantenir els enllaços al menú de l'historial:
 Password:	Authentication Panel		Contrasenya:
 Forward	WebPositive Window		Endavant
-Clear	Console Window		Neteja
 Cut	URL Bar		Retalla
 View	WebPositive Window		Vista
 Paste	URL Bar		Enganxa
@@ -109,7 +99,6 @@ There was an error trying to show the Bookmarks folder.\n\nError: %error	WebPosi
 Revert	Settings Window		Reverteix
 Copy	WebPositive Window		Copia
 Your CPU is too old and does not support the SSE2 extensions, without which %appname% cannot run. We recommend installing NetSurf instead.	WebPositive		La CPU és massa antiga i no admet les extensions SSE2, sense les quals %appname% no es pot executar. Us recomanem que instal·leu NetSurf.
-{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}	Console Window		{0, plural,one{S'ha repetit la darrera línia # cop.}other{S'ha repetit la darrera línia # cops.}}
 Default standard font size:	Settings Window		Mida de la lletra estàndard per defecte:
 Custom	Settings Window		Personalitzat
 Bookmark this page	WebPositive Window		Afegeix aquesta pàgina als marcadors
@@ -129,11 +118,8 @@ Quit	WebPositive Window		Surt
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	Troba l'ocurrència anterior dels termes de cerca 
 Remember username and password for this site	Authentication Panel		Recorda el nom d’usuari i la contrasenya d’aquest lloc.
 (Finish: %date - %duration left)	Download Window		(Acabament: %date - Pendent: %duration)
-Cookie manager	Cookie Manager		Gestor de galetes
 Show home button	Settings Window		Mostra el botó d'inici
 Start new session	Settings Window		Inicia una sessió nova
-The cookie jar is empty!	Cookie Manager		El pot de galetes és buit!
-Value	Cookie Manager		Valor
 Remove missing	Download Window		Suprimeix el que falta
 Paste	WebPositive Window		Enganxa
 Double-click or middle-click to open new tab.	Tab Manager		Feu clic doble o feu clic del mig per obrir una pestanya nova.
@@ -143,10 +129,8 @@ OK	WebPositive Window		D'acord
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% de %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		Desa la pàgina com a...
 Zoom text only	WebPositive Window		Amplia només el text
-Page source error	WebPositive Window		Error del codi font de la pàgina
 Auto-hide mouse pointer	Settings Window		Amaga automàticament el punter del ratolí
 Requesting %url	WebPositive Window		Se sol·licita %url
-Flags	Cookie Manager		Banderes
 Window	WebPositive Window		Finestra
 Proxy server address:	Settings Window		Adreça del servidor intermediari:
 Search page:	Settings Window		Cerca a la pàgina:
@@ -159,7 +143,6 @@ The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate
 OK	BookmarkBar		D'acord
 Start up:	Settings Window		Inicia:
 Confirmation	WebPositive Window		Confirmació
-Session cookie	Cookie Manager		Galeta de la sessió
 New name:	BookmarkBar		Nom nou:
 No SSE2 support	WebPositive		Sense suport per a SSE2
 Open all	WebPositive Window		Obre-ho tot
@@ -168,7 +151,6 @@ Downloads	Download Window		Baixades
 Open blank page	Settings Window		Obre una pàgina en blanc
 Clear history	WebPositive Window		Neteja'n l'historial
 Cancel	WebPositive Window		Cancel·la
-Script console	Console Window		Script de consola
 Copy	URL Bar		Copia
 Open in new tab	BookmarkBar		Obre en una pestanya nova
 Open start page	Settings Window		Obre la pàgina d'inici

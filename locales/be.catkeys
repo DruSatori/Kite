@@ -1,11 +1,10 @@
-1	belarusian	x-vnd.RenkuOS-NetNegative	4112953208
+1	belarusian	x-vnd.RenkuOS-Kite	1063339487
 Authentication required	Authentication Panel		Патрабуецца аўтарызацыя
 Previous	WebPositive Window		Папярэдні
 Open bookmarks confirmation	WebPositive Window		Падцвержваць пераход па закладкам
 Download folder:	Settings Window		Папка спамповак:
 Close window	WebPositive Window		Зачыніць вакно
 Find:	WebPositive Window		Шукаць:
-Script console	WebPositive Window		Кансоль сцэнароў
 Fonts	Settings Window		Шрыфты
 Bookmarks	WebPositive Window		Закладкі
 Use proxy server to connect to the internet	Settings Window		Злучацца з сецівам праз проксі-сервер
@@ -26,7 +25,6 @@ Downloads	WebPositive Window		Спампоўкі
 Match case	WebPositive Window		Улічваць рэгістр
 Proxy password:	Settings Window		Пароль проксі:
 Size:	Font Selection view		Памер:
-Page source	WebPositive Window		Зыходны код старонкі
 Proxy server port:	Settings Window		Порт проксі-сэрвера:
 Error opening downloads folder	Download Window		Немагчыма адчыніць папку запампованых файлаў
 Find	WebPositive Window		Шукаць
@@ -55,7 +53,6 @@ Quit	WebPositive		Выйсці
 Number of days to keep links in History menu:	Settings Window		Выдаляць спасылкі з гісторыі пасля [дзён]:
 Password:	Authentication Panel		Пароль:
 Forward	WebPositive Window		Наперад
-Clear	Console Window		Ачысьціць
 Cut	URL Bar		Выразаць
 View	WebPositive Window		Выгляд
 Paste	URL Bar		Уставіць
@@ -108,7 +105,6 @@ Next	WebPositive Window		Наступны
 Bookmark error	WebPositive Window		Памылка закладкі
 OK	WebPositive Window		ОК
 Zoom text only	WebPositive Window		Масштабаваць толькі тэкст
-Page source error	WebPositive Window		Памылка зыходнага коду старонкі
 Auto-hide mouse pointer	Settings Window		Аўтаматычна хаваць курсор мышы
 Requesting %url	WebPositive Window		Запыт да %url
 Window	WebPositive Window		Вакно
@@ -125,6 +121,5 @@ Downloads	Download Window		Запампоўкі
 Open blank page	Settings Window		Адчыніць пустую старонку
 Clear history	WebPositive Window		Ачысьціць гісторыю
 Cancel	WebPositive Window		Скасаваць
-Script console	Console Window		Кансоль сцэнароў
 Copy	URL Bar		Скапіяваць
 Open start page	Settings Window		Адчыніць пачатковую старонку

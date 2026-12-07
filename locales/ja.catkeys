@@ -1,7 +1,6 @@
-1	japanese	x-vnd.RenkuOS-NetNegative	867278012
+1	japanese	x-vnd.RenkuOS-Kite	3070558115
 Authentication required	Authentication Panel		認証が必要です
 Previous	WebPositive Window		前へ
-Copy	Console Window		コピー
 (Finish: %date)	Download Window		(完了: %date)
 Open bookmarks confirmation	WebPositive Window		ブックマーク表示確認を開く
 Delete	BookmarkBar		削除
@@ -9,16 +8,13 @@ Download folder:	Settings Window		ダウンロードフォルダー:
 Close window	WebPositive Window		ウィンドウを閉じる
 Rename	BookmarkBar		名前の変更
 Find:	WebPositive Window		検索:
-Script console	WebPositive Window		スクリプトコンソール
 There was an error setting up the bookmark.	WebPositive Window		ブックマークの設定時にエラーが発生しました。
 Fonts	Settings Window		フォント
-Path	Cookie Manager		パス
 Bookmarks	WebPositive Window		ブックマーク
 Failed to remove bookmark '%leaf%' from boookmark bar.	BookmarkBar		ブックマークバーからブックマーク '%leaf%' を削除できませんでした。
 Use proxy server to connect to the internet	Settings Window		インターネット接続にプロキシサーバーを使用
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url の読み込み完了
 Auto-hide interface in full screen mode	Settings Window		全画面表示で自動的にインターフェースを隠す
-Delete	Cookie Manager		削除
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	ブックマークフォルダーの取得時にエラーが発生しました。\n\nエラー: %error
 (Finish: %date - Over %duration left)	Download Window		(完了: %date - 残り %duration以上)
 Open containing folder	Download Window		フォルダーを開く
@@ -38,7 +34,6 @@ Match case	WebPositive Window		大文字小文字を区別
 Proxy password:	Settings Window		プロキシのパスワード:
 Failed to delete bookmark:\n'%path%'	BookmarkBar		以下のブックマークを削除できませんでした:\n'%path%'
 Size:	Font Selection view		サイズ:
-Page source	WebPositive Window		ページのソース
 Proxy server port:	Settings Window		ポート:
 Error opening downloads folder	Download Window		ダウンロードフォルダーを開けません
 Show bookmark bar	WebPositive Window		ブックマークバーの表示
@@ -56,18 +51,14 @@ Default fixed font size:	Settings Window		等幅フォントサイズ:
 Sans serif font:	Settings Window		サンセリフフォント:
 Clear	WebPositive Window		クリア
 The download could not be opened.	Download Window		ダウンロードファイルを開けません。
-Cookies for %s	Cookie Manager		%s 用の Cookie
 Close	Download Window		閉じる
 %s - Search term	Settings Window		%s - 検索語
 Old name: %s	BookmarkBar		以前の名前: %s
-Expiration	Cookie Manager		有効期限
 Reload	WebPositive Window		再読み込み
 Download finished	Download Window		ダウンロードが完了しました
-Cookie manager	WebPositive Window		Cookie マネージャー
 Username:	Authentication Panel		ユーザー名:
 Hide password text	Authentication Panel		パスワードを隠す
 OK	Authentication Panel		OK
-Name	Cookie Manager		名前
 Remove finished	Download Window		ダウンロード済の削除
 Earlier	WebPositive Window		前
 Edit	WebPositive Window		編集
@@ -78,7 +69,6 @@ Download aborted	Download Window		ダウンロードが中断されました
 Number of days to keep links in History menu:	Settings Window		履歴メニューにリンクを保存する日数:
 Password:	Authentication Panel		パスワード:
 Forward	WebPositive Window		進む
-Clear	Console Window		クリア
 Cut	URL Bar		切り取り
 View	WebPositive Window		表示
 Paste	URL Bar		貼り付け
@@ -109,7 +99,6 @@ There was an error trying to show the Bookmarks folder.\n\nError: %error	WebPosi
 Revert	Settings Window		戻す
 Copy	WebPositive Window		コピー
 Your CPU is too old and does not support the SSE2 extensions, without which %appname% cannot run. We recommend installing NetSurf instead.	WebPositive		CPUが古く、SSE2拡張をサポートしていません。そのため%appname%を動作できません。代わりにNetSurfのインストールをお勧めします
-{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}	Console Window		{0, plural,one{最後の行が # 回繰り返されました。}other{最後の行が # 回繰り返されました。}}
 Default standard font size:	Settings Window		標準フォントサイズ:
 Custom	Settings Window		ユーザー設定
 Bookmark this page	WebPositive Window		このページをブックマーク
@@ -129,11 +118,8 @@ Quit	WebPositive Window		終了
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	検索後の前の項目を検索します
 Remember username and password for this site	Authentication Panel		このサイトのユーザー名とパスワードを保存する
 (Finish: %date - %duration left)	Download Window		(完了: %date - 残り %duration)
-Cookie manager	Cookie Manager		Cookie マネージャー
 Show home button	Settings Window		ホームボタンの表示
 Start new session	Settings Window		新しいセッションの開始
-The cookie jar is empty!	Cookie Manager		cookie ジャーは空です!
-Value	Cookie Manager		値
 Remove missing	Download Window		行方不明のものを削除
 Paste	WebPositive Window		貼り付け
 Double-click or middle-click to open new tab.	Tab Manager		ダブルクリックかミドルクリックで新しいタブを開く。
@@ -143,10 +129,8 @@ OK	WebPositive Window		OK
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% / %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		名前を付けてページを保存...
 Zoom text only	WebPositive Window		文字サイズのみ変更
-Page source error	WebPositive Window		ページソースエラー
 Auto-hide mouse pointer	Settings Window		マウスポインターを自動的に隠す
 Requesting %url	WebPositive Window		%url の要求中
-Flags	Cookie Manager		フラグ
 Window	WebPositive Window		ウィンドウ
 Proxy server address:	Settings Window		アドレス:
 Search page:	Settings Window		検索ページ:
@@ -159,7 +143,6 @@ The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate
 OK	BookmarkBar		OK
 Start up:	Settings Window		スタートアップ:
 Confirmation	WebPositive Window		確認
-Session cookie	Cookie Manager		セッション cookie
 New name:	BookmarkBar		新しい名前:
 No SSE2 support	WebPositive		SSE2 のサポートがありません
 Open all	WebPositive Window		すべてを開く
@@ -168,7 +151,6 @@ Downloads	Download Window		ダウンロード
 Open blank page	Settings Window		空白のページを表示
 Clear history	WebPositive Window		履歴の消去
 Cancel	WebPositive Window		中止
-Script console	Console Window		スクリプトコンソール
 Copy	URL Bar		コピー
 Open in new tab	BookmarkBar		新規タブに開く
 Open start page	Settings Window		スタートページを開く

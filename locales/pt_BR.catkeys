@@ -1,4 +1,4 @@
-1	portuguese (brazil)	x-vnd.RenkuOS-NetNegative	447432618
+1	portuguese (brazil)	x-vnd.RenkuOS-Kite	4089120571
 Authentication required	Authentication Panel		Autenticação necessária
 Previous	WebPositive Window		Anterior
 (Finish: %date)	Download Window		(Encerrar: %date)
@@ -6,14 +6,11 @@ Open bookmarks confirmation	WebPositive Window		Abrir confirmação de marcadore
 Download folder:	Settings Window		Pasta de downloads:
 Close window	WebPositive Window		Fechar janela
 Find:	WebPositive Window		Localizar:
-Script console	WebPositive Window		Console de script
 Fonts	Settings Window		Fontes
-Path	Cookie Manager		Caminho
 Bookmarks	WebPositive Window		Marcadores
 Use proxy server to connect to the internet	Settings Window		Utilize o servidor proxy para conectar à internet
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url concluído
 Auto-hide interface in full screen mode	Settings Window		Auto-ocultar interface no modo tela cheia
-Delete	Cookie Manager		Excluir
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	Houve um erro ao restaurar a pasta de marcadores.\n\nErro: %error
 (Finish: %date - Over %duration left)	Download Window		(Término: %date - Com %duration restante)
 Open containing folder	Download Window		Abrir pasta correspondente
@@ -32,7 +29,6 @@ Resume prior session	Settings Window		Continuar sessão anterior
 Match case	WebPositive Window		Caso de compatibilidade
 Proxy password:	Settings Window		Senha do proxy:
 Size:	Font Selection view		Tamanho:
-Page source	WebPositive Window		Código-fonte da página
 Proxy server port:	Settings Window		Porta do servidor proxy:
 Error opening downloads folder	Download Window		Erro ao abrir a pasta de downloads
 Show bookmark bar	WebPositive Window		Mostrar barra de marcadores
@@ -49,17 +45,13 @@ Default fixed font size:	Settings Window		Tamanho padrão da fonte fixa:
 Sans serif font:	Settings Window		Fonte sem serifa:
 Clear	WebPositive Window		Limpar
 The download could not be opened.	Download Window		O download não pôde ser aberto.
-Cookies for %s	Cookie Manager		Cookies para %s
 Close	Download Window		Fechar
 %s - Search term	Settings Window		%s - Termo de busca
-Expiration	Cookie Manager		Expiração
 Reload	WebPositive Window		Recarregar
 Download finished	Download Window		Download concluído
-Cookie manager	WebPositive Window		Gerenciador de cookies
 Username:	Authentication Panel		Usuário:
 Hide password text	Authentication Panel		Ocultar texto da senha
 OK	Authentication Panel		OK
-Name	Cookie Manager		Nome
 Remove finished	Download Window		Remover concluídos
 Earlier	WebPositive Window		Mais cedo
 Edit	WebPositive Window		Editar
@@ -70,7 +62,6 @@ Download aborted	Download Window		Download cancelado
 Number of days to keep links in History menu:	Settings Window		Número de dias para manter os links no menu do Histórico:
 Password:	Authentication Panel		Senha:
 Forward	WebPositive Window		Avançar
-Clear	Console Window		Limpar
 Cut	URL Bar		Recortar
 View	WebPositive Window		Visualizar
 Paste	URL Bar		Colar
@@ -117,11 +108,8 @@ Quit	WebPositive Window		Sair
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	Encontre ocorrências anteriores de termos de pesquisa
 Remember username and password for this site	Authentication Panel		Lembrar dados de usuário e senha deste site
 (Finish: %date - %duration left)	Download Window		(Término: %date - %duration restante)
-Cookie manager	Cookie Manager		Gerenciador de cookie
 Show home button	Settings Window		Mostrar botão inicial
 Start new session	Settings Window		Iniciar nova sessão
-The cookie jar is empty!	Cookie Manager		O pote de biscoito (cookie) está vazio!
-Value	Cookie Manager		Valor
 Remove missing	Download Window		Remover perdidos
 Paste	WebPositive Window		Colar
 Double-click or middle-click to open new tab.	Tab Manager		Clique duas vezes ou com o botão do meio do mouse para abrir uma nova aba.
@@ -131,10 +119,8 @@ OK	WebPositive Window		OK
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% de %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		Salvar página como…
 Zoom text only	WebPositive Window		Aumentar somente o texto
-Page source error	WebPositive Window		Erro no código-fonte da página
 Auto-hide mouse pointer	Settings Window		Auto-ocultar ponteiro do mouse
 Requesting %url	WebPositive Window		Solicitando %url
-Flags	Cookie Manager		Sinalizadores
 Window	WebPositive Window		Janela
 Proxy server address:	Settings Window		Endereço do servidor proxy:
 Search page:	Settings Window		Página de pesquisa:
@@ -144,13 +130,11 @@ Loading %url	WebPositive Window		Carregando %url
 The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate this literally ! Use a phrase showing all chars from A to Z.	Ser ou não ser, eis a questão!
 Start up:	Settings Window		Inicialização:
 Confirmation	WebPositive Window		Confirmação
-Session cookie	Cookie Manager		Cookie da sessão
 Open all	WebPositive Window		Abrir tudo
 Cut	WebPositive Window		Recortar
 Downloads	Download Window		Downloads
 Open blank page	Settings Window		Abrir página em branco
 Clear history	WebPositive Window		Limpar histórico
 Cancel	WebPositive Window		Cancelar
-Script console	Console Window		Console de script
 Copy	URL Bar		Copiar
 Open start page	Settings Window		Abrir página inicial

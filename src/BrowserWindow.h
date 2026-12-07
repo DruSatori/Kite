@@ -33,7 +33,6 @@
 
 #include <Messenger.h>
 #include <String.h>
-#include <UrlContext.h>
 
 class BButton;
 class BCheckBox;
@@ -89,16 +88,14 @@ enum {
 	WINDOW_OPENED					= 'wndo',
 	WINDOW_CLOSED					= 'wndc',
 	SHOW_DOWNLOAD_WINDOW			= 'sdwd',
-	SHOW_SETTINGS_WINDOW			= 'sswd',
-	SHOW_CONSOLE_WINDOW				= 'scwd',
-	SHOW_COOKIE_WINDOW				= 'skwd'
+	SHOW_SETTINGS_WINDOW			= 'sswd'
 };
 
 
 class BrowserWindow : public BWebWindow {
 public:
 								BrowserWindow(BRect frame, SettingsMessage* appSettings,
-									const BString& url, BPrivate::Network::BUrlContext* context,
+									const BString& url,
 									uint32 interfaceElements = INTERFACE_ELEMENT_ALL,
 									BWebView* webView = NULL,
 									uint32 workspaces = B_CURRENT_WORKSPACE);
@@ -207,6 +204,8 @@ private:
 			void				_SetAutoHideInterfaceInFullscreen(bool doIt);
 			void				_CheckAutoHideInterface();
 			void				_ShowInterface(bool show);
+			void				_EnterPageFullscreen(BWebView* view);
+			void				_LeavePageFullscreen();
 			void				_ShowProgressBar(bool);
 			void				_InvokeButtonVisibly(BButton* button);
 
@@ -217,9 +216,6 @@ private:
 			void				_VisitSearchEngine(const BString& search);
 	inline 	bool				_IsValidDomainChar(char ch);
 			void 				_SmartURLHandler(const BString& url);
-
-			void				_HandlePageSourceResult(
-									const BMessage* message);
 
 			void				_ShowBookmarkBar(bool show);
 
@@ -261,6 +257,12 @@ private:
 
 			bool				fIsFullscreen;
 			bool				fInterfaceVisible;
+			// HTML fullscreen: the view whose page has the screen, and what
+			// entering it changed, to undo when it leaves.
+			BWebView*			fPageFullscreenView = NULL;
+			bool				fPageFullscreenMadeWindowFullscreen = false;
+			bool				fPageFullscreenHidBookmarkBar = false;
+			bool				fPageFullscreenHidFindGroup = false;
 			bool				fMenusRunning;
 			BRect				fNonFullscreenWindowFrame;
 			BMessageRunner*		fPulseRunner;
@@ -268,7 +270,6 @@ private:
 			bigtime_t			fLastMouseMovedTime;
 			BPoint				fLastMousePos;
 
-			BReference<BPrivate::Network::BUrlContext>	fContext;
 
 			// cached settings
 			SettingsMessage*	fAppSettings;

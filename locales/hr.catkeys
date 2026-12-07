@@ -1,13 +1,11 @@
-1	croatian	x-vnd.RenkuOS-NetNegative	1114511605
+1	croatian	x-vnd.RenkuOS-Kite	3542331980
 Previous	WebPositive Window		Prethodno
 Download folder:	Settings Window		Mapa preuzimanja:
 Close window	WebPositive Window		Zatvori prozor
 Find:	WebPositive Window		Nađi:
 Fonts	Settings Window		Fontovi
-Path	Cookie Manager		Putanja
 Bookmarks	WebPositive Window		Zabilješke
 Use proxy server to connect to the internet	Settings Window		Koristi proxy poslužitelj za spajanje na internet
-Delete	Cookie Manager		Obriši
 Find previous	WebPositive Window		Nađi prethodno
 Full screen	WebPositive Window		Puni zaslon
 Downloads in progress	WebPositive		Preuzimanje u tijeku
@@ -33,16 +31,12 @@ Proxy server	Settings Window		Proxy poslužitelj
 Decrease size	WebPositive Window		Smanji veličinu
 Clear	WebPositive Window		Očisti
 The download could not be opened.	Download Window		Preuzimanje se ne može otvoriti.
-Cookies for %s	Cookie Manager		Kolačići za %s
 Close	Download Window		Zatvori
-Expiration	Cookie Manager		Istjecanje
 Reload	WebPositive Window		Ponovno učitaj
 Download finished	Download Window		Preuzimanje završeno
-Cookie manager	WebPositive Window		Upravitelj kolačićima
 Username:	Authentication Panel		Korisničko ime:
 Hide password text	Authentication Panel		Sakrije tekst lozinke
 OK	Authentication Panel		U redu
-Name	Cookie Manager		Ime
 Remove finished	Download Window		Uklanjanje završeno
 Earlier	WebPositive Window		Ranije
 Edit	WebPositive Window		Uredi
@@ -52,7 +46,6 @@ Quit	WebPositive		Isključi
 Download aborted	Download Window		Preuzimaje prekinuto
 Password:	Authentication Panel		Lozinka:
 Forward	WebPositive Window		Naprijed
-Clear	Console Window		Očisti
 Cut	URL Bar		Izreži
 View	WebPositive Window		Pogled
 Paste	URL Bar		Zalijepi
@@ -88,15 +81,12 @@ History	WebPositive Window		Povijest
 Do you really want to clear the browsing history?	WebPositive Window		Želite li doista očistiti povijest pregledavanja?
 Quit	WebPositive Window		Isključi
 Remember username and password for this site	Authentication Panel		Zapamti korisničko ime i lozinku za ovu stranicu
-Cookie manager	Cookie Manager		Upravitelj kolačićima
 Start new session	Settings Window		Pokreni novu sesiju
-Value	Cookie Manager		Vrijednost
 Paste	WebPositive Window		Zalijepi
 Next	WebPositive Window		Slijedeće
 Bookmark error	WebPositive Window		Greška zabilješke
 OK	WebPositive Window		U redu
 Save page as…	WebPositive Window		Spremi stranicu kao…
-Flags	Cookie Manager		Zastave
 Window	WebPositive Window		Prozor
 Proxy server address:	Settings Window		Adresa proxy poslužitelja:
 Settings	WebPositive Window		Postavke

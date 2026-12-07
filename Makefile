@@ -1,16 +1,16 @@
-## NetNegative Makefile
+## Kite Makefile
 ##
 ## Copyright 2026, Dru Satori @ Druware Software Designs.
 ## All rights reserved. Distributed under the terms of the MIT License.
 ##
-## Builds NetNegative (WebPositive on the WebKit2 Haiku API) with Haiku's
+## Builds Kite (WebPositive on the WebKit2 Haiku API) with Haiku's
 ## makefile-engine:
 ##	make				builds a release build
 ##	make DEBUGGER=TRUE	builds with debug information
 ##	make bindcatalogs	binds the catalogs in locales/ into the application
 ##				(not "make catalogs": see README)
 ##	make clean			removes the objects and the application
-##	make install		copies NetNegative to INSTALL_DIR
+##	make install		copies Kite to INSTALL_DIR
 ##
 ## WEBKIT2_DIR is the private haikuwebkit2 prefix. The defaults are the
 ## layout the haikuwebkit2 package installs; for a local build tree, e.g.
@@ -25,9 +25,9 @@ WEBKIT2_DIR ?= /boot/system/apps/HaikuWebKit2
 WEBKIT2_HEADERS ?= $(WEBKIT2_DIR)/develop/headers/WebKit2
 WEBKIT2_LIBDIR ?= $(WEBKIT2_DIR)/lib
 
-NAME = NetNegative
+NAME = Kite
 TYPE = APP
-APP_MIME_SIG = application/x-vnd.RenkuOS-NetNegative
+APP_MIME_SIG = application/x-vnd.RenkuOS-Kite
 
 SRCS = \
 	src/autocompletion/AutoCompleter.cpp \
@@ -43,8 +43,6 @@ SRCS = \
 	src/BrowserApp.cpp \
 	src/BrowserWindow.cpp \
 	src/BrowsingHistory.cpp \
-	src/ConsoleWindow.cpp \
-	src/CookieWindow.cpp \
 	src/CredentialsStorage.cpp \
 	src/DownloadProgressView.cpp \
 	src/DownloadWindow.cpp \
@@ -52,9 +50,9 @@ SRCS = \
 	src/SettingsWindow.cpp \
 	src/URLInputGroup.cpp
 
-RDEFS = NetNegative.rdef
+RDEFS = Kite.rdef
 
-LIBS = WebKit bnetapi netservices columnlistview shared localestub \
+LIBS = WebKit bnetapi columnlistview shared localestub \
 	be network tracker translation $(STDCPPLIBS)
 LIBPATHS = $(WEBKIT2_LIBDIR)
 
@@ -65,7 +63,6 @@ SYSTEM_INCLUDE_PATHS = \
 	$(shell findpaths -e B_FIND_PATH_HEADERS_DIRECTORY) \
 	$(shell findpaths -e B_FIND_PATH_HEADERS_DIRECTORY private) \
 	$(shell findpaths -e B_FIND_PATH_HEADERS_DIRECTORY private/interface) \
-	$(shell findpaths -e B_FIND_PATH_HEADERS_DIRECTORY private/netservices) \
 	$(shell findpaths -e B_FIND_PATH_HEADERS_DIRECTORY private/shared) \
 	$(shell findpaths -e B_FIND_PATH_HEADERS_DIRECTORY private/tracker) \
 	src/tracker-compat

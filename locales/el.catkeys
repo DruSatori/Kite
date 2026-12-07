@@ -1,7 +1,6 @@
-1	greek, modern (1453-)	x-vnd.RenkuOS-NetNegative	867278012
+1	greek, modern (1453-)	x-vnd.RenkuOS-Kite	3070558115
 Authentication required	Authentication Panel		Απαιτείται ταυτοποίηση
 Previous	WebPositive Window		Προηγούμενο
-Copy	Console Window		Αντιγραφή
 (Finish: %date)	Download Window		(Ολοκλήρωση: %date)
 Open bookmarks confirmation	WebPositive Window		Άνοιγμα επιβεβαίωσης σελιδοδεικτών
 Delete	BookmarkBar		Διαγραφή
@@ -9,16 +8,13 @@ Download folder:	Settings Window		Φάκελος λήψεων:
 Close window	WebPositive Window		Κλείσιμο παραθύρου
 Rename	BookmarkBar		Μετονομασία
 Find:	WebPositive Window		Εύρεση:
-Script console	WebPositive Window		Κονσόλα σεναρίων
 There was an error setting up the bookmark.	WebPositive Window		Υπήρξε ένα πρόβλημα κατά την αποθήκευση του σελιδοδείκτη.
 Fonts	Settings Window		Γραμματοσειρές
-Path	Cookie Manager		Διαδρομή
 Bookmarks	WebPositive Window		Σελιδοδείκτες
 Failed to remove bookmark '%leaf%' from boookmark bar.	BookmarkBar		Δεν ήταν δυνατή η διαγραφή του σελιδοδείκτη "%leaf%" από τη γραμμή σελιδοδεικτών.
 Use proxy server to connect to the internet	Settings Window		Χρήση μεσολαβητή για την σύνδεση στο διαδίκτυο
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url ολοκληρώθηκε
 Auto-hide interface in full screen mode	Settings Window		Να γίνεται αυτόματη απόκρυψη διεπαφής σε λειτουργία πλήρης οθόνης
-Delete	Cookie Manager		Διαγραφή
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	Προέκυψε ένα σφάλμα κατά την ανάγνωση του φακέλου σελιδοδεικτών.\n\nΣφάλμα: %error
 (Finish: %date - Over %duration left)	Download Window		(Ολοκλήρωση: %date - Απομένει παραπάνω από %duration)
 Open containing folder	Download Window		Άνοιγμα εμπεριεχόμενου φακέλου
@@ -38,7 +34,6 @@ Match case	WebPositive Window		Ταίριασμα πεζών-κεφαλαίων
 Proxy password:	Settings Window		Κωδικός μεσολαβητή:
 Failed to delete bookmark:\n'%path%'	BookmarkBar		Δεν ήταν δυνατή η διαγραφή του σελιδοδείκτη:\n"%path%"
 Size:	Font Selection view		Μέγεθος:
-Page source	WebPositive Window		Πηγαίος κώδικας σελίδας
 Proxy server port:	Settings Window		Θύρα μεσολαβητή:
 Error opening downloads folder	Download Window		Σφάλμα ανοίγματος φακέλου λήψεων
 Show bookmark bar	WebPositive Window		Εμφάνιση μπάρας σελιδοδεικτών
@@ -56,18 +51,14 @@ Default fixed font size:	Settings Window		Προεπιλεγμένο μέγεθ�
 Sans serif font:	Settings Window		Γραμματοσειρά Sans serif:
 Clear	WebPositive Window		Εκκαθάριση
 The download could not be opened.	Download Window		Δεν ήταν δυνατό το άνοιγμα της λήψης.
-Cookies for %s	Cookie Manager		Cookies για %s
 Close	Download Window		Κλείσιμο
 %s - Search term	Settings Window		%s – όρος αναζήτησης
 Old name: %s	BookmarkBar		Παλιά ονομασία: %s
-Expiration	Cookie Manager		Λήξη
 Reload	WebPositive Window		Ανανέωση
 Download finished	Download Window		Η λήψη ολοκληρώθηκε
-Cookie manager	WebPositive Window		Διαχειριστής Cookie
 Username:	Authentication Panel		Όνομα χρήστης:
 Hide password text	Authentication Panel		Απόκρυψη κωδικού
 OK	Authentication Panel		Εντάξει
-Name	Cookie Manager		Όνομα
 Remove finished	Download Window		Αφαίρεση ολοκληρωμένων λήψεων
 Earlier	WebPositive Window		Νωρίτερα
 Edit	WebPositive Window		Επεξεργασία
@@ -78,7 +69,6 @@ Download aborted	Download Window		Η λήψη ακυρώθηκε
 Number of days to keep links in History menu:	Settings Window		Αριθμός ημερών διατήρησης ιστορικού:
 Password:	Authentication Panel		Κωδικός:
 Forward	WebPositive Window		Προώθηση
-Clear	Console Window		Εκκαθάριση
 Cut	URL Bar		Αποκοπή
 View	WebPositive Window		Προβολή
 Paste	URL Bar		Επικόλληση
@@ -109,7 +99,6 @@ There was an error trying to show the Bookmarks folder.\n\nError: %error	WebPosi
 Revert	Settings Window		Επαναφορά
 Copy	WebPositive Window		Αντιγραφή
 Your CPU is too old and does not support the SSE2 extensions, without which %appname% cannot run. We recommend installing NetSurf instead.	WebPositive		Η ΚΜΕ σας είναι πολύ παλιά και δεν υποστηρίζει τις επεκτάσεις SSE2, χωρίς τις οποίες η εφαρμογή %appname% δεν μπορεί να εκτελεστεί. Σας συστήνουμε αντ' αυτού να εγκαταστήσετε την εφαρμογή NetSurf.
-{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}	Console Window		{0, plural,one{Η τελευταία γραμμή επαναλήφθηκε # φορά.}other{Η τελευταία γραμμή επαναλήφθηκε # φορές.}}
 Default standard font size:	Settings Window		Προεπιλεγμένο μέγεθος γραμματοσειράς:
 Custom	Settings Window		Προσαρμογή
 Bookmark this page	WebPositive Window		Προσθήκη στους σελιδοδείκτες
@@ -129,11 +118,8 @@ Quit	WebPositive Window		Έξοδος
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	Εύρεση προηγούμενης εμφάνισης των όρων αναζήτησης
 Remember username and password for this site	Authentication Panel		Να απομνημονευτεί το όνομα χρήστη και ο κωδικός για αυτήν την σελίδα
 (Finish: %date - %duration left)	Download Window		(Ολοκλήρωση: %date - Απομένουν %duration)
-Cookie manager	Cookie Manager		Διαχειριστής Cookie
 Show home button	Settings Window		Εμφάνιση κουμπιού αρχικής σελίδας
 Start new session	Settings Window		Έναρξη νέας συνεδρίας
-The cookie jar is empty!	Cookie Manager		Το βάζο μπισκότων είναι άδειο!
-Value	Cookie Manager		Τιμή
 Remove missing	Download Window		Αφαίρεση λήψεων που λείπουν
 Paste	WebPositive Window		Επικόλληση
 Double-click or middle-click to open new tab.	Tab Manager		Κάντε διπλό κλικ ή μεσαίο κλικ για να ανοίξετε νέα καρτέλα.
@@ -143,10 +129,8 @@ OK	WebPositive Window		Εντάξει
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% από %expectedSize%, %rate%/δευτ.)
 Save page as…	WebPositive Window		Αποθήκευση σελίδας ως…
 Zoom text only	WebPositive Window		Να μεγενθυθεί το κείμενο μόνο
-Page source error	WebPositive Window		Σφάλμα πηγαίου κώδικα σελίδας
 Auto-hide mouse pointer	Settings Window		Αυτόματη απόκρυψη δείκτη ποντικιού
 Requesting %url	WebPositive Window		Γίνεται αίτημα για %url
-Flags	Cookie Manager		Επισημάνσεις
 Window	WebPositive Window		Παράθυρο
 Proxy server address:	Settings Window		Διεύθυνση μεσολαβητή:
 Search page:	Settings Window		Σελίδα αναζήτησης:
@@ -159,7 +143,6 @@ The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate
 OK	BookmarkBar		Εντάξει
 Start up:	Settings Window		Εκκίνηση:
 Confirmation	WebPositive Window		Επιβεβαίωση
-Session cookie	Cookie Manager		Cookie συνεδρίας
 New name:	BookmarkBar		Νέα ονομασία:
 No SSE2 support	WebPositive		Χωρίς υποστήριξη SSE2
 Open all	WebPositive Window		Άνοιγμα όλων
@@ -168,7 +151,6 @@ Downloads	Download Window		Λήψεις
 Open blank page	Settings Window		Άνοιγμα κενής σελίδας
 Clear history	WebPositive Window		Εκκαθάριση ιστορικού
 Cancel	WebPositive Window		Ακύρωση
-Script console	Console Window		Κονσόλα σεναρίων
 Copy	URL Bar		Αντιγραφή
 Open in new tab	BookmarkBar		Άνοιγμα σε νέα καρτέλα
 Open start page	Settings Window		Άνοιγμα αρχικής σελίδας

@@ -1,7 +1,6 @@
-1	swedish	x-vnd.RenkuOS-NetNegative	867278012
+1	swedish	x-vnd.RenkuOS-Kite	3070558115
 Authentication required	Authentication Panel		Autentisiering krävs
 Previous	WebPositive Window		Tidigare
-Copy	Console Window		Kopiera
 (Finish: %date)	Download Window		(Avsluta: %date)
 Open bookmarks confirmation	WebPositive Window		Öppna bokmärkesbekräftelse
 Delete	BookmarkBar		Radera
@@ -9,16 +8,13 @@ Download folder:	Settings Window		Nedladdningskatalog:
 Close window	WebPositive Window		Stäng fönster
 Rename	BookmarkBar		Döpa om
 Find:	WebPositive Window		Hitta:
-Script console	WebPositive Window		Skriptkonsoll
 There was an error setting up the bookmark.	WebPositive Window		Det uppstod ett fel när bokmärket skulle ställas in.
 Fonts	Settings Window		Teckensnitt
-Path	Cookie Manager		Sökväg
 Bookmarks	WebPositive Window		Bokmärken
 Failed to remove bookmark '%leaf%' from boookmark bar.	BookmarkBar		Det gick inte att ta bort bokmärket '%leaf%' från bokmärkesfältet.
 Use proxy server to connect to the internet	Settings Window		Använd proxyserver för att koppla upp mot internet
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url färdig
 Auto-hide interface in full screen mode	Settings Window		Dölj gränssnittet automatiskt i helskärmsläge
-Delete	Cookie Manager		Ta bort
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	Det inträffade ett fel vid hämtning av bokmärkesmappen.\n\nFel: %error
 (Finish: %date - Over %duration left)	Download Window		(Färdig: %date - Över %duration kvar)
 Open containing folder	Download Window		Öppna innehållande mapp
@@ -38,7 +34,6 @@ Match case	WebPositive Window		Matcha skiftläge
 Proxy password:	Settings Window		Lösenord för proxy:
 Failed to delete bookmark:\n'%path%'	BookmarkBar		Det gick inte att ta bort bokmärke:\n'%path%'
 Size:	Font Selection view		Storlek:
-Page source	WebPositive Window		Sidkälla
 Proxy server port:	Settings Window		Proxyserverport:
 Error opening downloads folder	Download Window		Fel vid öppning av nedladdningsmapp
 Show bookmark bar	WebPositive Window		Visa bokmärkesfältet
@@ -56,18 +51,14 @@ Default fixed font size:	Settings Window		Förinställd fast typsnittsstorlek:
 Sans serif font:	Settings Window		Sans-serif-typsnitt:
 Clear	WebPositive Window		Rensa
 The download could not be opened.	Download Window		Nedladdningen kunde inte öppnas.
-Cookies for %s	Cookie Manager		Kakor för %s
 Close	Download Window		Stäng
 %s - Search term	Settings Window		%s - Sökterm
 Old name: %s	BookmarkBar		Gammalt namn: %s
-Expiration	Cookie Manager		Upphör
 Reload	WebPositive Window		Ladda om
 Download finished	Download Window		Nedladdning avslutad
-Cookie manager	WebPositive Window		Kakhanterare
 Username:	Authentication Panel		Användarnamn:
 Hide password text	Authentication Panel		Dölj lösenord
 OK	Authentication Panel		OK
-Name	Cookie Manager		Namn
 Remove finished	Download Window		Ta bort avslutade
 Earlier	WebPositive Window		Tidigare
 Edit	WebPositive Window		Ändra
@@ -78,7 +69,6 @@ Download aborted	Download Window		Nedladdning avbruten
 Number of days to keep links in History menu:	Settings Window		Antal dagar att spara länkar i historikmenyn:
 Password:	Authentication Panel		Lösenord:
 Forward	WebPositive Window		Framåt
-Clear	Console Window		Rensa
 Cut	URL Bar		Klipp ut
 View	WebPositive Window		Vy
 Paste	URL Bar		Klistra in
@@ -109,7 +99,6 @@ There was an error trying to show the Bookmarks folder.\n\nError: %error	WebPosi
 Revert	Settings Window		Återgå
 Copy	WebPositive Window		Kopiera
 Your CPU is too old and does not support the SSE2 extensions, without which %appname% cannot run. We recommend installing NetSurf instead.	WebPositive		Din processor är för gammal och stöder inte SSE2-tilläggen, utan vilka %appname% inte kan köras. Vi rekommenderar att du installerar NetSurf istället.
-{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}	Console Window		{0, plural,one{Sista raden upprepades # gång.}other{Sista raden upprepades # gånger.}}
 Default standard font size:	Settings Window		Förinställd storlek för standardtypsnitt:
 Custom	Settings Window		Egen inställning
 Bookmark this page	WebPositive Window		Bokmärk den här sidan
@@ -129,11 +118,8 @@ Quit	WebPositive Window		Avsluta
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	Hitta föregående förekomst av söktermer
 Remember username and password for this site	Authentication Panel		Kom ihåg användarnamn och lösenord för den här sidan
 (Finish: %date - %duration left)	Download Window		(Avsluta: %date - %duration left)
-Cookie manager	Cookie Manager		Kakhanterare
 Show home button	Settings Window		Visa hemknapp
 Start new session	Settings Window		Starta ny session
-The cookie jar is empty!	Cookie Manager		Kakburken är tom!
-Value	Cookie Manager		Värde
 Remove missing	Download Window		Ta bort saknade
 Paste	WebPositive Window		Klistra in
 Double-click or middle-click to open new tab.	Tab Manager		Dubbelklicka eller mittenklicka för att öppna en ny flik.
@@ -143,10 +129,8 @@ OK	WebPositive Window		OK
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% av %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		Spara sida som…
 Zoom text only	WebPositive Window		Zooma endast text
-Page source error	WebPositive Window		Sidkällsfel
 Auto-hide mouse pointer	Settings Window		Dölj muspekare automatiskt
 Requesting %url	WebPositive Window		Begär %url
-Flags	Cookie Manager		Flaggor
 Window	WebPositive Window		Fönster
 Proxy server address:	Settings Window		Proxyserveradress:
 Search page:	Settings Window		Söksida:
@@ -159,7 +143,6 @@ The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate
 OK	BookmarkBar		OK
 Start up:	Settings Window		Börja:
 Confirmation	WebPositive Window		Bekräftelse
-Session cookie	Cookie Manager		Sessionskaka
 New name:	BookmarkBar		Nytt namn:
 No SSE2 support	WebPositive		Inget stöd för SSE2
 Open all	WebPositive Window		Öppna alla
@@ -168,7 +151,6 @@ Downloads	Download Window		Nedladdningar
 Open blank page	Settings Window		Öppna tom sida
 Clear history	WebPositive Window		Töm historik
 Cancel	WebPositive Window		Avbryt
-Script console	Console Window		Skriptkonsoll
 Copy	URL Bar		Kopiera
 Open in new tab	BookmarkBar		Öppna i ny flik
 Open start page	Settings Window		Öppna startsida

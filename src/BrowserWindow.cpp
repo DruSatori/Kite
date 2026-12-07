@@ -121,7 +121,7 @@ enum {
 	TOGGLE_AUTO_HIDE_INTERFACE_IN_FULLSCREEN	= 'tgah',
 	CHECK_AUTO_HIDE_INTERFACE					= 'cahi',
 
-	SHOW_PAGE_SOURCE							= 'spgs',
+	TOGGLE_INSPECTOR							= 'tins',
 
 	EDIT_SHOW_FIND_GROUP						= 'sfnd',
 	EDIT_HIDE_FIND_GROUP						= 'hfnd',
@@ -348,8 +348,7 @@ private:
 
 
 BrowserWindow::BrowserWindow(BRect frame, SettingsMessage* appSettings, const BString& url,
-	BPrivate::Network::BUrlContext* context, uint32 interfaceElements, BWebView* webView,
-	uint32 workspaces)
+	uint32 interfaceElements, BWebView* webView, uint32 workspaces)
 	:
 	BWebWindow(frame, kApplicationName, B_DOCUMENT_WINDOW_LOOK, B_NORMAL_WINDOW_FEEL,
 		B_AUTO_UPDATE_SIZE_LIMITS | B_ASYNCHRONOUS_CONTROLS, workspaces),
@@ -358,7 +357,6 @@ BrowserWindow::BrowserWindow(BRect frame, SettingsMessage* appSettings, const BS
 	fMenusRunning(false),
 	fPulseRunner(NULL),
 	fVisibleInterfaceElements(interfaceElements),
-	fContext(context),
 	fAppSettings(appSettings),
 	fZoomTextOnly(false),
 	fShowTabsIfSinglePageOpen(true),
@@ -418,10 +416,8 @@ BrowserWindow::BrowserWindow(BRect frame, SettingsMessage* appSettings, const BS
 		new BMessage(SHOW_DOWNLOAD_WINDOW), 'D'));
 	menu->AddItem(new BMenuItem(B_TRANSLATE("Settings"),
 		new BMessage(SHOW_SETTINGS_WINDOW), ','));
-	menu->AddItem(new BMenuItem(B_TRANSLATE("Cookie manager"),
-		new BMessage(SHOW_COOKIE_WINDOW)));
-	menu->AddItem(new BMenuItem(B_TRANSLATE("Script console"),
-		new BMessage(SHOW_CONSOLE_WINDOW)));
+	menu->AddItem(new BMenuItem(B_TRANSLATE("Developer tools"),
+		new BMessage(TOGGLE_INSPECTOR), 'U'));
 	BMenuItem* aboutItem = new BMenuItem(B_TRANSLATE("About"),
 		new BMessage(B_ABOUT_REQUESTED));
 	menu->AddItem(aboutItem);
@@ -475,8 +471,6 @@ BrowserWindow::BrowserWindow(BRect frame, SettingsMessage* appSettings, const BS
 	fFullscreenItem = new BMenuItem(B_TRANSLATE("Full screen"),
 		new BMessage(TOGGLE_FULLSCREEN), B_RETURN);
 	menu->AddItem(fFullscreenItem);
-	menu->AddItem(new BMenuItem(B_TRANSLATE("Page source"),
-		new BMessage(SHOW_PAGE_SOURCE), 'U'));
 	mainMenu->AddItem(menu);
 
 	fHistoryMenu = new BMenu(B_TRANSLATE("History"));
@@ -725,6 +719,10 @@ BrowserWindow::DispatchMessage(BMessage* message, BHandler* target)
 						PostMessage(TOGGLE_FULLSCREEN);
 						break;
 
+					case B_F12_KEY:
+						PostMessage(TOGGLE_INSPECTOR);
+						break;
+
 					default:
 						break;
 				}
@@ -756,6 +754,11 @@ BrowserWindow::DispatchMessage(BMessage* message, BHandler* target)
 				return;
 			}
 		} else if (bytes[0] == B_ESCAPE && !fMenusRunning) {
+			if (fPageFullscreenView != NULL) {
+				fPageFullscreenView->exitFullScreen();
+				_LeavePageFullscreen();
+				return;
+			}
 			if (modifierKeys == B_COMMAND_KEY)
 				_ShowInterface(true);
 			else {
@@ -1030,6 +1033,24 @@ BrowserWindow::MessageReceived(BMessage* message)
 			ToggleFullscreen();
 			break;
 
+		case ENTER_FULLSCREEN:
+		{
+			BWebView* view;
+			if (message->FindPointer("view", (void**)&view) == B_OK)
+				_EnterPageFullscreen(view);
+			break;
+		}
+
+		case EXIT_FULLSCREEN:
+		{
+			BWebView* view;
+			if (message->FindPointer("view", (void**)&view) == B_OK
+				&& view == fPageFullscreenView) {
+				_LeavePageFullscreen();
+			}
+			break;
+		}
+
 		case TOGGLE_AUTO_HIDE_INTERFACE_IN_FULLSCREEN:
 			_SetAutoHideInterfaceInFullscreen(
 				!fAutoHideInterfaceInFullscreenMode);
@@ -1039,11 +1060,9 @@ BrowserWindow::MessageReceived(BMessage* message)
 			_CheckAutoHideInterface();
 			break;
 
-		case SHOW_PAGE_SOURCE:
-			CurrentWebView()->WebPage()->SendPageSource();
-			break;
-		case B_PAGE_SOURCE_RESULT:
-			_HandlePageSourceResult(message);
+		case TOGGLE_INSPECTOR:
+			if (CurrentWebView() != NULL)
+				CurrentWebView()->toggleInspector();
 			break;
 
 		case EDIT_FIND_NEXT:
@@ -1111,17 +1130,25 @@ BrowserWindow::MessageReceived(BMessage* message)
 
 		case SHOW_DOWNLOAD_WINDOW:
 		case SHOW_SETTINGS_WINDOW:
-		case SHOW_CONSOLE_WINDOW:
-		case SHOW_COOKIE_WINDOW:
 			message->AddUInt32("workspaces", Workspaces());
 			be_app->PostMessage(message);
 			break;
 
 		case CLOSE_TAB:
+		{
+			int32 index;
+			if (message->FindInt32("tab index", &index) != B_OK)
+				index = fTabManager->SelectedTabIndex();
+			// The page may ask first (beforeunload); it answers with
+			// CloseWindowRequested(), which sends CLOSE_TAB again with
+			// "confirmed".
+			BWebView* webView = dynamic_cast<BWebView*>(
+				fTabManager->ViewForTab(index));
+			if (webView != NULL && !message->GetBool("confirmed", false)) {
+				webView->RequestClose();
+				break;
+			}
 			if (fTabManager->CountTabs() > 1) {
-				int32 index;
-				if (message->FindInt32("tab index", &index) != B_OK)
-					index = fTabManager->SelectedTabIndex();
 				_ShutdownTab(index);
 				_UpdateTabGroupVisibility();
 			} else {
@@ -1129,6 +1156,7 @@ BrowserWindow::MessageReceived(BMessage* message)
 				PostMessage(B_QUIT_REQUESTED);
 			}
 			break;
+		}
 
 		case SELECT_TAB:
 		{
@@ -1208,11 +1236,6 @@ BrowserWindow::MessageReceived(BMessage* message)
 			}
 			break;
 		}
-		case ADD_CONSOLE_MESSAGE:
-			be_app->PostMessage(message);
-			BWebWindow::MessageReceived(message);
-			break;
-
 		case B_COPY_TARGET:
 		{
 			const char* filetype = message->GetString("be:filetypes");
@@ -1329,6 +1352,12 @@ BrowserWindow::SetCurrentWebView(BWebView* webView)
 	if (webView == CurrentWebView())
 		return;
 
+	if (fPageFullscreenView != NULL) {
+		// Switching or closing the tab ends the page's fullscreen.
+		fPageFullscreenView->exitFullScreen();
+		_LeavePageFullscreen();
+	}
+
 	if (CurrentWebView() != NULL) {
 		// Remember the currently focused view before switching tabs,
 		// so that we can revert the focus when switching back to this tab
@@ -1417,7 +1446,7 @@ BrowserWindow::CreateNewTab(const BString& _url, bool select,
 	bool applyNewPagePolicy = webView == NULL;
 	// Executed in app thread (new BWebPage needs to be created in app thread).
 	if (webView == NULL)
-		webView = new BWebView("web view", fContext);
+		webView = new BWebView("web view");
 
 	bool isNewWindow = fTabManager->CountTabs() == 0;
 
@@ -1457,6 +1486,14 @@ BrowserWindow::WindowFrame() const
 void
 BrowserWindow::ToggleFullscreen()
 {
+	if (fPageFullscreenView != NULL) {
+		// F11 or the menu while a page is fullscreen: the page leaves it, and
+		// the window returns to how it was before.
+		fPageFullscreenView->exitFullScreen();
+		_LeavePageFullscreen();
+		return;
+	}
+
 	if (fIsFullscreen) {
 		MoveTo(fNonFullscreenWindowFrame.LeftTop());
 		ResizeTo(fNonFullscreenWindowFrame.Width(),
@@ -1510,7 +1547,7 @@ BrowserWindow::NewPageCreated(BWebView* view, BRect windowFrame,
 {
 	if (windowFrame.IsValid()) {
 		BrowserWindow* window = new BrowserWindow(windowFrame, fAppSettings,
-			BString(), fContext, INTERFACE_ELEMENT_STATUS,
+			BString(), INTERFACE_ELEMENT_STATUS,
 			view);
 		window->Show();
 	} else
@@ -1526,8 +1563,11 @@ BrowserWindow::CloseWindowRequested(BWebView* view)
 		// Tab is already gone.
 		return;
 	}
+	// The page has already agreed to close (window.close() or
+	// BWebView::RequestClose()).
 	BMessage message(CLOSE_TAB);
 	message.AddInt32("tab index", index);
+	message.AddBool("confirmed", true);
 	PostMessage(&message, this);
 }
 
@@ -2469,6 +2509,7 @@ void
 BrowserWindow::_CheckAutoHideInterface()
 {
 	if (!fIsFullscreen || !fAutoHideInterfaceInFullscreenMode
+		|| fPageFullscreenView != NULL
 		|| (CurrentWebView() != NULL && !CurrentWebView()->IsFocus())) {
 		return;
 	}
@@ -2510,6 +2551,50 @@ BrowserWindow::_ShowInterface(bool show)
 	// Fix in Haiku?
 	while (!fLoadingProgressBar->IsHidden())
 		fLoadingProgressBar->Hide();
+}
+
+
+void
+BrowserWindow::_EnterPageFullscreen(BWebView* view)
+{
+	if (view != CurrentWebView() || fPageFullscreenView != NULL) {
+		// Only the page the user is looking at gets the screen.
+		view->exitFullScreen();
+		return;
+	}
+
+	fPageFullscreenMadeWindowFullscreen = !fIsFullscreen;
+	if (!fIsFullscreen)
+		ToggleFullscreen();
+	fPageFullscreenView = view;
+
+	_ShowInterface(false);
+	fPageFullscreenHidBookmarkBar = fBookmarkBar != NULL
+		&& !fBookmarkBar->IsHidden();
+	if (fPageFullscreenHidBookmarkBar)
+		fBookmarkBar->Hide();
+	fPageFullscreenHidFindGroup = fFindGroup->IsVisible();
+	if (fPageFullscreenHidFindGroup)
+		fFindGroup->SetVisible(false);
+	view->MakeFocus(true);
+}
+
+
+void
+BrowserWindow::_LeavePageFullscreen()
+{
+	if (fPageFullscreenView == NULL)
+		return;
+	fPageFullscreenView = NULL;
+
+	if (fPageFullscreenHidBookmarkBar)
+		fBookmarkBar->Show();
+	if (fPageFullscreenHidFindGroup)
+		fFindGroup->SetVisible(true);
+	if (fPageFullscreenMadeWindowFullscreen && fIsFullscreen)
+		ToggleFullscreen();
+	else
+		_ShowInterface(true);
 }
 
 
@@ -2729,81 +2814,6 @@ BrowserWindow::_SmartURLHandler(const BString& url)
 				_VisitSearchEngine(url);
 			}
 		}
-	}
-}
-
-
-void
-BrowserWindow::_HandlePageSourceResult(const BMessage* message)
-{
-	// TODO: This should be done in an extra thread perhaps. Doing it in
-	// the application thread is not much better, since it actually draws
-	// the pages...
-
-	BPath pathToPageSource;
-
-	BString url;
-	status_t ret = message->FindString("url", &url);
-	if (ret == B_OK && url.FindFirst("file://") == 0) {
-		// Local file
-		url.Remove(0, strlen("file://"));
-		pathToPageSource.SetTo(url.String());
-	} else {
-		// Something else, store it.
-		// TODO: What if it isn't HTML, but for example SVG?
-		BString source;
-		ret = message->FindString("source", &source);
-
-		if (ret == B_OK)
-			ret = find_directory(B_SYSTEM_TEMP_DIRECTORY, &pathToPageSource);
-
-		BString tmpFileName("PageSource_");
-		tmpFileName << system_time() << ".html";
-		if (ret == B_OK)
-			ret = pathToPageSource.Append(tmpFileName.String());
-
-		BFile pageSourceFile(pathToPageSource.Path(),
-			B_CREATE_FILE | B_ERASE_FILE | B_WRITE_ONLY);
-		if (ret == B_OK)
-			ret = pageSourceFile.InitCheck();
-
-		if (ret == B_OK) {
-			ssize_t written = pageSourceFile.Write(source.String(),
-				source.Length());
-			if (written != source.Length())
-				ret = (status_t)written;
-		}
-
-		if (ret == B_OK) {
-			const char* type = "text/html";
-			size_t size = strlen(type);
-			pageSourceFile.WriteAttr("BEOS:TYPE", B_STRING_TYPE, 0, type, size);
-				// If it fails we don't care.
-		}
-	}
-
-	entry_ref ref;
-	if (ret == B_OK)
-		ret = get_ref_for_path(pathToPageSource.Path(), &ref);
-
-	if (ret == B_OK) {
-		BMessage refsMessage(B_REFS_RECEIVED);
-		ret = refsMessage.AddRef("refs", &ref);
-		if (ret == B_OK) {
-			ret = be_roster->Launch("text/x-source-code", &refsMessage);
-			if (ret == B_ALREADY_RUNNING)
-				ret = B_OK;
-		}
-	}
-
-	if (ret != B_OK) {
-		char buffer[1024];
-		snprintf(buffer, sizeof(buffer), "Failed to show the "
-			"page source: %s\n", strerror(ret));
-		BAlert* alert = new BAlert(B_TRANSLATE("Page source error"), buffer,
-			B_TRANSLATE("OK"));
-		alert->SetFlags(alert->Flags() | B_CLOSE_ON_ESCAPE);
-		alert->Go(NULL);
 	}
 }
 

@@ -1,7 +1,6 @@
-1	english	x-vnd.RenkuOS-NetNegative	4105446067
+1	english	x-vnd.RenkuOS-Kite	2013758874
 Authentication required	Authentication Panel		需要身份驗證
 Previous	WebPositive Window		先前
-Copy	Console Window		複製
 (Finish: %date)	Download Window		(完成： %date)
 Open bookmarks confirmation	WebPositive Window		開啓書籤確認
 Delete	BookmarkBar		刪除
@@ -9,16 +8,13 @@ Download folder:	Settings Window		下載資料夾：
 Close window	WebPositive Window		關閉視窗
 Rename	BookmarkBar		再命名
 Find:	WebPositive Window		尋找：
-Script console	WebPositive Window		腳本控制台
 There was an error setting up the bookmark.	WebPositive Window		設定書籤時發生錯誤。
 Fonts	Settings Window		字體
-Path	Cookie Manager		路徑
 Bookmarks	WebPositive Window		書籤
 Failed to remove bookmark '%leaf%' from boookmark bar.	BookmarkBar		無法從書籤欄中移除書籤 '%leaf%'。
 Use proxy server to connect to the internet	Settings Window		使用代理伺服器連接到互聯網
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url 已完成
 Auto-hide interface in full screen mode	Settings Window		全螢幕模式下自動隱藏介面
-Delete	Cookie Manager		刪除
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	檢索書籤資料夾時發生錯誤。\n\n錯誤: %error
 (Finish: %date - Over %duration left)	Download Window		(完成: %date - 剩餘 %duration )
 Open containing folder	Download Window		開啓包含資料夾
@@ -38,7 +34,6 @@ Match case	WebPositive Window		匹配大小寫
 Proxy password:	Settings Window		代理密碼：
 Failed to delete bookmark:\n'%path%'	BookmarkBar		刪除書籤失敗：\n'%path%'
 Size:	Font Selection view		尺寸：
-Page source	WebPositive Window		頁面來源
 Proxy server port:	Settings Window		代理伺服器連接埠：
 Error opening downloads folder	Download Window		開啓下載資料夾時出錯
 Show bookmark bar	WebPositive Window		顯示書籤列
@@ -56,18 +51,14 @@ Default fixed font size:	Settings Window		默認固定字體大小：
 Sans serif font:	Settings Window		無襯線字體：
 Clear	WebPositive Window		清除
 The download could not be opened.	Download Window		無法開啟下載的內容。
-Cookies for %s	Cookie Manager		%s 的 Cookie
 Close	Download Window		關閉
 %s - Search term	Settings Window		%s - 搜尋詞
 Old name: %s	BookmarkBar		原名稱：%s
-Expiration	Cookie Manager		到期
 Reload	WebPositive Window		重新載入
 Download finished	Download Window		下載完成
-Cookie manager	WebPositive Window		Cookie 管理器
 Username:	Authentication Panel		使用者名稱：
 Hide password text	Authentication Panel		隱藏密碼文字
 OK	Authentication Panel		確認
-Name	Cookie Manager		名稱
 Remove finished	Download Window		移除完成
 Earlier	WebPositive Window		早些時候
 Edit	WebPositive Window		編輯
@@ -78,7 +69,6 @@ Download aborted	Download Window		下載已中止
 Number of days to keep links in History menu:	Settings Window		在「歷史記錄」功能表中保留鏈結的天數：
 Password:	Authentication Panel		密碼：
 Forward	WebPositive Window		向前
-Clear	Console Window		清除
 Cut	URL Bar		剪下
 View	WebPositive Window		查看
 Paste	URL Bar		貼上
@@ -107,7 +97,6 @@ Apply	Settings Window		套用
 There was an error trying to show the Bookmarks folder.\n\nError: %error	WebPositive Window	Don't translate variable %error	嘗試顯示書籤資料夾時發生錯誤。\n\n錯誤: %error
 Revert	Settings Window		恢復
 Copy	WebPositive Window		複製
-{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}	Console Window		{0, plural,one{最後一行已重複 # 次。}other{最後一行已重複 # 次。}}
 Default standard font size:	Settings Window		默認標準字體大小：
 Custom	Settings Window		客製化
 Bookmark this page	WebPositive Window		將此頁加入書籤
@@ -127,11 +116,8 @@ Quit	WebPositive Window		退出
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	尋找前一個出現的搜尋字詞
 Remember username and password for this site	Authentication Panel		記住本網站的使用者名稱和密碼
 (Finish: %date - %duration left)	Download Window		（完成：%date - %duration 剩餘）
-Cookie manager	Cookie Manager		Cookie 管理器
 Show home button	Settings Window		顯示首頁按鍵
 Start new session	Settings Window		開始新工作階段
-The cookie jar is empty!	Cookie Manager		cookie罐是空的！
-Value	Cookie Manager		值
 Remove missing	Download Window		移除缺失的
 Paste	WebPositive Window		貼上
 Double-click or middle-click to open new tab.	Tab Manager		雙擊或中鍵點選開啟新分頁。
@@ -141,10 +127,8 @@ OK	WebPositive Window		確認
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% 的 %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		將頁面存储為…
 Zoom text only	WebPositive Window		僅縮放文本
-Page source error	WebPositive Window		頁面來源錯誤
 Auto-hide mouse pointer	Settings Window		自動隱藏滑鼠指針
 Requesting %url	WebPositive Window		正在請求 %url
-Flags	Cookie Manager		旗幟
 Window	WebPositive Window		視窗
 Proxy server address:	Settings Window		代理伺服器地址：
 Search page:	Settings Window		搜尋頁：
@@ -156,7 +140,6 @@ The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate
 OK	BookmarkBar		OK
 Start up:	Settings Window		啟動：
 Confirmation	WebPositive Window		確認
-Session cookie	Cookie Manager		工作階段cookie
 New name:	BookmarkBar		新名字：
 No SSE2 support	WebPositive		不支援 SSE2
 Open all	WebPositive Window		開啓全部
@@ -165,7 +148,6 @@ Downloads	Download Window		下載
 Open blank page	Settings Window		開啓空白頁
 Clear history	WebPositive Window		清除歷史記錄
 Cancel	WebPositive Window		取消
-Script console	Console Window		腳本控制台
 Copy	URL Bar		複製
 Open in new tab	BookmarkBar		在新選項卡中開啟
 Open start page	Settings Window		開啟起始頁

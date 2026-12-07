@@ -38,10 +38,11 @@
 #include <Locale.h>
 #include <Path.h>
 #include <Screen.h>
-#include <UrlContext.h>
+#include <Url.h>
 #include <debugger.h>
 
 #include <stdio.h>
+#include <stdlib.h>
 
 #include "BrowserWindow.h"
 #include "BrowsingHistory.h"
@@ -49,9 +50,6 @@
 #include "SettingsKeys.h"
 #include "SettingsMessage.h"
 #include "SettingsWindow.h"
-#include "ConsoleWindow.h"
-#include "CookieWindow.h"
-#include "NetworkCookieJar.h"
 #include "WebKitInfo.h"
 #include "WebPage.h"
 #include "WebSettings.h"
@@ -62,9 +60,40 @@
 #undef B_TRANSLATION_CONTEXT
 #define B_TRANSLATION_CONTEXT "WebPositive"
 
-const char* kApplicationSignature = "application/x-vnd.RenkuOS-NetNegative";
-const char* kApplicationName = B_TRANSLATE_SYSTEM_NAME("NetNegative");
+const char* kApplicationSignature = "application/x-vnd.RenkuOS-Kite";
+const char* kApplicationName = B_TRANSLATE_SYSTEM_NAME("Kite");
 static const uint32 PRELOAD_BROWSING_HISTORY = 'plbh';
+
+
+/*!	Kite was named NetNegative. Once, before anything reads the settings,
+	copy ~/config/settings/NetNegative to ~/config/settings/Kite with its
+	attributes (bookmarks keep their URLs there). The old directory is never
+	touched. The copy goes to a temporary name first, so an interrupted copy
+	is redone on the next start instead of leaving a half profile.
+*/
+static void
+MigrateNetNegativeSettings()
+{
+	BPath settings;
+	if (find_directory(B_USER_SETTINGS_DIRECTORY, &settings) != B_OK)
+		return;
+	BPath oldPath(settings.Path(), "NetNegative");
+	BPath newPath(settings.Path(), kApplicationName);
+	BString tmpPath(newPath.Path());
+	tmpPath << ".migrating";
+	if (BEntry(newPath.Path()).Exists()
+		|| !BEntry(oldPath.Path()).IsDirectory())
+		return;
+
+	BString command;
+	command.SetToFormat("rm -rf \"%s\" && copyattr -d -r \"%s\" \"%s\"",
+		tmpPath.String(), oldPath.Path(), tmpPath.String());
+	if (system(command.String()) != 0
+		|| rename(tmpPath.String(), newPath.Path()) != 0) {
+		fprintf(stderr, "Could not copy the settings in %s to %s\n",
+			oldPath.Path(), newPath.Path());
+	}
+}
 
 
 BrowserApp::BrowserApp()
@@ -75,13 +104,9 @@ BrowserApp::BrowserApp()
 	fLaunchRefsMessage(0),
 	fInitialized(false),
 	fSettings(NULL),
-	fCookies(NULL),
 	fSession(NULL),
-	fContext(NULL),
 	fDownloadWindow(NULL),
-	fSettingsWindow(NULL),
-	fConsoleWindow(NULL),
-	fCookieWindow(NULL)
+	fSettingsWindow(NULL)
 {
 #ifdef __i386__
 	// First let's check SSE2 is available
@@ -92,31 +117,14 @@ BrowserApp::BrowserApp()
 		BString text(B_TRANSLATE("Your CPU is "
 			"too old and does not support the SSE2 extensions, without which "
 			"%appname% cannot run. We recommend installing NetSurf instead."));
-		text.ReplaceFirst("%appname%", B_TRANSLATE_SYSTEM_NAME("NetNegative"));
+		text.ReplaceFirst("%appname%", B_TRANSLATE_SYSTEM_NAME("Kite"));
 		BAlert alert(B_TRANSLATE("No SSE2 support"), text, B_TRANSLATE("Darn!"));
 		alert.Go();
 		exit(-1);
 	}
 #endif
 
-	BString cookieStorePath = kApplicationName;
-	cookieStorePath << "/Cookies";
-	fCookies = new SettingsMessage(B_USER_SETTINGS_DIRECTORY,
-		cookieStorePath.String());
-	fContext = new BPrivate::Network::BUrlContext();
-	if (fCookies->InitCheck() == B_OK) {
-		BMessage cookieArchive = fCookies->GetValue("cookies", cookieArchive);
-		fContext->SetCookieJar(
-			BPrivate::Network::BNetworkCookieJar(&cookieArchive));
-	}
-
-	BPath curlCookies;
-	if (find_directory(B_USER_SETTINGS_DIRECTORY, &curlCookies) == B_OK
-		&& curlCookies.Append(kApplicationName) == B_OK
-		&& curlCookies.Append("cookie.jar.db") == B_OK) {
-
-		setenv("CURL_COOKIE_JAR_PATH", curlCookies.Path(), 0);
-	}
+	MigrateNetNegativeSettings();
 
 	BString sessionStorePath = kApplicationName;
 	sessionStorePath << "/Session";
@@ -129,7 +137,6 @@ BrowserApp::~BrowserApp()
 {
 	delete fLaunchRefsMessage;
 	delete fSettings;
-	delete fCookies;
 	delete fSession;
 }
 
@@ -212,16 +219,19 @@ BrowserApp::ReadyToRun()
 	fSettings = new SettingsMessage(B_USER_SETTINGS_DIRECTORY,
 		mainSettingsPath.String());
 
+	// Move profiles that kept an old default start page to the shipped welcome page: the LoaderPages one
+	// was never installed, and the NetNegative one went away with the rename to Kite.
+	const char* startPage = fSettings->GetValue(kSettingsKeyStartPageURL, kDefaultStartPageURL);
+	if (strcmp(startPage, "file:///boot/home/config/settings/NetNegative/LoaderPages/Welcome") == 0
+		|| strcmp(startPage, "file:///boot/system/data/NetNegative/Welcome.html") == 0)
+		fSettings->SetValue(kSettingsKeyStartPageURL, kDefaultStartPageURL);
+
 	fLastWindowFrame = fSettings->GetValue("window frame", fLastWindowFrame);
 	BRect defaultDownloadWindowFrame(-10, -10, 365, 265);
 	BRect downloadWindowFrame = fSettings->GetValue("downloads window frame",
 		defaultDownloadWindowFrame);
 	BRect settingsWindowFrame = fSettings->GetValue("settings window frame",
 		BRect());
-	BRect consoleWindowFrame = fSettings->GetValue("console window frame",
-		BRect(50, 50, 400, 300));
-	BRect cookieWindowFrame = fSettings->GetValue("cookie window frame",
-		BRect(50, 50, 400, 300));
 	bool showDownloads = fSettings->GetValue("show downloads", false);
 
 	fDownloadWindow = new DownloadWindow(downloadWindowFrame, showDownloads,
@@ -242,9 +252,6 @@ BrowserApp::ReadyToRun()
 	fSettingsWindow = new SettingsWindow(settingsWindowFrame, fSettings);
 
 	BWebPage::SetDownloadListener(BMessenger(fDownloadWindow));
-
-	fConsoleWindow = new ConsoleWindow(consoleWindowFrame);
-	fCookieWindow = new CookieWindow(cookieWindowFrame, fContext->GetCookieJar());
 
 	fInitialized = true;
 
@@ -274,7 +281,7 @@ BrowserApp::ReadyToRun()
 				BString url;
 				if (archivedWindow.FindString("tab", 0, &url) == B_OK) {
 					BrowserWindow* window = new(std::nothrow) BrowserWindow(frame, fSettings, url,
-						fContext, INTERFACE_ELEMENT_ALL, NULL, workspaces);
+						INTERFACE_ELEMENT_ALL, NULL, workspaces);
 
 					if (window != NULL) {
 						window->Show();
@@ -357,15 +364,6 @@ BrowserApp::MessageReceived(BMessage* message)
 	case SHOW_SETTINGS_WINDOW:
 		_ShowWindow(message, fSettingsWindow);
 		break;
-	case SHOW_CONSOLE_WINDOW:
-		_ShowWindow(message, fConsoleWindow);
-		break;
-	case SHOW_COOKIE_WINDOW:
-		_ShowWindow(message, fCookieWindow);
-		break;
-	case ADD_CONSOLE_MESSAGE:
-		fConsoleWindow->PostMessage(message);
-		break;
 
 	default:
 		BApplication::MessageReceived(message);
@@ -393,7 +391,7 @@ BrowserApp::QuitRequested()
 	if (fDownloadWindow->DownloadsInProgress()) {
 		BString text(B_TRANSLATE("There are still downloads in progress, do you really "
 			"want to quit %appname% now?"));
-		text.ReplaceFirst("%appname%", B_TRANSLATE_SYSTEM_NAME("NetNegative"));
+		text.ReplaceFirst("%appname%", B_TRANSLATE_SYSTEM_NAME("Kite"));
 		BAlert* alert = new BAlert(B_TRANSLATE("Downloads in progress"), text,
 			B_TRANSLATE("Quit"), B_TRANSLATE("Continue downloads"));
 		int32 choice = alert->Go();
@@ -463,20 +461,6 @@ BrowserApp::QuitRequested()
 		fSettings->SetValue("settings window frame", fSettingsWindow->Frame());
 		fSettingsWindow->Unlock();
 	}
-	if (fConsoleWindow->Lock()) {
-		fSettings->SetValue("console window frame", fConsoleWindow->Frame());
-		fConsoleWindow->Unlock();
-	}
-	if (fCookieWindow->Lock()) {
-		fSettings->SetValue("cookie window frame", fCookieWindow->Frame());
-		fCookieWindow->Unlock();
-	}
-
-	BMessage cookieArchive;
-	BPrivate::Network::BNetworkCookieJar& cookieJar = fContext->GetCookieJar();
-	cookieJar.PurgeForExit();
-	if (cookieJar.Archive(&cookieArchive) == B_OK)
-		fCookies->SetValue("cookies", cookieArchive);
 
 	return true;
 }
@@ -605,7 +589,7 @@ BrowserApp::_CreateNewWindow(const BString& url, bool fullscreen)
 		fLastWindowFrame.OffsetTo(50, 50);
 
 	BrowserWindow* window = new BrowserWindow(fLastWindowFrame, fSettings,
-		url, fContext);
+		url);
 	if (fullscreen)
 		window->ToggleFullscreen();
 	window->Show();

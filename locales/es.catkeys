@@ -1,7 +1,6 @@
-1	spanish; castilian	x-vnd.RenkuOS-NetNegative	2514794862
+1	spanish; castilian	x-vnd.RenkuOS-Kite	423107669
 Authentication required	Authentication Panel		Autenticación requerida
 Previous	WebPositive Window		Anterior
-Copy	Console Window		Copiar
 (Finish: %date)	Download Window		(Finaliza: %date)
 Open bookmarks confirmation	WebPositive Window		Confirmación para abrir marcadores
 Delete	BookmarkBar		Eliminar
@@ -9,15 +8,12 @@ Download folder:	Settings Window		Carpeta de descargas:
 Close window	WebPositive Window		Cerrar ventana
 Rename	BookmarkBar		Renombrar
 Find:	WebPositive Window		Buscar:
-Script console	WebPositive Window		Consola de scripts
 There was an error setting up the bookmark.	WebPositive Window		Ha ocurrido un error al configurar el marcador.
 Fonts	Settings Window		Tipos de letra
-Path	Cookie Manager		Ruta
 Bookmarks	WebPositive Window		Marcadores
 Use proxy server to connect to the internet	Settings Window		Usar un servidor proxy para conectarse a internet
 %url finished	WebPositive Window	Loading URL finished. Don't translate variable %url.	%url terminado
 Auto-hide interface in full screen mode	Settings Window		Ocultar automáticamente la interfaz en modo de pantalla completa
-Delete	Cookie Manager		Eliminar
 There was an error retrieving the bookmark folder.\n\nError: %error	WebPositive Window	Don't translate the variable %error	Hubo un error al obtener la carpeta de marcadores.\n\nError: %error
 (Finish: %date - Over %duration left)	Download Window		(Finalizado: %date - Más de %duration restante)
 Open containing folder	Download Window		Abrir carpeta
@@ -36,7 +32,6 @@ Resume prior session	Settings Window		Continuar con sesión anterior
 Match case	WebPositive Window		Coincidir mayúsculas y minúsculas
 Proxy password:	Settings Window		Contraseña del proxy:
 Size:	Font Selection view		Tamaño:
-Page source	WebPositive Window		Código fuente de la página
 Proxy server port:	Settings Window		Puerto del servidor proxy:
 Error opening downloads folder	Download Window		Error al abrir la carpeta de descargas
 Show bookmark bar	WebPositive Window		Mostrar barra de marcadores
@@ -54,17 +49,13 @@ Default fixed font size:	Settings Window		Tamaño de fuente monoespaciada por de
 Sans serif font:	Settings Window		Tipo de letra Sans serif:
 Clear	WebPositive Window		Limpiar
 The download could not be opened.	Download Window		No se pudo abrir la descarga.
-Cookies for %s	Cookie Manager		Cookies para %s
 Close	Download Window		Cerrar
 %s - Search term	Settings Window		%s - Término de búsqueda
-Expiration	Cookie Manager		Caducidad
 Reload	WebPositive Window		Recargar
 Download finished	Download Window		Descarga finalizada
-Cookie manager	WebPositive Window		Gestor de cookies
 Username:	Authentication Panel		Nombre de usuario:
 Hide password text	Authentication Panel		Ocultar contraseña
 OK	Authentication Panel		Aceptar
-Name	Cookie Manager		Nombre
 Remove finished	Download Window		Limpiar terminados
 Earlier	WebPositive Window		Anterior
 Edit	WebPositive Window		Editar
@@ -75,7 +66,6 @@ Download aborted	Download Window		Descarga cancelada
 Number of days to keep links in History menu:	Settings Window		Cantidad de días a mantener el enlace en el menú Historial:
 Password:	Authentication Panel		Contraseña:
 Forward	WebPositive Window		Siguiente
-Clear	Console Window		Limpiar
 Cut	URL Bar		Cortar
 View	WebPositive Window		Ver
 Paste	URL Bar		Pegar
@@ -103,7 +93,6 @@ Apply	Settings Window		Aplicar
 There was an error trying to show the Bookmarks folder.\n\nError: %error	WebPositive Window	Don't translate variable %error	Hubo un error al intentar mostrar la carpeta de Marcadores.\n\nError: %error
 Revert	Settings Window		Revertir
 Copy	WebPositive Window		Copiar
-{0, plural,one{Last line repeated # time.}other{Last line repeated # times.}}	Console Window		{0, plural,one{La última línea se repitió # vez.}other{La última línea se repitió # veces.}}
 Default standard font size:	Settings Window		Tamaño de texto predeterminado:
 Custom	Settings Window		Personalizado
 Bookmark this page	WebPositive Window		Agregar esta página a marcadores
@@ -123,11 +112,8 @@ Quit	WebPositive Window		Salir
 Find previous occurrence of search terms	WebPositive Window	find bar previous button tooltip	Buscar la coincidencia anterior de los términos de búsqueda
 Remember username and password for this site	Authentication Panel		Recordar nombre de usuario y contraseña para este sitio
 (Finish: %date - %duration left)	Download Window		(Finalizado: %date - %duration restante)
-Cookie manager	Cookie Manager		Gestor de cookies
 Show home button	Settings Window		Mostrar botón de inicio
 Start new session	Settings Window		Comenzar nueva sesión
-The cookie jar is empty!	Cookie Manager		¡El contenedor de cookies está vacío!
-Value	Cookie Manager		Valor
 Remove missing	Download Window		Quitar elementos faltantes
 Paste	WebPositive Window		Pegar
 Double-click or middle-click to open new tab.	Tab Manager		Doble clic o clic medio para abrir una nueva pestaña.
@@ -137,10 +123,8 @@ OK	WebPositive Window		Aceptar
 (%currentSize% of %expectedSize%, %rate%/s)	Download Window		(%currentSize% de %expectedSize%, %rate%/s)
 Save page as…	WebPositive Window		Guardar página como…
 Zoom text only	WebPositive Window		Zoom en el texto únicamente
-Page source error	WebPositive Window		Error del código fuente
 Auto-hide mouse pointer	Settings Window		Ocultar automáticamente el puntero del mouse
 Requesting %url	WebPositive Window		Solicitando %url
-Flags	Cookie Manager		Opciones
 Window	WebPositive Window		Ventana
 Proxy server address:	Settings Window		Dirección del servidor proxy:
 Search page:	Settings Window		Página de búsqueda:
@@ -152,7 +136,6 @@ The quick brown fox jumps over the lazy dog.	Font Selection view	Don't translate
 OK	BookmarkBar		Aceptar
 Start up:	Settings Window		Iniciar:
 Confirmation	WebPositive Window		Confirmación
-Session cookie	Cookie Manager		Cookie de sesión
 No SSE2 support	WebPositive		No tiene soporte de SSE2
 Open all	WebPositive Window		Abrir todos
 Cut	WebPositive Window		Cortar
@@ -160,7 +143,6 @@ Downloads	Download Window		Descargas
 Open blank page	Settings Window		Abrir página en blanco
 Clear history	WebPositive Window		Borrar historial
 Cancel	WebPositive Window		Cancelar
-Script console	Console Window		Consola de scripts
 Copy	URL Bar		Copiar
 Open in new tab	BookmarkBar		Abrir en una nueva pestaña
 Open start page	Settings Window		Abrir página de inicio
