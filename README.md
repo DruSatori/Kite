@@ -4,7 +4,7 @@ Kite is the RenkuOS web browser built on WebKit2, the multi-process WebKit of th
 
 Kite is designed for RenkuOS first. It installs next to the legacy WebPositive and never replaces it: it has its own signature (`application/x-vnd.RenkuOS-Kite`), its own settings directory (`~/config/settings/Kite`) and its own Deskbar entry, so both browsers can run at the same time.
 
-It is not a new browser engine or toolkit, and not a port of the WebKit tree: the WebKit changes ship in the `haikuwebkit2` package, built from the RenkuOSPorts recipe and its patchset. Kite only consumes that package's headers and libraries.
+It is not a new browser engine or toolkit, and not a port of the WebKit tree: the WebKit work lives in [DruSatori/RenkuWebKit](https://github.com/DruSatori/RenkuWebKit) and ships in the `haikuwebkit2` package, built from the RenkuOSPorts recipe. Kite only consumes that package's headers and libraries.
 
 ## Status
 
