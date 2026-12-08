@@ -37,7 +37,9 @@
 #include <FindDirectory.h>
 #include <Locale.h>
 #include <Path.h>
+#include <PathFinder.h>
 #include <Screen.h>
+#include <StringList.h>
 #include <Url.h>
 #include <debugger.h>
 
@@ -65,14 +67,17 @@ const char* kApplicationName = B_TRANSLATE_SYSTEM_NAME("Kite");
 static const uint32 PRELOAD_BROWSING_HISTORY = 'plbh';
 
 
-/*!	Kite was named NetNegative. Once, before anything reads the settings,
-	copy ~/config/settings/NetNegative to ~/config/settings/Kite with its
-	attributes (bookmarks keep their URLs there). The old directory is never
-	touched. The copy goes to a temporary name first, so an interrupted copy
-	is redone on the next start instead of leaving a half profile.
+/*!	Create ~/config/settings/Kite on the first start, before anything reads
+	the settings. Kite was named NetNegative: if ~/config/settings/NetNegative
+	exists, it is copied. Otherwise the packaged defaults (data/Kite/
+	DefaultSettings: the WebPositive default bookmarks and their LoaderPages)
+	are. The copy keeps the attributes (bookmarks keep their URLs there). An
+	existing Kite directory and the old directory are never touched. The copy
+	goes to a temporary name first, so an interrupted copy is redone on the
+	next start instead of leaving a half profile.
 */
 static void
-MigrateNetNegativeSettings()
+CreateSettingsOnFirstStart()
 {
 	BPath settings;
 	if (find_directory(B_USER_SETTINGS_DIRECTORY, &settings) != B_OK)
@@ -81,17 +86,28 @@ MigrateNetNegativeSettings()
 	BPath newPath(settings.Path(), kApplicationName);
 	BString tmpPath(newPath.Path());
 	tmpPath << ".migrating";
-	if (BEntry(newPath.Path()).Exists()
-		|| !BEntry(oldPath.Path()).IsDirectory())
+	if (BEntry(newPath.Path()).Exists())
 		return;
 
+	BString source(oldPath.Path());
+	BStringList defaults;
+	if (!BEntry(oldPath.Path()).IsDirectory()) {
+		if (BPathFinder::FindPaths(B_FIND_PATH_DATA_DIRECTORY,
+				"Kite/DefaultSettings", B_FIND_PATH_EXISTING_ONLY, defaults) != B_OK
+			|| defaults.IsEmpty())
+			return;
+		source = defaults.StringAt(0);
+	}
+
+	// The packaged copy is read-only; the profile must not be.
 	BString command;
-	command.SetToFormat("rm -rf \"%s\" && copyattr -d -r \"%s\" \"%s\"",
-		tmpPath.String(), oldPath.Path(), tmpPath.String());
+	command.SetToFormat("rm -rf \"%s\" && copyattr -d -r \"%s\" \"%s\""
+		" && chmod -R u+w \"%s\"", tmpPath.String(), source.String(),
+		tmpPath.String(), tmpPath.String());
 	if (system(command.String()) != 0
 		|| rename(tmpPath.String(), newPath.Path()) != 0) {
 		fprintf(stderr, "Could not copy the settings in %s to %s\n",
-			oldPath.Path(), newPath.Path());
+			source.String(), newPath.Path());
 	}
 }
 
@@ -124,7 +140,7 @@ BrowserApp::BrowserApp()
 	}
 #endif
 
-	MigrateNetNegativeSettings();
+	CreateSettingsOnFirstStart();
 
 	BString sessionStorePath = kApplicationName;
 	sessionStorePath << "/Session";

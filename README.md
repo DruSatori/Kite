@@ -50,7 +50,7 @@ Four Tracker headers that WebPositive needs through `IconMenuItem.h` and `NavMen
 objects.*-release/Kite
 ```
 
-Kite keeps its settings, bookmarks, history, downloads list, credentials and the WebKit2 cookie store (`cookie.jar.db`, the persistent storage path given to `BWebSettings`) in `~/config/settings/Kite`. The default start page is `data/Welcome.html`, which the package installs as `/boot/system/data/Kite/Welcome.html`. The default bookmarks that WebPositive gets from the Haiku image are in `data/KiteBookmarks.zip` (a zip with BeOS attributes, which hold the bookmark URLs). Until the package installs them, unpack them once on Haiku:
+Kite keeps its settings, bookmarks, history, downloads list, credentials and the WebKit2 cookie store (`cookie.jar.db`, the persistent storage path given to `BWebSettings`) in `~/config/settings/Kite`. The default start page is `data/Welcome.html`, which the package installs as `/boot/system/data/Kite/Welcome.html`. The default bookmarks are WebPositive's (which it gets from the Haiku image) in `data/KiteBookmarks.zip`, a zip with BeOS attributes, which hold the bookmark URLs; the local ones point to `~/config/settings/Kite/LoaderPages`. The package unpacks it to `/boot/system/data/Kite/DefaultSettings`. On the first start, when there is no `~/config/settings/Kite`, Kite copies `~/config/settings/NetNegative` if it exists, and otherwise `DefaultSettings` (found in any data directory, e.g. `~/config/non-packaged/data/Kite/DefaultSettings`), with their attributes. An existing `~/config/settings/Kite` is never changed. For a build that is not installed from the package, unpack the defaults once on Haiku:
 
 ```
 mkdir -p ~/config/settings/Kite
@@ -81,5 +81,4 @@ The WebPositive sources keep their per-file MIT and BSD notices; new Kite files 
 
 ## TODO
 
-- Install the default bookmarks with the package and copy them on first run.
 - The `haikuwebkit2` package should ship its headers in a `haikuwebkit2_devel` package under `develop/headers/WebKit2`.
