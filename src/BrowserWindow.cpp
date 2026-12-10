@@ -89,6 +89,8 @@
 #include "WebPage.h"
 #include "WebView.h"
 #include "WebViewConstants.h"
+#include "ShieldsButton.h"
+#include "ShieldsManager.h"
 #include "WindowIcon.h"
 
 
@@ -194,7 +196,8 @@ public:
 		fFocusedView(focusedView),
 		fPageIcon(NULL),
 		fURLInputSelectionStart(-1),
-		fURLInputSelectionEnd(-1)
+		fURLInputSelectionEnd(-1),
+		fBlocked(0)
 	{
 	}
 
@@ -253,12 +256,24 @@ public:
 		return fURLInputSelectionEnd;
 	}
 
+	// Requests Shields blocked on the page.
+	void SetBlocked(int32 blocked)
+	{
+		fBlocked = blocked;
+	}
+
+	int32 Blocked() const
+	{
+		return fBlocked;
+	}
+
 private:
 	BView*		fFocusedView;
 	BBitmap*	fPageIcon;
 	BString		fURLInputContents;
 	int32		fURLInputSelectionStart;
 	int32		fURLInputSelectionEnd;
+	int32		fBlocked;
 };
 
 
@@ -526,6 +541,8 @@ BrowserWindow::BrowserWindow(BRect frame, SettingsMessage* appSettings, const BS
 	// URL input group
 	fURLInputGroup = new URLInputGroup(new BMessage(GOTO_URL_BUTTON));
 
+	fShieldsButton = new ShieldsButton();
+
 	// Status Bar
 	fStatusText = new BStringView("status", "");
 	fStatusText->SetAlignment(B_ALIGN_LEFT);
@@ -583,6 +600,7 @@ BrowserWindow::BrowserWindow(BRect frame, SettingsMessage* appSettings, const BS
 			.Add(fStopButton)
 			.Add(fHomeButton)
 			.Add(fURLInputGroup)
+			.Add(fShieldsButton)
 			.SetInsets(kInsetSpacing, kInsetSpacing, kInsetSpacing,
 				kInsetSpacing)
 		)
@@ -1128,6 +1146,36 @@ BrowserWindow::MessageReceived(BMessage* message)
 			break;
 		}
 
+		case CONTENT_BLOCKED:
+		{
+			// Shields blocked one of the page's requests.
+			BWebView* view;
+			if (message->FindPointer("view", (void**)&view) != B_OK
+				|| fTabManager->TabForView(view) < 0)
+				break;
+			PageUserData* userData = static_cast<PageUserData*>(
+				view->GetUserData());
+			if (userData == NULL) {
+				userData = new PageUserData(NULL);
+				view->SetUserData(userData);
+			}
+			userData->SetBlocked(userData->Blocked() + 1);
+			if (view == CurrentWebView())
+				_UpdateShieldsButton();
+			break;
+		}
+
+		case SHIELDS_SET_SITE_OFF:
+			if (ShieldsManager* shields = ShieldsManager::Default()) {
+				shields->SetOff(message->GetString("site", ""),
+					message->GetBool("off", false));
+				_UpdateShieldsButton();
+				// It applies from the site's next page on.
+				if (CurrentWebView() != NULL)
+					CurrentWebView()->Reload();
+			}
+			break;
+
 		case SHOW_DOWNLOAD_WINDOW:
 		case SHOW_SETTINGS_WINDOW:
 			message->AddUInt32("workspaces", Workspaces());
@@ -1418,6 +1466,7 @@ BrowserWindow::SetCurrentWebView(BWebView* webView)
 		}
 
 		fURLInputGroup->LockURLInput(state);
+		_UpdateShieldsButton();
 			// Restore the state
 
 		// Trigger update of the interface to the new page, by requesting
@@ -1587,6 +1636,12 @@ BrowserWindow::LoadNegotiating(const BString& url, BWebView* view)
 
 	fURLInputGroup->SetText(url.String());
 
+	// A new page: nothing blocked on it yet.
+	PageUserData* pageData = static_cast<PageUserData*>(view->GetUserData());
+	if (pageData != NULL)
+		pageData->SetBlocked(0);
+	_UpdateShieldsButton();
+
 	BString status(B_TRANSLATE("Requesting %url"));
 	status.ReplaceFirst("%url", url);
 	view->WebPage()->SetStatusMessage(status);
@@ -1601,6 +1656,7 @@ BrowserWindow::LoadCommitted(const BString& url, BWebView* view)
 
 	// This hook is invoked when the load is committed.
 	fURLInputGroup->SetText(url.String());
+	_UpdateShieldsButton();
 
 	BString status(B_TRANSLATE("Loading %url"));
 	status.ReplaceFirst("%url", url);
@@ -1947,6 +2003,20 @@ BrowserWindow::_ShutdownTab(int32 index)
 		webView->Shutdown();
 	else
 		delete view;
+}
+
+
+void
+BrowserWindow::_UpdateShieldsButton()
+{
+	BWebView* view = CurrentWebView();
+	if (view == NULL) {
+		fShieldsButton->SetPage(BString(), 0);
+		return;
+	}
+	PageUserData* userData = static_cast<PageUserData*>(view->GetUserData());
+	fShieldsButton->SetPage(view->MainFrameURL(),
+		userData != NULL ? userData->Blocked() : 0);
 }
 
 

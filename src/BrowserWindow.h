@@ -52,6 +52,7 @@ class BWebView;
 
 class BookmarkBar;
 class SettingsMessage;
+class ShieldsButton;
 class TabManager;
 class URLInputGroup;
 
@@ -168,6 +169,7 @@ private:
 
 private:
 			void				_UpdateTitle(const BString &title);
+			void				_UpdateShieldsButton();
 			void				_UpdateTabGroupVisibility();
 			bool				_TabGroupShouldBeVisible() const;
 			void				_ShutdownTab(int32 index);
@@ -238,6 +240,7 @@ private:
 			BIconButton*		fStopButton;
 			BIconButton*		fHomeButton;
 			URLInputGroup*		fURLInputGroup;
+			ShieldsButton*		fShieldsButton;
 			BStringView*		fStatusText;
 			BStatusBar*			fLoadingProgressBar;
 

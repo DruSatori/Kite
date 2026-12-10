@@ -16,6 +16,7 @@ class BMenuField;
 class BMenuItem;
 class BSeparatorItem;
 class BSpinner;
+class BTabView;
 class BTextControl;
 class FontSelectionView;
 class SettingsMessage;
@@ -60,6 +61,7 @@ private:
 
 private:
 			SettingsMessage*	fSettings;
+			BTabView*			fTabView;
 
 			BTextControl*		fStartPageControl;
 			BTextControl*		fSearchPageControl;
