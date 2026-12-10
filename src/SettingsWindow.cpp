@@ -35,6 +35,7 @@
 #include "BrowserWindow.h"
 #include "FontSelectionView.h"
 #include "SettingsKeys.h"
+#include "ShieldsSettingsView.h"
 #include "WebSettings.h"
 
 
@@ -101,6 +102,7 @@ SettingsWindow::SettingsWindow(BRect frame, SettingsMessage* settings)
 
 	BTabView* tabView = new BTabView("settings pages", B_WIDTH_FROM_LABEL);
 	tabView->SetBorder(B_NO_BORDER);
+	fTabView = tabView;
 
 	BLayoutBuilder::Group<>(this, B_VERTICAL, 0)
 		.SetInsets(0, B_USE_DEFAULT_SPACING, 0, B_USE_WINDOW_SPACING)
@@ -117,6 +119,7 @@ SettingsWindow::SettingsWindow(BRect frame, SettingsMessage* settings)
 	tabView->AddTab(_CreateGeneralPage(spacing));
 	tabView->AddTab(_CreateFontsPage(spacing));
 	tabView->AddTab(_CreateProxyPage(spacing));
+	tabView->AddTab(new ShieldsSettingsView(spacing));
 
 	_SetupFontSelectionView(fStandardFontView,
 		new BMessage(MSG_STANDARD_FONT_CHANGED));
@@ -167,6 +170,17 @@ SettingsWindow::MessageReceived(BMessage* message)
 			fSansSerifFontView->MessageReceived(message);
 			fFixedFontView->MessageReceived(message);
 			break;
+		case SHOW_SETTINGS_WINDOW:
+		{
+			// Show the page asked for ("page": "shields" is the only one)
+			if (strcmp(message->GetString("page", ""), "shields") == 0) {
+				for (int32 i = 0; i < fTabView->CountTabs(); i++) {
+					if (dynamic_cast<ShieldsSettingsView*>(fTabView->ViewForTab(i)))
+						fTabView->Select(i);
+				}
+			}
+			break;
+		}
 		case MSG_APPLY:
 			_ApplySettings();
 			break;
