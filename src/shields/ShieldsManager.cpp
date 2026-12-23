@@ -18,6 +18,11 @@
 #include <Url.h>
 #include <WebPage.h>
 
+// netservices2's ExclusiveBorrow.h uses an unqualified nullptr_t, which only
+// GCC's <stddef.h> puts in the global namespace; clang needs it declared.
+#include <cstddef>
+using std::nullptr_t;
+
 #include <HttpRequest.h>
 #include <HttpResult.h>
 #include <HttpSession.h>
