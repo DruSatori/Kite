@@ -106,6 +106,7 @@ enum {
 	GOTO_URL									= 'goul',
 	GOTO_URL_BUTTON								= 'gobt',
 	RELOAD										= 'reld',
+	RELOAD_CRASHED_PAGE							= 'rlcp',
 	SHOW_HIDE_BOOKMARK_BAR						= 'shbb',
 	CLEAR_HISTORY								= 'clhs',
 
@@ -259,6 +260,96 @@ private:
 	BString		fURLInputContents;
 	int32		fURLInputSelectionStart;
 	int32		fURLInputSelectionEnd;
+};
+
+
+static const char* kCrashedPageViewName = "crashed page";
+
+
+/*!	Covers a BWebView whose WebProcess ended (WEB_PROCESS_TERMINATED) until
+	the next load commits. It is a child of the web view, so it goes with
+	the view's tab and size, and it remembers what its Reload button loads.
+*/
+class CrashedPageView : public BView {
+public:
+	CrashedPageView(BRect frame, BMessage* reloadMessage)
+		:
+		BView(frame, kCrashedPageViewName, B_FOLLOW_ALL, B_WILL_DRAW),
+		fReloadable(false)
+	{
+		SetViewUIColor(B_PANEL_BACKGROUND_COLOR);
+
+		fMessageView = new BStringView("message", "");
+		BFont font(be_bold_font);
+		font.SetSize(font.Size() * 1.5);
+		fMessageView->SetFont(&font);
+		fURLView = new BStringView("url", "");
+		fURLView->SetTruncation(B_TRUNCATE_MIDDLE);
+		fReloadButton = new BButton("reload", B_TRANSLATE("Reload"),
+			reloadMessage);
+
+		BLayoutBuilder::Group<>(this, B_VERTICAL, B_USE_DEFAULT_SPACING)
+			.SetInsets(B_USE_WINDOW_INSETS)
+			.AddGlue()
+			.AddGroup(B_HORIZONTAL)
+				.AddGlue()
+				.Add(fMessageView)
+				.AddGlue()
+			.End()
+			.AddGroup(B_HORIZONTAL)
+				.AddGlue()
+				.Add(fURLView)
+				.AddGlue()
+			.End()
+			.AddGroup(B_HORIZONTAL)
+				.AddGlue()
+				.Add(fReloadButton)
+				.AddGlue()
+			.End()
+			.AddGlue();
+	}
+
+	virtual void AttachedToWindow()
+	{
+		BView::AttachedToWindow();
+		fReloadButton->SetTarget(Window());
+	}
+
+	void SetTo(int32 reason, const BString& url, bool reloadable)
+	{
+		switch (reason) {
+			case WEB_PROCESS_CRASHED:
+				fMessageView->SetText(B_TRANSLATE("This page crashed."));
+				break;
+			case WEB_PROCESS_EXCEEDED_MEMORY_LIMIT:
+				fMessageView->SetText(B_TRANSLATE(
+					"This page was closed because it used too much memory."));
+				break;
+			default:
+				fMessageView->SetText(B_TRANSLATE("This page was closed."));
+				break;
+		}
+		fURLView->SetText(url.String());
+		fURL = url;
+		fReloadable = reloadable;
+		fReloadButton->SetEnabled(reloadable || !url.IsEmpty());
+	}
+
+	//! Reloads the page that ended, like a browser's "Reload" after a crash.
+	void Reload(BWebView* webView)
+	{
+		if (fReloadable)
+			webView->Reload();
+		else if (!fURL.IsEmpty())
+			webView->LoadURL(fURL.String());
+	}
+
+private:
+	BStringView*	fMessageView;
+	BStringView*	fURLView;
+	BButton*		fReloadButton;
+	BString			fURL;
+	bool			fReloadable;
 };
 
 
@@ -823,8 +914,27 @@ BrowserWindow::MessageReceived(BMessage* message)
 			break;
 
 		case RELOAD:
-			CurrentWebView()->Reload();
+			if (!_ReloadCrashedPage(CurrentWebView()))
+				CurrentWebView()->Reload();
 			break;
+
+		case RELOAD_CRASHED_PAGE:
+		{
+			BWebView* view;
+			if (message->FindPointer("view", (void**)&view) == B_OK
+				&& fTabManager->HasView(view)) {
+				_ReloadCrashedPage(view);
+			}
+			break;
+		}
+
+		case WEB_PROCESS_TERMINATED:
+		{
+			BWebView* view;
+			if (message->FindPointer("view", (void**)&view) == B_OK)
+				_PageProcessTerminated(view, message);
+			break;
+		}
 
 		case SHOW_HIDE_BOOKMARK_BAR:
 			_ShowBookmarkBar(fBookmarkBar->IsHidden());
@@ -1596,6 +1706,16 @@ BrowserWindow::LoadNegotiating(const BString& url, BWebView* view)
 void
 BrowserWindow::LoadCommitted(const BString& url, BWebView* view)
 {
+	// A page loaded again after its WebProcess ended: drop the crash view
+	// and the tab's "crashed" label (TitleChanged() sets the new title).
+	if (BView* crashView = view->FindView(kCrashedPageViewName)) {
+		crashView->RemoveSelf();
+		delete crashView;
+		int32 tabIndex = fTabManager->TabForView(view);
+		if (tabIndex >= 0)
+			fTabManager->SetTabLabel(tabIndex, url);
+	}
+
 	if (view != CurrentWebView())
 		return;
 
@@ -1702,6 +1822,11 @@ BrowserWindow::TitleChanged(const BString& title, BWebView* view)
 {
 	int32 tabIndex = fTabManager->TabForView(view);
 	if (tabIndex < 0)
+		return;
+
+	// The page's title is reset (to empty) when its WebProcess ends, and
+	// that may arrive after WEB_PROCESS_TERMINATED: keep the "crashed" label.
+	if (title.IsEmpty() && view->FindView(kCrashedPageViewName) != NULL)
 		return;
 
 	fTabManager->SetTabLabel(tabIndex, title);
@@ -2287,6 +2412,56 @@ BrowserWindow::_SetPageIcon(BWebView* view, const BBitmap* icon)
 	fTabManager->SetTabIcon(view, userData->PageIcon());
 	if (view == CurrentWebView())
 		fURLInputGroup->SetPageIcon(icon);
+}
+
+
+/*!	Shows the "page crashed" view over \a view and marks its tab. WebKit may
+	reload the page once by itself; a commit then removes the view again
+	(LoadCommitted()). Nothing reloads automatically from here.
+*/
+void
+BrowserWindow::_PageProcessTerminated(BWebView* view, const BMessage* message)
+{
+	int32 tabIndex = fTabManager->TabForView(view);
+	if (tabIndex < 0)
+		return;
+
+	BString url = message->GetString("url", "");
+	CrashedPageView* crashView = dynamic_cast<CrashedPageView*>(
+		view->FindView(kCrashedPageViewName));
+	if (crashView == NULL) {
+		BMessage* reload = new BMessage(RELOAD_CRASHED_PAGE);
+		reload->AddPointer("view", view);
+		crashView = new CrashedPageView(view->Bounds(), reload);
+		view->AddChild(crashView);
+	}
+	crashView->SetTo(message->GetInt32("reason", WEB_PROCESS_CRASHED), url,
+		message->GetBool("reloadable", false));
+
+	BString title = message->GetString("title", "");
+	if (title.IsEmpty())
+		title = url;
+	BString label(B_TRANSLATE_COMMENT("%title (crashed)", "Tab label of a "
+		"page whose process crashed. Don't translate variable %title."));
+	label.ReplaceFirst("%title", title);
+	fTabManager->SetTabLabel(tabIndex, label);
+	if (view == CurrentWebView())
+		_UpdateTitle(label);
+}
+
+
+/*!	Reloads \a view if it shows the "page crashed" view.
+	\return \c false if it does not.
+*/
+bool
+BrowserWindow::_ReloadCrashedPage(BWebView* view)
+{
+	CrashedPageView* crashView = dynamic_cast<CrashedPageView*>(
+		view->FindView(kCrashedPageViewName));
+	if (crashView == NULL)
+		return false;
+	crashView->Reload(view);
+	return true;
 }
 
 

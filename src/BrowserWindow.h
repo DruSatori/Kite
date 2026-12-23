@@ -194,6 +194,9 @@ private:
 			void				_SetPageIcon(BWebView* view,
 									const BBitmap* icon);
 
+			void				_PageProcessTerminated(BWebView* view,
+									const BMessage* message);
+			bool				_ReloadCrashedPage(BWebView* view);
 			void				_UpdateHistoryMenu();
 			void				_UpdateClipboardItems();
 
