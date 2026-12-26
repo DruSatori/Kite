@@ -98,3 +98,7 @@ resource(206, "kActionGoStart") #'VICN' array {
 	$"2A2A0A050101302A2A01178402040A060101202A2A0A070103202A2A0A070103"
 	$"0240AAAA0000000000003E0000480000488000"
 };
+
+// Shields' scriptlets (MPL-2.0, see data/shields/scriptlets.js), the page
+// script ShieldsManager adds to the sites the filter lists name.
+resource(500, "shields:scriptlets") #'TEXT' import "data/shields/scriptlets.js";

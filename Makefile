@@ -48,11 +48,15 @@ SRCS = \
 	src/DownloadWindow.cpp \
 	src/SettingsKeys.cpp \
 	src/SettingsWindow.cpp \
-	src/URLInputGroup.cpp
+	src/URLInputGroup.cpp \
+	src/shields/ShieldsButton.cpp \
+	src/shields/ShieldsFilters.cpp \
+	src/shields/ShieldsManager.cpp \
+	src/shields/ShieldsSettingsView.cpp
 
 RDEFS = Kite.rdef
 
-LIBS = WebKit bnetapi columnlistview shared localestub \
+LIBS = WebKit netservices2 bnetapi columnlistview shared localestub \
 	be network tracker translation $(STDCPPLIBS)
 LIBPATHS = $(WEBKIT2_LIBDIR)
 
@@ -63,11 +67,12 @@ SYSTEM_INCLUDE_PATHS = \
 	$(shell findpaths -e B_FIND_PATH_HEADERS_DIRECTORY) \
 	$(shell findpaths -e B_FIND_PATH_HEADERS_DIRECTORY private) \
 	$(shell findpaths -e B_FIND_PATH_HEADERS_DIRECTORY private/interface) \
+	$(shell findpaths -e B_FIND_PATH_HEADERS_DIRECTORY private/netservices2) \
 	$(shell findpaths -e B_FIND_PATH_HEADERS_DIRECTORY private/shared) \
 	$(shell findpaths -e B_FIND_PATH_HEADERS_DIRECTORY private/tracker) \
 	src/tracker-compat
 
-LOCAL_INCLUDE_PATHS = src src/autocompletion src/support src/tabview
+LOCAL_INCLUDE_PATHS = src src/autocompletion src/support src/tabview src/shields
 
 LOCALES = be ca cs da de el eo es fi fr fur hr hu id it ja ko lt nb nl pl pt \
 	pt_BR ro ru sk sv th tr uk zh_Hans zh_Hant

@@ -57,6 +57,19 @@ mkdir -p ~/config/settings/Kite
 unzip -o data/KiteBookmarks.zip -d ~/config/settings/Kite
 ```
 
+## Shields
+
+Shields blocks ads and trackers with the EasyList, EasyPrivacy and uBlock filters lists, hides leftover ad boxes, and runs the lists' scriptlets, small page scripts that take ads out of a page's own data before its scripts see it (that is what removes YouTube's ads). It comes from PowerNet's Shields (github.com/idumych/powernet). The shield at the end of the navigation bar counts what was blocked on the page and turns Shields off for a site; the Shields page of the settings turns it off altogether and chooses the lists.
+
+WebKit does the blocking itself. Kite downloads the lists to `~/config/settings/Kite/Shields` (again when they are four days old), turns their filters into WebKit content rule lists (the JSON of Safari's content blockers) and page scripts, and hands them to `BWebPage::SetContentRuleList()` and `BWebPage::AddUserScript()`, which need a `haikuwebkit2` with content extensions (DruSatori/RenkuWebKit, "[Haiku] Content blockers and user scripts"). WebKit compiles the rule lists once, after each update, and keeps them under the settings folder.
+
+- `src/shields/ShieldsFilters.cpp`: the conversion, portable C++ with no Haiku headers. `make -C tests` builds and runs its tests on any host with a C++17 compiler. Filters WebKit can't express (procedural selectors, `$redirect`, `$csp`, regular expressions with `|` or `{n}` ...) are left out and counted.
+- `src/shields/ShieldsManager.cpp`: the lists, their updates, and what is applied to WebKit.
+- `src/shields/ShieldsButton.cpp`, `ShieldsSettingsView.cpp`: the shield and the settings page.
+- `data/shields/scriptlets.js`: the scriptlets' page script, built into the program as a resource.
+
+`tests/shields-convert.cpp`, `tests/check-rules.py` and `tests/webkit-gtk-test.py` check the conversion against real lists with WebKitGTK, which compiles content rule lists and runs user scripts with the same WebCore code.
+
 ## Coexistence with WebPositive
 
 | | WebPositive | Kite |

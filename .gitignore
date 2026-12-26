@@ -31,3 +31,5 @@ GEMINI.md
 .windsurf/
 .aider*
 .mcp.json
+tests/shields-test
+tests/shields-convert

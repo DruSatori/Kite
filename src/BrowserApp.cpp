@@ -50,6 +50,7 @@
 #include "SettingsKeys.h"
 #include "SettingsMessage.h"
 #include "SettingsWindow.h"
+#include "ShieldsManager.h"
 #include "WebKitInfo.h"
 #include "WebPage.h"
 #include "WebSettings.h"
@@ -212,6 +213,7 @@ BrowserApp::ReadyToRun()
 		&& create_directory(path.Path(), 0777) == B_OK) {
 
 		BWebSettings::SetPersistentStoragePath(path.Path());
+		ShieldsManager::Start(path);
 	}
 
 	BString mainSettingsPath(kApplicationName);
@@ -363,6 +365,8 @@ BrowserApp::MessageReceived(BMessage* message)
 		break;
 	case SHOW_SETTINGS_WINDOW:
 		_ShowWindow(message, fSettingsWindow);
+		if (message->HasString("page"))
+			fSettingsWindow->PostMessage(message);
 		break;
 
 	default:

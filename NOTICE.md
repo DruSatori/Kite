@@ -50,3 +50,9 @@ Kite was named NetNegative until December 2026.
 ## WebKit
 
 Kite links against the WebKit2 libraries of the `haikuwebkit2` package (WebKit, under the BSD and LGPL licenses of its components). No WebKit code is in this repository.
+
+## Shields (Mozilla Public License 2.0)
+
+`src/shields/ShieldsFilters.cpp`, `src/shields/ShieldsFilters.h` and `data/shields/scriptlets.js` are under the Mozilla Public License 2.0 (https://mozilla.org/MPL/2.0/), as their headers say. They come from Shields in PowerNet (github.com/idumych/powernet, Copyright 2026 Ian Dumych), whose filter parsing is ported from brave/adblock-rust (MPL-2.0). The MPL applies to those files only; the rest of Kite's Shields code (`src/shields/ShieldsManager.*`, `ShieldsButton.*`, `ShieldsSettingsView.*`) is under the MIT License.
+
+The filter lists are not part of Kite: Shields downloads them at run time from their publishers (EasyList and EasyPrivacy: GPL-3.0 or CC BY-SA 3.0; uBlock filters: GPL-3.0; Peter Lowe's list and Fanboy's Annoyance List, off by default, under their own terms).
