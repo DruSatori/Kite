@@ -2,7 +2,7 @@ resource app_signature "application/x-vnd.RenkuOS-Kite";
 
 resource app_version {
 	major      = 0,
-	middle     = 1,
+	middle     = 2,
 	minor      = 0,
 	variety    = B_APPV_ALPHA,
 	internal   = 0,
