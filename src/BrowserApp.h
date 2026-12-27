@@ -53,6 +53,7 @@ public:
 	virtual	bool				QuitRequested();
 
 private:
+			void				_OpenFirstPages();
 			/*! @param[in,out] _pagesCreated if set, the pointed integer will be incremented by
 			 *                               the number of created pages.
 			*/

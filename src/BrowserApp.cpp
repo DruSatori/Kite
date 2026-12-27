@@ -36,6 +36,7 @@
 #include <Entry.h>
 #include <FindDirectory.h>
 #include <Locale.h>
+#include <MessageRunner.h>
 #include <Path.h>
 #include <Screen.h>
 #include <Url.h>
@@ -64,6 +65,8 @@
 const char* kApplicationSignature = "application/x-vnd.RenkuOS-Kite";
 const char* kApplicationName = B_TRANSLATE_SYSTEM_NAME("Kite");
 static const uint32 PRELOAD_BROWSING_HISTORY = 'plbh';
+// How long the first pages wait for Shields' stored filter lists.
+static const bigtime_t kShieldsReadyTimeout = 3000000;
 
 
 /*!	Kite was named NetNegative. Once, before anything reads the settings,
@@ -213,7 +216,7 @@ BrowserApp::ReadyToRun()
 		&& create_directory(path.Path(), 0777) == B_OK) {
 
 		BWebSettings::SetPersistentStoragePath(path.Path());
-		ShieldsManager::Start(path);
+		ShieldsManager::Start(path, BMessenger(this));
 	}
 
 	BString mainSettingsPath(kApplicationName);
@@ -255,6 +258,21 @@ BrowserApp::ReadyToRun()
 
 	BWebPage::SetDownloadListener(BMessenger(fDownloadWindow));
 
+	if (ShieldsManager::Default() != NULL) {
+		// The first pages wait until Shields blocks (SHIELDS_READY), but
+		// not for long.
+		BMessage timeout(SHIELDS_READY);
+		timeout.AddBool("timed out", true);
+		BMessageRunner::StartSending(this, &timeout, kShieldsReadyTimeout, 1);
+	} else
+		_OpenFirstPages();
+}
+
+
+// The start page, the previous session and the pages Kite was launched with.
+void
+BrowserApp::_OpenFirstPages()
+{
 	fInitialized = true;
 
 	int32 pagesCreated = 0;
@@ -320,12 +338,24 @@ void
 BrowserApp::MessageReceived(BMessage* message)
 {
 	switch (message->what) {
+	case SHIELDS_READY:
+		if (fInitialized)
+			break;
+		if (message->GetBool("timed out", false)) {
+			fprintf(stderr, "Shields: filter lists not applied after %d s, "
+				"opening pages without them\n",
+				(int)(kShieldsReadyTimeout / 1000000));
+		}
+		_OpenFirstPages();
+		break;
 	case PRELOAD_BROWSING_HISTORY:
 		// Accessing the default instance will load the history from disk.
 		BrowsingHistory::DefaultInstance();
 		break;
 	case B_SILENT_RELAUNCH:
-		_CreateNewPage("");
+		// Before that, the first pages are about to open anyway.
+		if (fInitialized)
+			_CreateNewPage("");
 		break;
 	case NEW_WINDOW: {
 		BString url;
@@ -380,8 +410,11 @@ void
 BrowserApp::RefsReceived(BMessage* message)
 {
 	if (!fInitialized) {
-		delete fLaunchRefsMessage;
-		fLaunchRefsMessage = new BMessage(*message);
+		// More can arrive while the first pages wait for Shields.
+		if (fLaunchRefsMessage == NULL)
+			fLaunchRefsMessage = new BMessage(*message);
+		else
+			fLaunchRefsMessage->Append(*message);
 		return;
 	}
 
@@ -416,7 +449,9 @@ BrowserApp::QuitRequested()
 		}
 	}
 
-	fSession->MakeEmpty();
+	// Quit before the previous session was restored: keep it.
+	if (fInitialized)
+		fSession->MakeEmpty();
 
 	/* See if we got here because the last window is already closed.
 	 * In that case we only need to save that one, which is already archived */

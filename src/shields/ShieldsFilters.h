@@ -113,6 +113,17 @@ private:
 // those that "!#if" directives don't leave out, in order.
 std::vector<std::string> IncludedLists(const std::string& text);
 
+// A short fingerprint of a rule list (64-bit FNV-1a, in hex), to tell
+// whether WebKit must compile it again.
+std::string			Fingerprint(const std::string& text);
+
+// What to do with a rule list, given the fingerprints of its new JSON, of
+// the list WebKit applies now and of the one in its store ("": none, or
+// unknown because compiling it was interrupted).
+enum RuleListAction { kKeepRuleList, kLookUpRuleList, kCompileRuleList };
+RuleListAction		ChooseAction(const std::string& wanted,
+						const std::string& applied, const std::string& stored);
+
 // Pieces exposed for the tests.
 std::vector<std::string> SplitScriptletArgs(const std::string& inner);
 // The WebKit url-filter for an Adblock Plus pattern (no options, no "@@"),

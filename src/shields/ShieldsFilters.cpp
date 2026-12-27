@@ -36,6 +36,8 @@
 
 #include <algorithm>
 #include <cctype>
+#include <cstdint>
+#include <cstdio>
 #include <cstring>
 
 namespace Shields {
@@ -1099,6 +1101,30 @@ FilterConverter::ScriptletScripts() const
 		scripts.push_back(script);
 	}
 	return scripts;
+}
+
+
+std::string
+Fingerprint(const std::string& text)
+{
+	uint64_t hash = 0xcbf29ce484222325ULL;
+	for (unsigned char c : text) {
+		hash ^= c;
+		hash *= 0x100000001b3ULL;
+	}
+	char hex[17];
+	snprintf(hex, sizeof(hex), "%016llx", (unsigned long long)hash);
+	return hex;
+}
+
+
+RuleListAction
+ChooseAction(const std::string& wanted, const std::string& applied,
+	const std::string& stored)
+{
+	if (applied == wanted)
+		return kKeepRuleList;
+	return stored == wanted ? kLookUpRuleList : kCompileRuleList;
 }
 
 }	// namespace Shields

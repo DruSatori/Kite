@@ -135,6 +135,29 @@ main()
 		"!#include a.txt\n!#if env_mobile\n!#include b.txt\n!#endif\n");
 	CHECK(included.size() == 1 && included[0] == "a.txt");
 
+	// Fingerprints: FNV-1a 64, so a rule list is compiled again only when
+	// its text changes. A new network filter leaves the hiding lists alone.
+	CHECK(Shields::Fingerprint("") == "cbf29ce484222325");
+	CHECK(Shields::Fingerprint("a") == "af63dc4c8601ec8c");
+	Shields::FilterConverter before, after;
+	before.AddList("||ads.example^\nexample.com##.ad\n##.banner\n", false);
+	after.AddList("||ads.example^\n||more.example^\nexample.com##.ad\n"
+		"##.banner\n", false);
+	CHECK(Shields::Fingerprint(before.NetworkRuleLists()[0])
+		!= Shields::Fingerprint(after.NetworkRuleLists()[0]));
+	CHECK(Shields::Fingerprint(before.SiteHidingRuleList())
+		== Shields::Fingerprint(after.SiteHidingRuleList()));
+	CHECK(Shields::Fingerprint(before.GenericHidingRuleList())
+		== Shields::Fingerprint(after.GenericHidingRuleList()));
+
+	// Keep, look up or compile. An interrupted compile leaves "" as the
+	// stored fingerprint: that list is compiled again, also when the JSON
+	// is back to what it was before.
+	CHECK(Shields::ChooseAction("on", "on", "on") == Shields::kKeepRuleList);
+	CHECK(Shields::ChooseAction("on", "", "on") == Shields::kLookUpRuleList);
+	CHECK(Shields::ChooseAction("on", "off", "off") == Shields::kCompileRuleList);
+	CHECK(Shields::ChooseAction("on", "", "") == Shields::kCompileRuleList);
+
 	if (sFailures == 0)
 		printf("all Shields filter tests passed\n");
 	return sFailures == 0 ? 0 : 1;
