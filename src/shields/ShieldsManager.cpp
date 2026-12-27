@@ -18,11 +18,19 @@
 #include <Url.h>
 #include <WebPage.h>
 
+// netservices2's ExclusiveBorrow.h uses an unqualified nullptr_t, which only
+// GCC's <stddef.h> puts in the global namespace; clang needs it declared.
+#include <cstddef>
+using std::nullptr_t;
+
 #include <HttpRequest.h>
 #include <HttpResult.h>
 #include <HttpSession.h>
 
 #include <stdio.h>
+
+#include <atomic>
+#include <set>
 
 #include "ShieldsFilters.h"
 
@@ -74,13 +82,14 @@ const struct {
 const bigtime_t kListMaxAge = 4LL * 24 * 3600 * 1000000;
 const bigtime_t kUpdateCheckInterval = 6LL * 3600 * 1000000;
 
-// Bump when the conversion changes, so compiled lists are made again.
-const char* const kFormatVersion = "1";
-
 const char* const kGenericHidingList = "shields-generic-hiding";
 const char* const kSiteHidingList = "shields-site-hiding";
 
 ShieldsManager* sDefault = NULL;
+
+// Not in ShieldsManager, as the download thread can outlive it
+std::atomic<bool> sQuitting(false);
+std::atomic<thread_id> sDownloadThread(-1);
 
 
 BString
@@ -138,13 +147,15 @@ Download(BHttpSession& session, const BString& url, BString& error)
 
 
 void
-ShieldsManager::Start(const BPath& settingsDirectory)
+ShieldsManager::Start(const BPath& settingsDirectory, const BMessenger& ready)
 {
 	if (sDefault != NULL)
 		return;
 	BPath directory(settingsDirectory.Path(), "Shields");
 	sDefault = new ShieldsManager(directory);
+	sDefault->fReady = ready;
 	sDefault->Run();
+	be_app->RegisterLooper(sDefault);
 	sDefault->PostMessage(MSG_START);
 }
 
@@ -156,16 +167,31 @@ ShieldsManager::Default()
 }
 
 
+void
+ShieldsManager::PrepareToQuit()
+{
+	sQuitting = true;
+}
+
+
+bool
+ShieldsManager::IsDownloading()
+{
+	thread_info info;
+	return sDownloadThread >= 0
+		&& get_thread_info(sDownloadThread, &info) == B_OK;
+}
+
+
 ShieldsManager::ShieldsManager(const BPath& directory)
 	:
 	BLooper("Shields", B_LOW_PRIORITY),
 	fDirectory(directory),
 	fLock("Shields settings"),
 	fEnabled(true),
-	fNetworkListCount(0),
 	fFilterCount(0),
 	fScripts(new std::vector<Shields::ScriptletScript>),
-	fPendingLists(0),
+	fApplyAgain(false),
 	fCompileFailed(false),
 	fDownloading(false),
 	fUpdateRunner(NULL)
@@ -189,6 +215,7 @@ ShieldsManager::ShieldsManager(const BPath& directory)
 
 ShieldsManager::~ShieldsManager()
 {
+	sDefault = NULL;
 	delete fUpdateRunner;
 	delete fScripts;
 }
@@ -197,6 +224,9 @@ ShieldsManager::~ShieldsManager()
 void
 ShieldsManager::MessageReceived(BMessage* message)
 {
+	if (sQuitting)
+		return;
+
 	switch (message->what) {
 		case MSG_START:
 		{
@@ -206,15 +236,18 @@ ShieldsManager::MessageReceived(BMessage* message)
 				kUpdateCheckInterval);
 			if (Enabled()) {
 				BWebPage::SetContentBlockingExceptions(fOffSites);
-				_Apply(true);
+				_ApplyStored();
+				_Apply();
 				_CheckForUpdates(false);
-			} else
+			} else {
 				_SetStatus(B_TRANSLATE("Shields are off."));
+				_TellReady();
+			}
 			break;
 		}
 		case MSG_APPLY:
 			if (Enabled()) {
-				_Apply(false);
+				_Apply();
 				_CheckForUpdates(false);
 			}
 			break;
@@ -405,8 +438,15 @@ ShieldsManager::_LoadSettings()
 		key << list.id;
 		list.updated = settings.GetInt64(key.String(), 0);
 	}
-	fCompiledVersion = settings.GetString("compiled", "");
-	fNetworkListCount = settings.GetInt32("network lists", 0);
+	BMessage compiled;
+	if (settings.FindMessage("compiled lists", &compiled) == B_OK) {
+		char* name;
+		type_code type;
+		for (int32 i = 0; compiled.GetInfo(B_STRING_TYPE, i, &name, &type)
+				== B_OK; i++) {
+			fCompiled[name] = compiled.GetString(name, "");
+		}
+	}
 }
 
 
@@ -414,26 +454,27 @@ void
 ShieldsManager::_SaveSettings()
 {
 	BMessage settings;
-	{
-		BAutolock _(fLock);
-		settings.AddBool("enabled", fEnabled);
-		for (int32 i = 0; i < fOffSites.CountStrings(); i++)
-			settings.AddString("off site", fOffSites.StringAt(i));
-		bool any = false;
-		for (const List& list : fLists) {
-			if (list.enabled) {
-				settings.AddString("list", list.id);
-				any = true;
-			}
-			BString key("updated:");
-			key << list.id;
-			settings.AddInt64(key.String(), list.updated);
+	// Held while writing too, so an older state can't overwrite a newer one
+	BAutolock _(fLock);
+	settings.AddBool("enabled", fEnabled);
+	for (int32 i = 0; i < fOffSites.CountStrings(); i++)
+		settings.AddString("off site", fOffSites.StringAt(i));
+	bool any = false;
+	for (const List& list : fLists) {
+		if (list.enabled) {
+			settings.AddString("list", list.id);
+			any = true;
 		}
-		if (!any)
-			settings.AddBool("no lists", true);
-		settings.AddString("compiled", fCompiledVersion);
-		settings.AddInt32("network lists", fNetworkListCount);
+		BString key("updated:");
+		key << list.id;
+		settings.AddInt64(key.String(), list.updated);
 	}
+	if (!any)
+		settings.AddBool("no lists", true);
+	BMessage compiled;
+	for (const auto& [name, hash] : fCompiled)
+		compiled.AddString(name.String(), hash);
+	settings.AddMessage("compiled lists", &compiled);
 	create_directory(fDirectory.Path(), 0755);
 	BFile file(BPath(fDirectory.Path(), "settings").Path(),
 		B_WRITE_ONLY | B_CREATE_FILE | B_ERASE_FILE);
@@ -468,27 +509,85 @@ ShieldsManager::_ReadList(const List& list, BString& text) const
 }
 
 
-// What the compiled rule lists were made from.
-BString
-ShieldsManager::_Version() const
+// The page scripts made last time, so _ApplyStored() needn't convert the
+// lists again.
+void
+ShieldsManager::_LoadScripts()
 {
-	BString version(kFormatVersion);
-	for (const List& list : fLists) {
-		if (list.enabled)
-			version << " " << list.id << ":" << list.updated;
+	BMessage scripts;
+	BFile file(BPath(fDirectory.Path(), "scripts").Path(), B_READ_ONLY);
+	if (file.InitCheck() != B_OK || scripts.Unflatten(&file) != B_OK)
+		return;
+	fScripts->clear();
+	BMessage message;
+	for (int32 i = 0; scripts.FindMessage("script", i, &message) == B_OK; i++) {
+		Shields::ScriptletScript script;
+		script.rules = message.GetString("rules", "");
+		BString host;
+		for (int32 j = 0; message.FindString("host", j, &host) == B_OK; j++)
+			script.hosts.push_back(host.String());
+		for (int32 j = 0; message.FindString("excluded", j, &host) == B_OK; j++)
+			script.excludedHosts.push_back(host.String());
+		fScripts->push_back(script);
 	}
-	return version;
 }
 
 
-/*!	Turns the lists into WebKit rule lists and page scripts. With
-	useCompiled, the rule lists compiled last time are applied if they were
-	made from the same lists, which saves WebKit compiling them again.
+void
+ShieldsManager::_SaveScripts()
+{
+	BMessage scripts;
+	for (const Shields::ScriptletScript& script : *fScripts) {
+		BMessage message;
+		message.AddString("rules", script.rules.c_str());
+		for (const std::string& host : script.hosts)
+			message.AddString("host", host.c_str());
+		for (const std::string& host : script.excludedHosts)
+			message.AddString("excluded", host.c_str());
+		scripts.AddMessage("script", &message);
+	}
+	BFile file(BPath(fDirectory.Path(), "scripts").Path(),
+		B_WRITE_ONLY | B_CREATE_FILE | B_ERASE_FILE);
+	if (file.InitCheck() == B_OK)
+		scripts.Flatten(&file);
+}
+
+
+/*!	At start, before any page loads: applies the rule lists compiled last
+	time and their page scripts, without converting the lists again, then
+	tells fReady. _Apply() brings them up to date afterwards.
 */
 void
-ShieldsManager::_Apply(bool useCompiled)
+ShieldsManager::_ApplyStored()
 {
-	Shields::FilterConverter converter;
+	_LoadScripts();
+	_ApplyScripts();
+	for (const auto& [name, hash] : fCompiled) {
+		fPending[name] = { hash, BString() };
+		BWebPage::SetContentRuleList(name, BString(), BMessenger(this));
+	}
+	if (fPending.empty()) {
+		fprintf(stderr, "Shields: no compiled filter lists yet; pages load "
+			"without them until they are made\n");
+		_TellReady();
+	}
+}
+
+
+/*!	Turns the lists into WebKit rule lists and page scripts. WebKit compiles
+	only rule lists whose JSON changed (by fingerprint); unchanged ones are
+	kept, or looked up in its store.
+*/
+void
+ShieldsManager::_Apply()
+{
+	if (!fPending.empty()) {
+		// One set of rule lists at a time: again when these are done
+		fApplyAgain = true;
+		return;
+	}
+
+	Shields::FilterConverter converter(&sQuitting);
 	bool any = false;
 	std::vector<List> lists;
 	{
@@ -496,6 +595,8 @@ ShieldsManager::_Apply(bool useCompiled)
 		lists = fLists;
 	}
 	for (const List& list : lists) {
+		if (sQuitting)
+			return;
 		BString text;
 		if (!list.enabled || !_ReadList(list, text))
 			continue;
@@ -504,56 +605,93 @@ ShieldsManager::_Apply(bool useCompiled)
 	}
 	if (!any) {
 		_RemoveAll();
+		{
+			// Not to be applied at the next start
+			BAutolock _(fLock);
+			fCompiled.clear();
+		}
+		_SaveSettings();
 		_SetStatus(B_TRANSLATE("No filter lists yet."));
 		return;
 	}
 
-	*fScripts = converter.ScriptletScripts();
+	std::vector<Shields::ScriptletScript> scripts = converter.ScriptletScripts();
+	std::vector<std::string> network = converter.NetworkRuleLists();
+	std::map<BString, std::string> ruleLists;
+	for (size_t i = 0; i < network.size(); i++)
+		ruleLists[NetworkListName(i)].swap(network[i]);
+	ruleLists[kGenericHidingList] = converter.GenericHidingRuleList();
+	ruleLists[kSiteHidingList] = converter.SiteHidingRuleList();
+	if (sQuitting) {
+		// They can be incomplete: nothing of them is applied or saved.
+		return;
+	}
+
+	fScripts->swap(scripts);
+	_SaveScripts();
 	_ApplyScripts();
 
-	std::vector<std::string> network = converter.NetworkRuleLists();
-	std::map<BString, BString> ruleLists;
-	for (size_t i = 0; i < network.size(); i++)
-		ruleLists[NetworkListName(i)] = network[i].c_str();
-	ruleLists[kGenericHidingList] = converter.GenericHidingRuleList().c_str();
-	ruleLists[kSiteHidingList] = converter.SiteHidingRuleList().c_str();
-
 	// Lists from before that are no longer made
-	for (int32 i = network.size(); i < fNetworkListCount; i++)
-		BWebPage::RemoveContentRuleList(NetworkListName(i));
-
-	bool lookUp;
-	{
+	std::set<BString> stale;
+	for (const auto& [name, hash] : fCompiled)
+		stale.insert(name);
+	for (const auto& [name, hash] : fApplied)
+		stale.insert(name);
+	bool save = false;
+	for (const BString& name : stale) {
+		if (ruleLists.count(name) > 0)
+			continue;
+		save = true;
+		BWebPage::RemoveContentRuleList(name);
+		fApplied.erase(name);
 		BAutolock _(fLock);
-		lookUp = useCompiled && _Version() == fCompiledVersion
-			&& fNetworkListCount == (int32)network.size();
-		fCompiledVersion = "";
-		fNetworkListCount = network.size();
+		fCompiled.erase(name);
 	}
+
 	const Shields::ConvertStats& stats = converter.Stats();
 	fFilterCount = stats.network + stats.cosmetic + stats.scriptlets;
-	fPendingJSON.clear();
-	fPendingLists = ruleLists.size();
 	fCompileFailed = false;
 	for (const auto& [name, json] : ruleLists) {
-		if (lookUp) {
-			// Compiled from the JSON only if the stored one is gone
-			fPendingJSON[name] = json;
-			BWebPage::SetContentRuleList(name, BString(), BMessenger(this));
-		} else
-			BWebPage::SetContentRuleList(name, json, BMessenger(this));
+		BString hash(Shields::Fingerprint(json).c_str());
+		auto applied = fApplied.find(name);
+		auto compiled = fCompiled.find(name);
+		switch (Shields::ChooseAction(hash.String(),
+			applied != fApplied.end() ? applied->second.String() : "",
+			compiled != fCompiled.end() ? compiled->second.String() : "")) {
+			case Shields::kKeepRuleList:
+				break;
+			case Shields::kLookUpRuleList:
+				// Compiled from the JSON only if the stored one is gone
+				fPending[name] = { hash, BString(json.c_str(), json.size()) };
+				break;
+			case Shields::kCompileRuleList:
+			{
+				fPending[name] = { hash, BString() };
+				BAutolock _(fLock);
+				fCompiled[name] = "";
+				save = true;
+				break;
+			}
+		}
+	}
+	// WebKit replaces its stored lists one by one as they are compiled:
+	// saved first, so if Kite quits before the end they are compiled again.
+	if (save)
+		_SaveSettings();
+	for (const auto& [name, list] : fPending) {
+		const std::string& json = ruleLists[name];
+		BWebPage::SetContentRuleList(name, list.json.IsEmpty()
+			? BString(json.c_str(), json.size()) : BString(), BMessenger(this));
 	}
 
 	BString status;
-	if (lookUp)
+	if (fPending.empty())
 		status.SetToFormat(B_TRANSLATE("Using %d filters."), (int)fFilterCount);
 	else {
 		status.SetToFormat(B_TRANSLATE("Preparing %d filters" B_UTF8_ELLIPSIS),
 			(int)fFilterCount);
 	}
 	_SetStatus(status);
-	if (!lookUp)
-		_SaveSettings();
 }
 
 
@@ -596,32 +734,54 @@ ShieldsManager::_RuleListResult(BMessage* message)
 {
 	BString name = message->GetString("identifier", "");
 	status_t status = message->GetInt32("status", B_ERROR);
-	auto pending = fPendingJSON.find(name);
-	if (pending != fPendingJSON.end()) {
-		// A lookup: compile it if the stored one couldn't be used.
-		BString json = pending->second;
-		fPendingJSON.erase(pending);
-		if (status != B_OK) {
-			BWebPage::SetContentRuleList(name, json, BMessenger(this));
-			return;
+	auto pending = fPending.find(name);
+	if (pending == fPending.end())
+		return;
+	Pending& list = pending->second;
+	if (status != B_OK && !list.json.IsEmpty()) {
+		// A lookup: compile it, as the stored one couldn't be used.
+		{
+			BAutolock _(fLock);
+			fCompiled[name] = "";
 		}
-	} else if (status != B_OK) {
-		fprintf(stderr, "Shields: WebKit could not compile %s: %s\n",
+		_SaveSettings();
+		BWebPage::SetContentRuleList(name, list.json, BMessenger(this));
+		list.json = "";
+		return;
+	}
+	if (status == B_OK) {
+		BAutolock _(fLock);
+		fCompiled[name] = list.hash;
+	} else {
+		fprintf(stderr, "Shields: WebKit could not compile or find %s: %s\n",
 			name.String(), message->GetString("error", ""));
+		BAutolock _(fLock);
+		fCompiled.erase(name);
 		fCompileFailed = true;
 	}
-	if (--fPendingLists > 0)
+	if (status == B_OK && !Enabled()) {
+		// Turned off meanwhile
+		BWebPage::RemoveContentRuleList(name);
+	} else if (status == B_OK)
+		fApplied[name] = list.hash;
+	fPending.erase(pending);
+	if (!fPending.empty())
 		return;
 
+	_SaveSettings();
+	_TellReady();
+	if (fApplyAgain) {
+		fApplyAgain = false;
+		if (Enabled())
+			_Apply();
+		return;
+	}
 	if (fCompileFailed) {
 		_SetStatus(B_TRANSLATE("Some filters could not be used."));
 		return;
 	}
-	{
-		BAutolock _(fLock);
-		fCompiledVersion = _Version();
-	}
-	_SaveSettings();
+	if (!Enabled())
+		return;
 	BString text;
 	text.SetToFormat(B_TRANSLATE("Using %d filters."), (int)fFilterCount);
 	_SetStatus(text);
@@ -631,17 +791,13 @@ ShieldsManager::_RuleListResult(BMessage* message)
 void
 ShieldsManager::_RemoveAll()
 {
-	for (int32 i = 0; i < fNetworkListCount; i++)
-		BWebPage::RemoveContentRuleList(NetworkListName(i));
-	BWebPage::RemoveContentRuleList(kGenericHidingList);
-	BWebPage::RemoveContentRuleList(kSiteHidingList);
+	// WebKit keeps them compiled in its store, so turning Shields on again
+	// only looks them up (older WebKit deleted them: then they are
+	// compiled again).
+	for (const auto& [name, hash] : fApplied)
+		BWebPage::RemoveContentRuleList(name);
+	fApplied.clear();
 	BWebPage::RemoveAllUserScripts();
-	{
-		BAutolock _(fLock);
-		fCompiledVersion = "";
-		fNetworkListCount = 0;
-	}
-	_SaveSettings();
 	if (!Enabled())
 		_SetStatus(B_TRANSLATE("Shields are off."));
 }
@@ -675,6 +831,7 @@ ShieldsManager::_CheckForUpdates(bool force)
 		delete lists;
 		return;
 	}
+	sDownloadThread = thread;
 	fDownloading = true;
 	_SetStatus(B_TRANSLATE("Downloading filter lists" B_UTF8_ELLIPSIS));
 }
@@ -759,12 +916,22 @@ ShieldsManager::_Downloaded(BMessage* message)
 	}
 	_SaveSettings();
 	if (updated > 0 && Enabled())
-		_Apply(false);
+		_Apply();
 	if (!failures.IsEmpty()) {
 		BString status(B_TRANSLATE("Could not download %lists%."));
 		status.ReplaceFirst("%lists%", failures);
 		_SetStatus(status);
 	}
+}
+
+
+void
+ShieldsManager::_TellReady()
+{
+	if (!fReady.IsValid())
+		return;
+	fReady.SendMessage(SHIELDS_READY);
+	fReady = BMessenger();
 }
 
 
