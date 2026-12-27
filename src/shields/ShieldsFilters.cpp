@@ -552,6 +552,8 @@ void
 FilterConverter::AddList(const std::string& text, bool trusted)
 {
 	ForEachActiveLine(text, [this, trusted](const std::string& line) {
+		if (_Cancelled())
+			return;
 		switch (DetectFilterType(line)) {
 			case kComment:
 				break;
@@ -921,6 +923,8 @@ FilterConverter::NetworkRuleLists(size_t maxRules) const
 	std::vector<std::string> blocks;
 	std::vector<std::string> important;
 	for (const NetworkFilter& filter : fNetwork) {
+		if (_Cancelled())
+			return { };
 		if (filter.exception || fBadFilters.count(filter.id) > 0)
 			continue;
 		for (const std::string& trigger : filter.triggers) {
@@ -937,6 +941,8 @@ FilterConverter::NetworkRuleLists(size_t maxRules) const
 	size_t perList = maxRules > exceptions.size() + important.size() + 1000
 		? maxRules - exceptions.size() - important.size() : 1000;
 	for (size_t first = 0; first < blocks.size() || lists.empty(); first += perList) {
+		if (_Cancelled())
+			return { };
 		std::vector<std::string> rules(blocks.begin() + std::min(first, blocks.size()),
 			blocks.begin() + std::min(first + perList, blocks.size()));
 		rules.insert(rules.end(), exceptions.begin(), exceptions.end());

@@ -16,6 +16,7 @@
 // Portable C++17, no Haiku headers, so it is tested on any host
 // (tests/ShieldsFiltersTest.cpp).
 
+#include <atomic>
 #include <map>
 #include <set>
 #include <string>
@@ -41,6 +42,11 @@ struct ConvertStats {
 
 class FilterConverter {
 public:
+	// Once *cancel is true (set from any thread) the methods return early:
+	// what they gave is incomplete, and must not be used.
+	explicit			FilterConverter(const std::atomic<bool>* cancel = nullptr)
+							: fCancel(cancel) {}
+
 	// Adds a list. trusted: it may use trusted-* scriptlets (uBlock
 	// Origin's own lists only). Lists added later see the exceptions of
 	// earlier ones and the other way round: everything is combined.
@@ -87,11 +93,13 @@ private:
 		std::set<std::string> notHosts;		// ~site##x
 	};
 
+	bool				_Cancelled() const { return fCancel != nullptr && *fCancel; }
 	void				_AddNetwork(const std::string& line);
 	void				_AddCosmetic(const std::string& line, bool trusted);
 	std::vector<std::string> _Exceptions(FilterScope scope) const;
 	std::string			_HidingRules(bool generic) const;
 
+	const std::atomic<bool>* fCancel;
 	std::vector<NetworkFilter> fNetwork;
 	std::set<std::string> fBadFilters;
 

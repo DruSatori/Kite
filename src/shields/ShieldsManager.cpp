@@ -29,6 +29,7 @@ using std::nullptr_t;
 
 #include <stdio.h>
 
+#include <atomic>
 #include <set>
 
 #include "ShieldsFilters.h"
@@ -85,6 +86,10 @@ const char* const kGenericHidingList = "shields-generic-hiding";
 const char* const kSiteHidingList = "shields-site-hiding";
 
 ShieldsManager* sDefault = NULL;
+
+// Not in ShieldsManager, as the download thread can outlive it
+std::atomic<bool> sQuitting(false);
+std::atomic<thread_id> sDownloadThread(-1);
 
 
 BString
@@ -150,6 +155,7 @@ ShieldsManager::Start(const BPath& settingsDirectory, const BMessenger& ready)
 	sDefault = new ShieldsManager(directory);
 	sDefault->fReady = ready;
 	sDefault->Run();
+	be_app->RegisterLooper(sDefault);
 	sDefault->PostMessage(MSG_START);
 }
 
@@ -158,6 +164,22 @@ ShieldsManager*
 ShieldsManager::Default()
 {
 	return sDefault;
+}
+
+
+void
+ShieldsManager::PrepareToQuit()
+{
+	sQuitting = true;
+}
+
+
+bool
+ShieldsManager::IsDownloading()
+{
+	thread_info info;
+	return sDownloadThread >= 0
+		&& get_thread_info(sDownloadThread, &info) == B_OK;
 }
 
 
@@ -193,6 +215,7 @@ ShieldsManager::ShieldsManager(const BPath& directory)
 
 ShieldsManager::~ShieldsManager()
 {
+	sDefault = NULL;
 	delete fUpdateRunner;
 	delete fScripts;
 }
@@ -201,6 +224,9 @@ ShieldsManager::~ShieldsManager()
 void
 ShieldsManager::MessageReceived(BMessage* message)
 {
+	if (sQuitting)
+		return;
+
 	switch (message->what) {
 		case MSG_START:
 		{
@@ -561,7 +587,7 @@ ShieldsManager::_Apply()
 		return;
 	}
 
-	Shields::FilterConverter converter;
+	Shields::FilterConverter converter(&sQuitting);
 	bool any = false;
 	std::vector<List> lists;
 	{
@@ -569,6 +595,8 @@ ShieldsManager::_Apply()
 		lists = fLists;
 	}
 	for (const List& list : lists) {
+		if (sQuitting)
+			return;
 		BString text;
 		if (!list.enabled || !_ReadList(list, text))
 			continue;
@@ -587,16 +615,21 @@ ShieldsManager::_Apply()
 		return;
 	}
 
-	*fScripts = converter.ScriptletScripts();
-	_SaveScripts();
-	_ApplyScripts();
-
+	std::vector<Shields::ScriptletScript> scripts = converter.ScriptletScripts();
 	std::vector<std::string> network = converter.NetworkRuleLists();
 	std::map<BString, std::string> ruleLists;
 	for (size_t i = 0; i < network.size(); i++)
 		ruleLists[NetworkListName(i)].swap(network[i]);
 	ruleLists[kGenericHidingList] = converter.GenericHidingRuleList();
 	ruleLists[kSiteHidingList] = converter.SiteHidingRuleList();
+	if (sQuitting) {
+		// They can be incomplete: nothing of them is applied or saved.
+		return;
+	}
+
+	fScripts->swap(scripts);
+	_SaveScripts();
+	_ApplyScripts();
 
 	// Lists from before that are no longer made
 	std::set<BString> stale;
@@ -798,6 +831,7 @@ ShieldsManager::_CheckForUpdates(bool force)
 		delete lists;
 		return;
 	}
+	sDownloadThread = thread;
 	fDownloading = true;
 	_SetStatus(B_TRANSLATE("Downloading filter lists" B_UTF8_ELLIPSIS));
 }

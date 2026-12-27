@@ -44,9 +44,11 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 #include "BrowserWindow.h"
 #include "BrowsingHistory.h"
+#include "CredentialsStorage.h"
 #include "DownloadWindow.h"
 #include "SettingsKeys.h"
 #include "SettingsMessage.h"
@@ -139,6 +141,7 @@ BrowserApp::BrowserApp()
 
 BrowserApp::~BrowserApp()
 {
+	ShieldsManager::PrepareToQuit();
 	delete fLaunchRefsMessage;
 	delete fSettings;
 	delete fSession;
@@ -671,6 +674,13 @@ main(int, char**)
 		new BrowserApp();
 		be_app->Run();
 		delete be_app;
+		if (ShieldsManager::IsDownloading()) {
+			// It would run on while exit() takes down what it uses, and
+			// abort. The settings are saved; only saved passwords are left
+			// to exit().
+			CredentialsStorage::PersistentInstance()->Save();
+			_exit(0);
+		}
 	} catch (...) {
 		debugger("Exception caught.");
 	}

@@ -50,6 +50,9 @@ public:
 	static	CredentialsStorage*	SessionInstance();
 	static	CredentialsStorage*	PersistentInstance();
 
+	// Done at exit too, unless the program skips its cleanup.
+			void				Save() const { _SaveSettings(); }
+
 			bool				Contains(const BPrivate::HashString& key);
 			status_t			PutCredentials(const HashString& key,
 									const Credentials& credentials);

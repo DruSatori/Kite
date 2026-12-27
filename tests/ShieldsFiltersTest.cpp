@@ -158,6 +158,16 @@ main()
 	CHECK(Shields::ChooseAction("on", "off", "off") == Shields::kCompileRuleList);
 	CHECK(Shields::ChooseAction("on", "", "") == Shields::kCompileRuleList);
 
+	// Cancelled: nothing more is added, and there are no network lists
+	std::atomic<bool> cancel(false);
+	Shields::FilterConverter cancelled(&cancel);
+	cancelled.AddList("||a.example^\n", false);
+	CHECK(cancelled.Stats().network == 1 && cancelled.NetworkRuleLists().size() == 1);
+	cancel = true;
+	cancelled.AddList("||b.example^\nexample.com##.ad\n", false);
+	CHECK(cancelled.Stats().network == 1 && cancelled.Stats().cosmetic == 0);
+	CHECK(cancelled.NetworkRuleLists().empty());
+
 	if (sFailures == 0)
 		printf("all Shields filter tests passed\n");
 	return sFailures == 0 ? 0 : 1;

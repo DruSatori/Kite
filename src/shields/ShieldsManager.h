@@ -48,6 +48,12 @@ public:
 	static	void				Start(const BPath& settingsDirectory,
 									const BMessenger& ready);
 	static	ShieldsManager*		Default();
+	// Before the application is deleted: Shields drops what it is doing,
+	// and ~BApplication() then waits for its thread, after the windows'.
+	static	void				PrepareToQuit();
+	// Whether a download is still running after that. It can wait for the
+	// network for long, so the program must exit without cleaning up.
+	static	bool				IsDownloading();
 
 	virtual	void				MessageReceived(BMessage* message);
 
