@@ -164,7 +164,11 @@ BrowsingHistory::BrowsingHistory()
 
 BrowsingHistory::~BrowsingHistory()
 {
-	_SaveSettings();
+	// A process that never loaded the history (such as a second launch that
+	// just forwards its arguments to the running instance) would overwrite it
+	// with an empty list.
+	if (fSettingsLoaded)
+		_SaveSettings();
 	_Clear();
 }
 
