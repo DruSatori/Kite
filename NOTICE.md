@@ -1,5 +1,7 @@
 # Notices
 
+Kite's source code is at https://github.com/DruSatori/Kite. The source URL in the information of a `kite` package names the exact commit it was built from (`package list -i <file>`).
+
 Kite is a fork of WebPositive, the web browser of the Haiku operating system. Most of its code is WebPositive's, with its original copyright and license notices. This file explains where the code comes from and which license applies to what.
 
 ## Which license applies
@@ -15,7 +17,40 @@ Source: `src/apps/webpositive` and `data/catalogs/apps/webpositive` of RenkuOS/S
 The WebPositive sources carry two kinds of notices:
 
 - The MIT License, for most files ("Distributed under the terms of the MIT License"). Copyright holders include Haiku, Inc., Stephan Aßmus, Rene Gollent, Adrien Destugues, Maxime Simon, Michael Lotz, Andrea Anzani, and project beam (Oliver Tappe) for `src/autocompletion/`.
-- A BSD two-clause license ("Redistribution and use in source and binary forms ..."), for `src/BrowserApp.cpp`, `src/BrowserApp.h`, `src/BrowserWindow.cpp` and `src/BrowserWindow.h`, from Ryan Leavengood, Andrea Anzani, Maxime Simon, Stephan Aßmus and Michael Lotz. These files ship that notice in source form, and binary distributions must reproduce it in their documentation.
+- A BSD two-clause license ("Redistribution and use in source and binary forms ..."), for `src/BrowserApp.cpp`, `src/BrowserApp.h`, `src/BrowserWindow.cpp` and `src/BrowserWindow.h`, from Ryan Leavengood, Andrea Anzani, Maxime Simon, Stephan Aßmus, Michael Lotz, Rene Gollent and Haiku, Inc. Binary distributions must reproduce this notice, so it is included below.
+
+The BSD notice of these four files, with the copyright lines of all of them:
+
+```
+Copyright (C) 2007 Andrea Anzani <andrea.anzani@gmail.com>
+Copyright (C) 2007, 2010 Ryan Leavengood <leavengood@gmail.com>
+Copyright (C) 2009 Maxime Simon <simon.maxime@gmail.com>
+Copyright (C) 2010 Stephan Aßmus <superstippi@gmx.de>
+Copyright (C) 2010 Michael Lotz <mmlr@mlotz.ch>
+Copyright (C) 2010 Rene Gollent <rene@gollent.com>
+Copyright 2013-2015 Haiku, Inc. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY APPLE COMPUTER, INC. ``AS IS'' AND ANY
+EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL APPLE COMPUTER, INC. OR
+CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
+OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
 
 The text of the MIT License as Haiku uses it:
 
@@ -53,6 +88,6 @@ Kite links against the WebKit2 libraries of the `haikuwebkit2` package (WebKit, 
 
 ## Shields (Mozilla Public License 2.0)
 
-`src/shields/ShieldsFilters.cpp`, `src/shields/ShieldsFilters.h` and `data/shields/scriptlets.js` are under the Mozilla Public License 2.0 (https://mozilla.org/MPL/2.0/), as their headers say. They come from Shields in PowerNet (github.com/idumych/powernet, Copyright 2026 Ian Dumych), whose filter parsing is ported from brave/adblock-rust (MPL-2.0). The MPL applies to those files only; the rest of Kite's Shields code (`src/shields/ShieldsManager.*`, `ShieldsButton.*`, `ShieldsSettingsView.*`) is under the MIT License.
+`src/shields/ShieldsFilters.cpp`, `src/shields/ShieldsFilters.h` and `data/shields/scriptlets.js` are under the Mozilla Public License 2.0 (https://mozilla.org/MPL/2.0/), as their headers say. They come from Shields in PowerNet (github.com/idumych/powernet, Copyright 2026 Ian Dumych), whose filter parsing is ported from brave/adblock-rust (MPL-2.0). Their source code is in Kite's repository, at the paths above. The MPL applies to those files only; the rest of Kite's Shields code (`src/shields/ShieldsManager.*`, `ShieldsButton.*`, `ShieldsSettingsView.*`) is under the MIT License.
 
 The filter lists are not part of Kite: Shields downloads them at run time from their publishers (EasyList and EasyPrivacy: GPL-3.0 or CC BY-SA 3.0; uBlock filters: GPL-3.0; Peter Lowe's list and Fanboy's Annoyance List, off by default, under their own terms).
